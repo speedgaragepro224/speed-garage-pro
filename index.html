@@ -2673,6 +2673,285 @@ select.devis-v2-input { appearance: none; cursor: pointer; }
   border-color: #333;
   cursor: default;
 }
+/* =========================================
+   DESIGN MODALE CLIENT V3 (Nouveau Client)
+   ========================================= */
+.modal-client-v3 {
+  background: #050505 !important;
+  border: 2px solid #ff1a1a !important;
+  border-radius: 20px !important;
+  box-shadow: 0 0 40px rgba(255, 26, 26, 0.4) !important;
+  padding: 0 !important;
+  max-width: 850px !important;
+  width: 95% !important;
+  max-height: 95vh !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  margin: auto;
+}
+
+.client-v3-header {
+  background: #000;
+  height: 90px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  border-bottom: 2px solid #ff1a1a;
+}
+
+/* Bandeau diagonal rouge */
+.client-v3-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 200px;
+  width: 120px;
+  height: 100%;
+  background: linear-gradient(135deg, #ff1a1a 0%, #990000 100%);
+  transform: skewX(-25deg);
+  z-index: 1;
+}
+
+.client-v3-header-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.client-v3-logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.client-v3-logo-area img {
+  height: 40px;
+  margin-bottom: 5px;
+}
+.client-v3-logo-area span {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.client-v3-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  text-transform: capitalize;
+  margin-left: 150px;
+}
+.client-v3-title i {
+  font-size: 32px;
+}
+
+.client-v3-close {
+  background: linear-gradient(135deg, #ff1a1a 0%, #990000 100%);
+  border: 1px solid #ff4d6d;
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.client-v3-close:hover {
+  transform: scale(1.05);
+}
+
+.client-v3-body {
+  padding: 20px 25px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  background: #050505;
+}
+
+/* Sections avec rubans */
+.v3-section {
+  border: 1.5px solid #ff1a1a;
+  border-radius: 15px;
+  padding: 25px 20px 20px 20px;
+  position: relative;
+  background: #0a0a0a;
+  margin-top: 15px;
+}
+
+.v3-section-ribbon {
+  position: absolute;
+  top: -16px;
+  left: 20px;
+  background: linear-gradient(90deg, #ff1a1a, #990000);
+  border: 1px solid #fff;
+  border-radius: 20px;
+  padding: 6px 20px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 10px rgba(255,26,26,0.4);
+}
+
+/* Grille de champs */
+.v3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.v3-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.v3-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.v3-field label i {
+  color: #ff1a1a;
+}
+.v3-field label .req {
+  color: #ff1a1a;
+}
+
+.v3-input {
+  width: 100%;
+  background: #000 !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+  border-radius: 8px !important;
+  padding: 12px 15px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+.v3-input:focus {
+  border-color: #ff1a1a !important;
+  box-shadow: 0 0 10px rgba(255,26,26,0.4);
+}
+.v3-input::placeholder {
+  color: #666;
+  font-style: italic;
+}
+
+select.v3-input {
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>') !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+}
+
+/* Case à cocher Ajouter un véhicule */
+.v3-add-vehicule {
+  border: 1.5px dashed #ff1a1a;
+  background: rgba(255, 26, 26, 0.05);
+  border-radius: 10px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.v3-add-vehicule:hover {
+  background: rgba(255, 26, 26, 0.1);
+}
+.v3-add-vehicule-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+.v3-add-vehicule-left input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ff1a1a;
+  cursor: pointer;
+}
+.v3-add-vehicule-left i {
+  color: #ff1a1a;
+  font-size: 24px;
+}
+.v3-add-vehicule-right {
+  color: #444;
+  font-size: 35px;
+}
+
+/* Footer */
+.client-v3-footer {
+  background: #050505;
+  padding: 20px 25px;
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid #222;
+}
+.client-v3-btn-annuler,
+.client-v3-btn-save {
+  flex: 1;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.2s;
+  border: 1px solid #555;
+}
+.client-v3-btn-annuler {
+  background: linear-gradient(180deg, #333 0%, #111 100%);
+  color: #fff;
+}
+.client-v3-btn-save {
+  background: linear-gradient(180deg, #ff1a1a 0%, #990000 100%);
+  color: #fff;
+  border: 1px solid #fff;
+  box-shadow: 0 4px 15px rgba(255,26,26,0.5);
+}
+.client-v3-btn-annuler:hover,
+.client-v3-btn-save:hover {
+  transform: translateY(-2px);
+}
+.client-v3-btn-save:hover {
+  box-shadow: 0 6px 20px rgba(255,26,26,0.8);
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .v3-grid, .v3-grid-2 { grid-template-columns: 1fr; gap: 15px; }
+  .client-v3-header::before { display: none; }
+  .client-v3-title { margin-left: 0; font-size: 20px; }
+  .client-v3-footer { flex-direction: column; }
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -2691,7 +2970,8 @@ e.target.value = Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 /* =========================================
 NETTOYAGE DES JUSTIFICATIFS ORPHELINS
 ========================================= */
-var JUSTIF_BUCKET = "justificatifs"; // déjà défini normalement
+var JUSTIF_BUCKET = "justificatifs";
+const JUSTIF_MAX_SIZE = 10 * 1024 * 1024; // ← AJOUTER CETTE LIGNE (10 Mo)
 /**
 * Liste tous les fichiers du bucket (pagination gérée).
 */
@@ -4096,6 +4376,7 @@ disableMobile: true
 });
 setTimeout(() => document.getElementById('rap_select_vehicule').focus(), 100);
 }
+
 function afficherChampAutreRappel(){
 const type = $("rap_type").value;
 const divAutre = $("rap_autre_container");
@@ -4294,161 +4575,381 @@ const{data:rows}=await supa.from("clients").select("ref").like("ref",prefix+"-%"
 const max=(rows||[]).map(r=>+(r.ref.split("-")[1]||0)).length?Math.max(...(rows||[]).map(r=>+(r.ref.split("-")[1]||0))):0;
 return prefix+"-"+String(max+1).padStart(4,"0");
 }
-function ouvrirModalClient(id=null){
-let c={nom:"",type:"Particulier",tel:"",adr:"",nif:"",rccm:"",contact:""};
-if(id) c=data.clients.find(x=>x.id===id)||c;
-const isNew=!id;
-const modal=document.createElement('div');
-modal.className='modal-overlay';
-modal.id='modal-client';
-modal.innerHTML=`
-<div class="modal modal-client-custom">
-<div class="client-modal-header">
-<button class="modal-close" style="position:absolute;top:20px;right:20px;z-index:10;background:rgba(229,9,20,.8);width:40px;height:40px;border-radius:50%;color:white;display:flex;align-items:center;justify-content:center;" onclick="document.getElementById('modal-client').remove()"><i class="fa-solid fa-xmark" style="font-size:20px;"></i></button>
-<div style="display:flex;align-items:center;gap:15px;">
-<img src="${LOGO_URL}" alt="Logo" style="height:60px;" onerror="this.style.display='none'">
-<div><div style="font-size:24px;font-weight:900;color:white;letter-spacing:1px;">SPEED <span style="color:#e50914">GARAGE</span> PRO</div>
-<div style="font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:2px;">Garage Automobile • Mécanique • Pièces Détachées</div></div>
-</div>
-<div class="client-modal-title"><i class="fa-solid fa-user-plus"></i> ${id?'Modifier le client':'Nouveau client'}</div>
-</div>
-<div class="client-modal-body">
-<div class="form-row">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-users"></i> Type *</label>
-<select id="cl_type" class="form-control client-input" onchange="toggleChampsSociete()">
-<option value="Particulier" ${c.type==='Particulier'?'selected':''}>Particulier</option>
-<option value="Société" ${c.type==='Société'?'selected':''}>Société</option>
-</select>
-</div>
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-id-card"></i> Nom / Raison sociale *</label>
-<input id="cl_nom" class="form-control client-input" value="${e(c.nom)}" placeholder="Ex : Mamadou Diallo">
-</div>
-</div>
-<div class="form-row">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-phone"></i> Téléphone (9 chiffres) *</label>
-<input id="cl_tel" class="form-control client-input" value="${e(c.tel)}" placeholder="Ex : 622000000" maxlength="9">
-</div>
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-location-dot"></i> Adresse *</label>
-<input id="cl_adr" class="form-control client-input" value="${e(c.adr)}" placeholder="Ex : Kaloum, Conakry">
-</div>
-</div>
-<div id="champs_societe" style="display:${c.type==='Société'?'block':'none'};background:rgba(0,0,0,.4);padding:15px;border-radius:8px;border:1px solid var(--b);margin-bottom:15px;">
-<div class="form-row">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-file-invoice"></i> NIF</label>
-<input id="cl_nif" class="form-control client-input" value="${e(c.nif||'')}" placeholder="NIF">
-</div>
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-briefcase"></i> RCCM</label>
-<input id="cl_rccm" class="form-control client-input" value="${e(c.rccm||'')}" placeholder="RCCM">
-</div>
-</div>
-<div class="form-group" style="margin-bottom:0;"><label class="client-label-icon"><i class="fa-solid fa-user-tie"></i> Personne de contact</label>
-<input id="cl_contact" class="form-control client-input" value="${e(c.contact||'')}" placeholder="Contact">
-</div>
-</div>
-${isNew?`
-<div class="box-add-vehicule" onclick="document.getElementById('cl_add_veh').click()">
-<div style="display:flex;align-items:center;gap:15px;">
-<input type="checkbox" id="cl_add_veh" style="width:22px;height:22px;accent-color:#3b82f6;cursor:pointer;" onchange="document.getElementById('champs_vehicule').style.display=this.checked?'block':'none';this.closest('.box-add-vehicule').style.borderStyle=this.checked?'solid':'dashed';">
-<span style="font-size:16px;font-weight:700;color:#fff;"><i class="fa-solid fa-car" style="color:#3b82f6;margin-right:10px;"></i> Ajouter un véhicule pour ce client</span>
-</div>
-<i class="fa-solid fa-car-side" style="font-size:40px;color:rgba(255,255,255,.1);"></i>
-</div>
-<div id="champs_vehicule" class="vehicule-fields">
-<div class="form-row">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-car"></i> Marque *</label>
-<input id="nv_marque" class="form-control client-input" placeholder="Ex: Toyota" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-car-side"></i> Modèle *</label>
-<input id="nv_modele" class="form-control client-input" placeholder="Ex: Corolla" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
-</div>
-<div class="form-row">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-hashtag"></i> Immatriculation *</label>
-<input id="nv_immat" class="form-control client-input" placeholder="Ex: RC-1234-A" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-fingerprint"></i> VIN / Châssis</label>
-<input id="nv_vin" class="form-control client-input" placeholder="Ex: 1HGCM82633A004352" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
-</div>
-<div class="form-row">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-gas-pump"></i> Carburant</label>
-<select id="nv_carb" class="form-control client-input"><option value="">—</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></div>
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-gears"></i> Boîte</label>
-<select id="nv_boite" class="form-control client-input"><option value="">—</option><option>Manuelle</option><option>Automatique</option></select></div>
-</div>
-<div class="form-row" style="margin-bottom:0;">
-<div class="form-group"><label class="client-label-icon"><i class="fa-solid fa-gauge-high"></i> Kilométrage</label>
-<input id="nv_km" type="number" class="form-control client-input" placeholder="0"></div>
-</div>
-</div>`:''}
-</div>
-<div class="client-modal-footer">
-<button class="btn-client-annuler" onclick="document.getElementById('modal-client').remove()"><i class="fa-solid fa-circle-xmark" style="font-size:20px;"></i> Annuler</button>
-<button class="btn-client-enregistrer" onclick="sauvegarderClient('${id||''}')"><i class="fa-solid fa-floppy-disk" style="font-size:20px;"></i> Enregistrer</button>
-</div>
-</div>`;
-document.body.appendChild(modal);
+
+function ouvrirModalClient(id=null, ajouterVehiculeDirect=false){
+    let c={nom:"",prenom:"",tel:"",adr:"",type:"Particulier"};
+    let refAuto = "";
+    
+    if(id){
+        const existing = data.clients.find(x=>x.id===id);
+        if(existing) c = {...existing};
+        refAuto = c.ref || "";
+    } else {
+        // ✅ Génération auto de l'identifiant
+        const prefix = "PART";
+        const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
+        const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
+        const max = nums.length > 0 ? Math.max(...nums) : 0;
+        refAuto = prefix + "-" + String(max + 1).padStart(4, "0");
+    }
+    
+    const modal=document.createElement('div');
+    modal.className='modal-overlay';
+    modal.id='modal-client';
+    modal.innerHTML=`
+    <div class="modal modal-client-v3">
+        <div class="client-v3-header">
+            <div class="client-v3-header-content">
+                <div class="client-v3-logo-area">
+                    <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'">
+                    <span>Garage Automobile • Mécanique • Pièces Détachées</span>
+                </div>
+                <div class="client-v3-title">
+                    <i class="fa-solid fa-users"></i>
+                    ${id ? 'Modifier le client' : 'Nouveau client'}
+                </div>
+                <button class="client-v3-close" onclick="document.getElementById('modal-client').remove()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div class="client-v3-body">
+            <!-- Section Informations -->
+            <div class="v3-section">
+                <div class="v3-section-ribbon">
+                    <i class="fa-solid fa-user"></i> Informations client
+                </div>
+                
+                <!-- ✅ IDENTIFIANT AUTO (compact) -->
+                <div style="background:rgba(255,26,26,0.1); border:1px solid #ff1a1a; border-radius:8px; padding:10px 15px; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-id-badge" style="color:#ff1a1a; font-size:16px;"></i>
+                    <div style="flex:1;">
+                        <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase; font-weight:700;">Identifiant client</div>
+                        <div style="font-size:14px; font-weight:900; color:#fff; font-family:monospace;">${refAuto || '—'}</div>
+                    </div>
+                    <input type="hidden" id="cli_ref_auto" value="${refAuto}">
+                </div>
+                
+                <div class="v3-grid">
+                    <div class="v3-field">
+                        <label><i class="fa-solid fa-users"></i> Type de client <span class="req">*</span></label>
+                        <select id="cli_type" class="v3-input" onchange="majRefAuto()">
+                            <option value="Particulier" ${c.type==='Particulier'?'selected':''}>Particulier</option>
+                            <option value="Entreprise" ${c.type==='Entreprise'?'selected':''}>Entreprise</option>
+                        </select>
+                    </div>
+                    <div class="v3-field">
+                        <label><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
+                        <input id="cli_nom" type="text" class="v3-input" value="${e(c.nom||'')}" placeholder="Ex. : Diallo">
+                    </div>
+                    <div class="v3-field">
+                        <label><i class="fa-solid fa-user"></i> Prénom</label>
+                        <input id="cli_prenom" type="text" class="v3-input" value="${e(c.prenom||'')}" placeholder="Ex. : Mamadou">
+                    </div>
+                </div>
+                <div class="v3-grid-2" style="margin-top:15px;">
+                    <div class="v3-field">
+                        <label><i class="fa-solid fa-phone"></i> Téléphone (9 chiffres) <span class="req">*</span></label>
+                        <input id="cli_tel" type="text" class="v3-input" value="${e(c.tel||'')}" placeholder="Ex. : 622000000">
+                    </div>
+                    <div class="v3-field">
+                        <label><i class="fa-solid fa-location-dot"></i> Adresse <span class="req">*</span></label>
+                        <input id="cli_adr" type="text" class="v3-input" value="${e(c.adr||'')}" placeholder="Ex. : Kaloum, Conakry">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Véhicules -->
+            <div class="v3-section">
+                <div class="v3-section-ribbon">
+                    <i class="fa-solid fa-car"></i> Véhicules du client
+                </div>
+                <div class="v3-add-vehicule" onclick="document.getElementById('cli_add_veh_cb').click()">
+                    <div class="v3-add-vehicule-left">
+                        <input type="checkbox" id="cli_add_veh_cb" ${ajouterVehiculeDirect?'checked':''} 
+                               onclick="event.stopPropagation()" 
+                               onchange="toggleChampsVehiculeClient(this.checked)">
+                        <i class="fa-solid fa-car-side"></i>
+                        Ajouter un véhicule pour ce client
+                    </div>
+                    <div class="v3-add-vehicule-right">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                </div>
+                
+                <!-- ✅ CHAMPS VÉHICULE (cachés par défaut) -->
+                <div id="champs_vehicule" style="display:${ajouterVehiculeDirect?'block':'none'}; margin-top:15px; background:rgba(0,0,0,.4); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:15px;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-car"></i> Marque <span class="req">*</span></label>
+                            <input id="veh_marque" type="text" class="v3-input" placeholder="Ex. : TOYOTA" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+                        </div>
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-car-side"></i> Modèle <span class="req">*</span></label>
+                            <input id="veh_modele" type="text" class="v3-input" placeholder="Ex. : RAV4" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-hashtag"></i> Immatriculation <span class="req">*</span></label>
+                            <input id="veh_immat" type="text" class="v3-input" placeholder="Ex. : RC-1234-A" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+                        </div>
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-fingerprint"></i> VIN / Châssis</label>
+                            <input id="veh_vin" type="text" class="v3-input" placeholder="Ex. : 1HGCM82633A004352" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-gas-pump"></i> Carburant</label>
+                            <select id="veh_carb" class="v3-input">
+                                <option value="">—</option>
+                                <option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option>
+                            </select>
+                        </div>
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-gears"></i> Boîte</label>
+                            <select id="veh_boite" class="v3-input">
+                                <option value="">—</option>
+                                <option>Manuelle</option><option>Automatique</option>
+                            </select>
+                        </div>
+                        <div class="v3-field">
+                            <label><i class="fa-solid fa-gauge-high"></i> Kilométrage</label>
+                            <input id="veh_km" type="number" class="v3-input" placeholder="0" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="client-v3-footer">
+            <button class="client-v3-btn-annuler" onclick="document.getElementById('modal-client').remove()">
+                <i class="fa-solid fa-circle-xmark"></i> Annuler
+            </button>
+            <button class="client-v3-btn-save" onclick="sauvegarderClient('${id||''}')">
+                <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+            </button>
+        </div>
+    </div>`;
+    document.body.appendChild(modal);
 }
-function toggleChampsSociete(){
-const type=document.getElementById('cl_type').value;
-const div=document.getElementById('champs_societe');
-div.style.display=type==='Société'?'block':'none';
+/* =========================================
+MISE À JOUR AUTO DE LA RÉFÉRENCE CLIENT
+========================================= */
+function majRefAuto(){
+    const type = document.getElementById('cli_type')?.value || 'Particulier';
+    const prefix = type === 'Entreprise' ? 'SOC' : 'PART';
+    const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
+    const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
+    const max = nums.length > 0 ? Math.max(...nums) : 0;
+    const nouvelleRef = prefix + "-" + String(max + 1).padStart(4, "0");
+    const inputRef = document.getElementById('cli_ref_auto');
+    if(inputRef) inputRef.value = nouvelleRef;
+    
+    // Met à jour l'affichage visuel
+    const affichage = inputRef?.closest('div[style*="background:rgba"]');
+    if(affichage){
+        const divRef = affichage.querySelector('div[style*="font-size:14px"]');
+        if(divRef) divRef.textContent = nouvelleRef;
+    }
 }
+/* =========================================
+AFFICHER/MASQUER LES CHAMPS VÉHICULE
+========================================= */
+function toggleChampsVehiculeClient(checked){
+    const div = document.getElementById('champs_vehicule');
+    if(div) div.style.display = checked ? 'block' : 'none';
+}
+
+/* =========================================
+MISE À JOUR AUTO DE LA RÉFÉRENCE CLIENT
+========================================= */
+function majRefAuto(){
+    const type = document.getElementById('cli_type')?.value || 'Particulier';
+    const prefix = type === 'Entreprise' ? 'SOC' : 'PART';
+    const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
+    const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
+    const max = nums.length > 0 ? Math.max(...nums) : 0;
+    const nouvelleRef = prefix + "-" + String(max + 1).padStart(4, "0");
+    const inputRef = document.getElementById('cli_ref_auto');
+    if(inputRef) inputRef.value = nouvelleRef;
+}
+
+/* =========================================
+SAUVEGARDE CLIENT + VÉHICULE
+========================================= */
 async function sauvegarderClient(id){
-const modal=document.getElementById('modal-client');
-if(!modal) return;
-const type=document.getElementById("cl_type").value;
-const nom=(document.getElementById("cl_nom").value||"").trim();
-let tel=(document.getElementById("cl_tel").value||"").replace(/\s/g,'').replace('+224','');
-if(tel.length>9) tel=tel.slice(-9);
-const adr=(document.getElementById("cl_adr").value||"").trim();
-const nif=(document.getElementById("cl_nif")?.value||"").trim();
-const rccm=(document.getElementById("cl_rccm")?.value||"").trim();
-const contact=(document.getElementById("cl_contact")?.value||"").trim();
-const addVeh=document.getElementById("cl_add_veh")?.checked;
-const vMarque=(document.getElementById("nv_marque")?.value||"").trim();
-const vModele=(document.getElementById("nv_modele")?.value||"").trim();
-const vImmat=(document.getElementById("nv_immat")?.value||"").trim();
-const vVin=(document.getElementById("nv_vin")?.value||"").trim();
-const vCarb=document.getElementById("nv_carb")?.value||"";
-const vBoite=document.getElementById("nv_boite")?.value||"";
-const vKm=+document.getElementById("nv_km")?.value||0;
-if(!nom){toast("Le nom est obligatoire.","error");return;}
-if(!tel||tel.length!==9){toast("Le téléphone doit contenir 9 chiffres.","error");return;}
-if(!adr){toast("L'adresse est obligatoire.","error");return;}
-if(addVeh&&(!vMarque||!vModele||!vImmat)){toast("Marque, Modèle et Immat sont obligatoires.","error");return;}
-const btn=modal.querySelector('.btn-client-enregistrer');
-if(btn){btn.innerHTML="⏳ Enregistrement...";btn.disabled=true;}
-const payload={type,nom,tel,adr,contact,nif,rccm};
-try{
-let newClientId=null;
-if(id){
-const{error}=await supa.from("clients").update(payload).eq("id",id);
-if(error) throw error;
-await jlog("Modification client",nom,`Type: ${type}`);
-}else{
-const prefix=type==="Société"?"SOC":"PART";
-const{data:rows}=await supa.from("clients").select("ref").like("ref",prefix+"-%");
-const nums=(rows||[]).map(r=>parseInt(r.ref.split("-")[1],10)||0);
-const max=nums.length>0?Math.max(...nums):0;
-const ref=prefix+"-"+String(max+1).padStart(4,"0");
-const{data:ins,error}=await supa.from("clients").insert({...payload,ref,created_by:session.user.id}).select().single();
-if(error) throw error;
-newClientId=ins.id;
-await jlog("Création client",nom,`Type: ${type}`);
+    const modal = document.getElementById('modal-client');
+    if(!modal) return;
+    
+    const nom = $("cli_nom").value.trim();
+    const prenom = $("cli_prenom").value.trim();
+    const tel = $("cli_tel").value.trim();
+    const adr = $("cli_adr").value.trim();
+    const type = $("cli_type").value;
+    
+    if(!nom || !tel){ toast("Nom et téléphone sont obligatoires.","error"); return; }
+
+    const ajouterVehicule = document.getElementById('cli_add_veh_cb')?.checked || false;
+    const nomComplet = prenom ? `${nom} ${prenom}` : nom;
+
+    // Génération auto de la référence
+    const prefix = type === "Entreprise" ? "SOC" : "PART";
+    const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
+    const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
+    const max = nums.length > 0 ? Math.max(...nums) : 0;
+    const ref = prefix + "-" + String(max + 1).padStart(4, "0");
+
+    const clientPayload = { nom: nomComplet, prenom, tel, adr, type, ref };
+
+    try {
+        let clientId = id;
+
+        // 1. Enregistrer le client
+        if(id){
+            const { error } = await supa.from("clients").update(clientPayload).eq("id", id);
+            if(error) throw error;
+            toast("Client modifié !");
+        } else {
+            clientPayload.created_by = session.user.id;
+            const { data: newClient, error } = await supa.from("clients").insert(clientPayload).select().single();
+            if(error) throw error;
+            clientId = newClient.id;
+            toast("Client enregistré !");
+        }
+
+        // 2. Enregistrer le véhicule (uniquement pour un nouveau client)
+        if(ajouterVehicule && !id) {
+            const immat = $("veh_immat")?.value.trim();
+            const marque = $("veh_marque")?.value.trim();
+            const modele = $("veh_modele")?.value.trim();
+            const vin = $("veh_vin")?.value.trim() || "";
+            const carb = $("veh_carb")?.value || "";
+            const boite = $("veh_boite")?.value || "";
+            const km = +$("veh_km")?.value || 0;
+
+            if(!immat || !marque || !modele) {
+                toast("Véhicule : immatriculation, marque et modèle obligatoires.", "error");
+                return; 
+            }
+
+            const vehiculePayload = {
+                client_id: clientId,
+                immat: immat.toUpperCase(),
+                marque: marque.toUpperCase(),
+                modele: modele.toUpperCase(),
+                vin: vin.toUpperCase(),
+                carburant: carb,
+                boite: boite,
+                kilometrage: km,
+                created_by: session.user.id
+            };
+
+            const { error: vehError } = await supa.from("vehicules").insert(vehiculePayload);
+            if(vehError) throw vehError;
+            
+            toast("✅ Client et véhicule enregistrés !");
+        } else {
+            toast("✅ Client enregistré !");
+        }
+
+        // 3. Fermer et recharger
+        modal.remove();
+        await loadAllData();
+
+    } catch(err) {
+        console.error(err);
+        toast("Erreur : " + err.message, "error");
+    }
 }
-if(addVeh&&newClientId){
-const{error:vErr}=await supa.from("vehicules").insert({
-client_id:newClientId,marque:vMarque,modele:vModele,immat:vImmat,
-vin:vVin, carburant:vCarb,boite:vBoite,kilometrage:vKm,created_by:session.user.id
-});
-if(vErr) toast("Client créé, erreur véhicule : "+vErr.message,"error");
-else await jlog("Ajout véhicule",`${vMarque} ${vModele} (${vImmat})`,`Client: ${nom}`);
-}
-modal.remove();
-toast(addVeh&&newClientId?"✅ Client et véhicule enregistrés !":"✅ Client enregistré !");
-await loadAllData();
-}catch(err){
-console.error("Erreur :",err);
-toast("Erreur : "+err.message,"error");
-if(btn){btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Enregistrer';btn.disabled=false;}
-}
+function ouvrirModalFournisseur(id=null){
+  let fo={nom:"",prenom:"",contact:"",telephone:"",adresse:"", justificatif:""};
+  if(id) {
+    const existing = data.fournisseurs.find(x=>x.id===id);
+    if(existing) {
+      fo = { ...existing };
+      // Découpage du nom si le prénom n'est pas séparé en base
+      if(fo.nom && fo.nom.includes(' ') && !fo.prenom) {
+        const parts = fo.nom.split(' ');
+        fo.prenom = parts.pop();
+        fo.nom = parts.join(' ');
+      }
+    }
+  }
+  
+  const fourJustifPath = fo.justificatif || "";
+  const fourJustifNom = fourJustifPath ? fourJustifPath.split("/").pop() : "";
+
+  const modal=document.createElement('div');
+  modal.className='modal-overlay';
+  modal.id='modal-fournisseur';
+  modal.innerHTML=`
+  <div class="modal modal-four-v2" style="max-width: 750px !important;">
+    
+    <div class="four-v2-header">
+      <img src="${LOGO_URL}" alt="Logo" class="four-v2-logo" onerror="this.style.display='none'">
+      <button class="four-v2-close" onclick="document.getElementById('modal-fournisseur').remove()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div style="padding: 0 20px;">
+      <div class="four-v2-ribbon">
+        <i class="fa-solid fa-industry"></i>
+        <h3>${id ? 'Modifier le fournisseur' : 'Nouveau fournisseur'}</h3>
+      </div>
+    </div>
+    
+    <div class="four-v2-body" style="padding: 30px 25px;">
+      
+      <!-- LIGNE 1 : Nom et Prénom alignés -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div class="four-v2-fieldset" style="margin-bottom: 0;">
+          <label class="four-v2-label"><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
+          <input id="four_nom" type="text" class="four-v2-input" value="${e(fo.nom||'')}" placeholder="Nom du fournisseur">
+        </div>
+        <div class="four-v2-fieldset" style="margin-bottom: 0;">
+          <label class="four-v2-label"><i class="fa-solid fa-user"></i> Prénom <span class="req">*</span></label>
+          <input id="four_prenom" type="text" class="four-v2-input" value="${e(fo.prenom||'')}" placeholder="Prénom">
+        </div>
+      </div>
+
+      <!-- LIGNE 2 : Contact et Téléphone alignés -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+        <div class="four-v2-fieldset" style="margin-bottom: 0;">
+          <label class="four-v2-label"><i class="fa-solid fa-address-card"></i> Contact</label>
+          <input id="four_contact" type="text" class="four-v2-input" value="${e(fo.contact||'')}" placeholder="Personne à contacter">
+        </div>
+        <div class="four-v2-fieldset" style="margin-bottom: 0;">
+          <label class="four-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
+          <input id="four_tel" type="text" class="four-v2-input" value="${e(fo.telephone||'')}" placeholder="+224 ...">
+        </div>
+      </div>
+
+      <!-- LIGNE 3 : Adresse (pleine largeur) -->
+      <div class="four-v2-fieldset" style="margin-top: 15px; margin-bottom: 0;">
+        <label class="four-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse</label>
+        <input id="four_adr" type="text" class="four-v2-input" value="${e(fo.adresse||'')}" placeholder="Adresse (ville, quartier...)">
+      </div>
+      
+      <!-- LIGNE 4 : Justificatif -->
+      <div class="four-v2-fieldset" style="margin-top: 15px; margin-bottom: 0;">
+        <div class="four-v2-label"><i class="fa-solid fa-paperclip"></i> Justificatif / Document</div>
+        ${renderJustifZone("four-justif", fourJustifPath, fourJustifNom)}
+      </div>
+
+    </div>
+    
+    <div class="four-v2-footer">
+      <button type="button" class="four-v2-btn-annuler" onclick="document.getElementById('modal-fournisseur').remove()">
+        <i class="fa-solid fa-circle-xmark"></i> Annuler
+      </button>
+      <button type="button" class="four-v2-btn-save" onclick="sauvegarderFournisseur('${id||''}')">
+        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+      </button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
 }
 async function deleteClient(id){
 if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
@@ -4661,6 +5162,7 @@ toast("Véhicule enregistré !");
 await loadAllData();
 }catch(err){toast("Erreur : "+err.message,"error");}
 }
+
 function renderVehicules(A){
 if(vehiculeDetailId){
 const v=data.vehicules.find(x=>x.id===vehiculeDetailId);
@@ -6924,6 +7426,7 @@ function ouvrirModalDepense(id=null){
     }
   });
 }
+
 function toggleAutreFournisseur(){
 const sel = document.getElementById('dep_four');
 const container = document.getElementById('dep_autre_four_container');
@@ -7106,98 +7609,62 @@ function renderDepenses(A){
   </tbody>
   </table></div>`;
 }
-function ouvrirModalFournisseur(idFournisseur){
-  const fo = idFournisseur ? data.fournisseurs.find(x => x.id === idFournisseur) : null;
-  const fourJustifPath = fo?.justificatif || "";
-  const fourJustifNom = fourJustifPath ? fourJustifPath.split("/").pop() : "";
 
-  const modal = document.createElement("div");
-  modal.className = "modal-overlay";
-  modal.id = "modal-fournisseur";
-  modal.innerHTML = `
-    <div class="modal modal-four-v2">
-      <div class="four-v2-header">
-        <img src="${LOGO_URL}" class="four-v2-logo" alt="logo">
-        <button class="four-v2-close" onclick="document.getElementById('modal-fournisseur').remove()">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="four-v2-ribbon">
-        <i class="fa-solid fa-industry"></i>
-        <h3>${fo ? "Modifier le fournisseur" : "Nouveau fournisseur"}</h3>
-      </div>
-      <div class="four-v2-body">
-        <div class="four-v2-fieldset">
-          <div class="four-v2-label"><i class="fa-solid fa-building"></i> Nom <span class="req">*</span></div>
-          <input type="text" id="four-nom" class="four-v2-input" placeholder="Nom du fournisseur" value="${e(fo?.nom || "")}">
-        </div>
-        <div class="four-v2-fieldset">
-          <div class="four-v2-label"><i class="fa-solid fa-user"></i> Contact</div>
-          <input type="text" id="four-contact" class="four-v2-input" placeholder="Personne à contacter" value="${e(fo?.contact || "")}">
-        </div>
-        <div class="four-v2-fieldset">
-          <div class="four-v2-label"><i class="fa-solid fa-phone"></i> Téléphone</div>
-          <input type="text" id="four-tel" class="four-v2-input" placeholder="+224 …" value="${e(fo?.telephone || "")}">
-        </div>
-        <div class="four-v2-fieldset">
-          <div class="four-v2-label"><i class="fa-solid fa-envelope"></i> Email</div>
-          <input type="email" id="four-email" class="four-v2-input" placeholder="email@exemple.com" value="${e(fo?.email || "")}">
-        </div>
-        <div class="four-v2-fieldset">
-          <div class="four-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse</div>
-          <input type="text" id="four-adresse" class="four-v2-input" placeholder="Adresse" value="${e(fo?.adresse || "")}">
-        </div>
-        <div class="four-v2-fieldset">
-          <div class="four-v2-label"><i class="fa-solid fa-paperclip"></i> Justificatif / Document</div>
-          ${renderJustifZone("four-justif", fourJustifPath, fourJustifNom)}
-        </div>
-      </div>
-      <div class="four-v2-footer">
-        <button class="four-v2-btn-annuler" onclick="document.getElementById('modal-fournisseur').remove()">
-          <i class="fa-solid fa-xmark"></i> Annuler
-        </button>
-        <button class="four-v2-btn-save" onclick="sauvegarderFournisseur('${idFournisseur || ""}')">
-          <i class="fa-solid fa-floppy-disk"></i> Enregistrer
-        </button>
-      </div>
-    </div>`;
-  document.body.appendChild(modal);
-}
-async function sauvegarderFournisseur(idFournisseur){
-  const nom = document.getElementById("four-nom").value.trim();
-  const contact = document.getElementById("four-contact").value.trim();
-  const telephone = document.getElementById("four-tel").value.trim();
-  const email = document.getElementById("four-email").value.trim();
-  const adresse = document.getElementById("four-adresse").value.trim();
-
-  if (!nom) {
-    document.getElementById("four-nom").classList.add("erreur");
-    toast("Le nom est obligatoire.", "error");
-    return;
-  }
-
-  const ancienPath = document.getElementById("four-justif-old-path")?.value || "";
-  let justifPath = null;
+async function sauvegarderFournisseur(id){
   try {
-    justifPath = await traiterJustifPourSauvegarde(
-      "four-justif", "fournisseurs", idFournisseur || "new-" + Date.now(), ancienPath
-    );
-  } catch (err) { toast(err.message, "error"); return; }
+    const nom = $("four_nom").value.trim();
+    const prenom = $("four_prenom") ? $("four_prenom").value.trim() : "";
+    
+    if(!nom){ toast("Le nom est obligatoire.","error"); return; }
+    
+    const contact = $("four_contact") ? $("four_contact").value.trim() : "";
+    const telephone = $("four_tel") ? $("four_tel").value.trim() : "";
+    const adresse = $("four_adr") ? $("four_adr").value.trim() : "";
+    
+    // Traitement du justificatif
+    const ancienPath = document.getElementById("four-justif-old-path")?.value || "";
+    let justifPath = null;
+    try {
+      justifPath = await traiterJustifPourSauvegarde(
+        "four-justif", "fournisseurs", id || "new-" + Date.now(), ancienPath
+      );
+    } catch (err) { 
+      toast(err.message, "error"); 
+      return; 
+    }
 
-  const payload = { nom, contact, telephone, email, adresse, justificatif: justifPath };
+    // On concatène le nom et le prénom
+    const nomComplet = prenom ? `${nom} ${prenom}` : nom;
 
-  let error;
-  if (idFournisseur) {
-    ({ error } = await supa.from("fournisseurs").update(payload).eq("id", idFournisseur));
-  } else {
-    ({ error } = await supa.from("fournisseurs").insert(payload));
+    // On ne met plus l'email dans le payload
+    const payload = { 
+      nom: nomComplet, 
+      contact, 
+      telephone, 
+      adresse, 
+      justificatif: justifPath 
+    };
+
+    let error;
+    if(id){
+      ({ error } = await supa.from("fournisseurs").update(payload).eq("id", id));
+      if(error) throw error;
+      await jlog("Modification fournisseur", nomComplet, "");
+    } else {
+      ({ error } = await supa.from("fournisseurs").insert(payload));
+      if(error) throw error;
+      await jlog("Nouveau fournisseur", nomComplet, "");
+    }
+
+    const modal = document.getElementById('modal-fournisseur');
+    if(modal) modal.remove();
+    toast("Fournisseur enregistré !");
+    await loadAllData();
+
+  } catch(err) {
+    console.error("[sauvegarderFournisseur]", err);
+    toast("Erreur : " + err.message, "error");
   }
-  if (error) { toast("Erreur : " + error.message, "error"); return; }
-
-  toast(idFournisseur ? "Fournisseur modifié." : "Fournisseur enregistré.");
-  jlog(idFournisseur ? "Modification fournisseur" : "Création fournisseur", nom, "");
-  document.getElementById("modal-fournisseur").remove();
-  await loadAllData();
 }
 /* =========================================
    GESTION DES JUSTIFICATIFS (Storage Supabase)
@@ -7262,21 +7729,25 @@ async function ouvrirJustificatif(path) {
 function renderJustifZone(prefixe, pathActuel, nomActuel) {
   const nom = nomActuel || (pathActuel ? pathActuel.split("/").pop() : "");
   const preview = pathActuel ? `
-    <div class="justif-preview" id="${prefixe}-preview">
-      <div class="icon-file"><i class="fa-solid ${justifIcone(nom)}"></i></div>
-      <div class="meta">
-        <div class="name">${e(nom)}</div>
-        <div class="size">Fichier joint</div>
-      </div>
-      <div class="actions">
-        <a href="javascript:void(0)" onclick="ouvrirJustificatif('${e(pathActuel)}')" title="Ouvrir">
-          <i class="fa-solid fa-eye"></i>
-        </a>
-        <button type="button" onclick="retirerJustif('${prefixe}')" title="Supprimer">
-          <i class="fa-solid fa-trash"></i>
-        </button>
-      </div>
-    </div>` : "";
+  <div class="justif-preview" id="${prefixe}-preview">
+    <div class="icon-file"><i class="fa-solid ${justifIcone(nom)}"></i></div>
+    <div class="meta">
+      <div class="name">${e(nom)}</div>
+      <div class="size">Fichier joint</div>
+    </div>
+    <div class="actions">
+      <a href="javascript:void(0)" onclick="ouvrirJustificatif('${e(pathActuel)}')" title="Ouvrir / Voir">
+        <i class="fa-solid fa-eye"></i>
+      </a>
+      <label class="btn btn-sm" style="cursor:pointer; background:var(--blue, #007bff); color:white; margin:0 4px; padding:4px 8px; border-radius:4px; display:inline-flex; align-items:center;" title="Remplacer le fichier">
+    <i class="fa-solid fa-rotate"></i>
+    <input type="file" id="justif-${prefixe}-replace" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;" onchange="handleJustifSelect(event, '${prefixe}')">
+</label>
+      <button type="button" onclick="retirerJustif('${prefixe}')" title="Supprimer">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  </div>` : "";
 
   return `
     <div class="justif-zone" id="${prefixe}-zone"
@@ -7314,10 +7785,10 @@ function handleJustifDrop(evt, prefixe) {
 }
 
 function afficherJustifPreview(prefixe, file) {
-  if (file.size > JUSTIF_MAX_SIZE) {
-    toast("Fichier trop volumineux (max 10 Mo).", "error");
-    return;
-  }
+    if (typeof JUSTIF_MAX_SIZE !== 'undefined' && file.size > JUSTIF_MAX_SIZE) {
+        toast("Fichier trop volumineux (max 10 Mo).", "error");
+        return;
+    }
   const nom = file.name;
   const container = document.getElementById(prefixe + "-preview-container");
   container.innerHTML = `
@@ -7338,11 +7809,17 @@ function afficherJustifPreview(prefixe, file) {
 }
 
 function retirerJustif(prefixe) {
-  window["_justifFile_" + prefixe] = null;
-  document.getElementById(prefixe + "-path").value = "";
-  document.getElementById(prefixe + "-preview-container").innerHTML = "";
-  const inp = document.getElementById(prefixe + "-file");
-  if (inp) inp.value = "";
+    window["_justifFile_" + prefixe] = null;
+    const pathInput = document.getElementById(prefixe + "-path");
+    if (pathInput) pathInput.value = "";
+    document.getElementById(prefixe + "-preview-container").innerHTML = "";
+    
+    const inp = document.getElementById(prefixe + "-file");
+    if (inp) inp.value = "";
+    
+    // AJOUT : réinitialiser aussi l'input de remplacement
+    const inpReplace = document.getElementById("justif-" + prefixe + "-replace");
+    if (inpReplace) inpReplace.value = "";
 }
 
 // À appeler dans la sauvegarde : upload si nouveau fichier
