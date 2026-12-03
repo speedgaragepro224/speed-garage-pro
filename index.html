@@ -2995,6 +2995,191 @@ select.v3-input {
   .client-v3-title { margin-left: 0; font-size: 20px; }
   .client-v3-footer { flex-direction: column; }
 }
+/* =========================================
+MODALE EMPLOYÉ V2 - AMÉLIORÉE
+========================================= */
+.modal-emp-v2 {
+background: #050505 !important;
+border: 2px solid #ff1a1a !important;
+border-radius: 20px !important;
+box-shadow: 0 0 30px rgba(255, 26, 26, 0.4) !important;
+padding: 0 !important;
+max-width: 850px !important;
+width: 95% !important;
+max-height: 95vh !important;
+display: flex !important;
+flex-direction: column !important;
+overflow: hidden !important;
+position: relative !important;
+margin: auto !important;
+}
+.emp-v2-header {
+background: url('https://i.postimg.cc/RZvf8z11/Garage-moderne-Speed-Garage-Pro.png') center/cover;
+padding: 20px;
+position: relative;
+border-bottom: 2px solid #ff1a1a;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+flex-shrink: 0;
+}
+.emp-v2-header::before {
+content: ''; position: absolute; inset: 0;
+background: linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 100%);
+z-index: 1;
+}
+.emp-v2-header > * { position: relative; z-index: 2; }
+.emp-v2-logo { height: 60px; filter: drop-shadow(0 0 10px rgba(0,0,0,0.8)); }
+.emp-v2-ribbon {
+background: linear-gradient(90deg, #ff1a1a, #990000);
+border: 2px solid #fff;
+border-radius: 12px;
+padding: 10px 25px;
+display: inline-flex;
+align-items: center;
+gap: 12px;
+margin-top: -30px;
+margin-left: 20px;
+box-shadow: 0 4px 15px rgba(255,26,26,0.6);
+position: relative;
+z-index: 10;
+}
+.emp-v2-ribbon h3 { margin: 0; color: #fff; font-size: 22px; font-weight: 900; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+.emp-v2-ribbon i { font-size: 24px; color: #fff; }
+.emp-v2-close {
+background: linear-gradient(135deg, #ff1a1a, #990000);
+border: 2px solid #fff;
+color: white;
+width: 45px; height: 45px;
+border-radius: 12px;
+cursor: pointer; font-size: 20px;
+display: flex; align-items: center; justify-content: center;
+box-shadow: 0 4px 10px rgba(255,26,26,0.5);
+transition: 0.2s;
+}
+.emp-v2-close:hover { transform: scale(1.05); }
+.emp-v2-body {
+padding: 30px 25px;
+overflow-y: auto;
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 25px;
+background: #050505;
+}
+.emp-v2-section {
+border: 2px solid #ff1a1a;
+border-radius: 15px;
+padding: 20px 15px 15px 15px;
+position: relative;
+background: #0a0a0a;
+box-shadow: inset 0 0 15px rgba(255,26,26,0.1);
+}
+.emp-v2-section-title {
+position: absolute;
+top: -16px; left: 15px;
+background: linear-gradient(90deg, #ff1a1a, #990000);
+border: 1px solid #fff;
+border-radius: 20px;
+padding: 6px 18px;
+color: #fff; font-size: 14px; font-weight: 800;
+display: flex; align-items: center; gap: 8px;
+text-transform: uppercase;
+box-shadow: 0 4px 10px rgba(255,26,26,0.4);
+}
+.emp-v2-fieldset {
+border: 2px solid #ff1a1a;
+border-radius: 15px;
+padding: 15px;
+position: relative;
+background: #0a0a0a;
+box-shadow: inset 0 0 15px rgba(255,26,26,0.1), 0 0 10px rgba(255,26,26,0.2);
+}
+.emp-v2-label {
+display: flex; align-items: center; gap: 10px;
+color: #fff; font-size: 15px; font-weight: 700;
+margin-bottom: 10px;
+}
+.emp-v2-label i {
+background: #ff1a1a;
+color: #fff;
+width: 30px; height: 30px;
+border-radius: 6px;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px;
+box-shadow: 0 0 10px rgba(255,26,26,0.5);
+}
+.emp-v2-label .req { color: #ff1a1a; margin-left: 5px; }
+.emp-v2-input {
+width: 100%;
+background: #000 !important;
+color: #fff !important;
+border: 1.5px solid #fff !important;
+border-radius: 10px !important;
+padding: 12px 15px !important;
+font-size: 14px !important;
+font-weight: 600 !important;
+font-style: italic;
+outline: none !important;
+transition: 0.2s;
+}
+.emp-v2-input:focus { border-color: #ff1a1a !important; box-shadow: 0 0 10px rgba(255,26,26,0.5); }
+.emp-v2-input::placeholder { color: #888; font-weight: 400; font-style: normal; }
+select.emp-v2-input { appearance: none; cursor: pointer; }
+.emp-salaire-btn {
+background: #333 !important;
+color: #fff !important;
+border: 1px solid #555 !important;
+padding: 8px 12px !important;
+border-radius: 6px !important;
+font-weight: 700 !important;
+cursor: pointer !important;
+transition: 0.2s !important;
+}
+.emp-salaire-btn:hover {
+background: #444 !important;
+border-color: #ff1a1a !important;
+}
+.emp-v2-footer {
+position: relative;
+background: #050505;
+padding: 30px 25px 25px 25px;
+display: flex; gap: 15px;
+flex-shrink: 0;
+border-top: 1px solid #222;
+overflow: hidden;
+}
+.emp-v2-footer::before {
+content: ''; position: absolute; top: -30px; left: 0; right: 0; height: 40px;
+background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,10 Q50,30 100,5 L100,20 L0,20 Z" fill="%23ff1a1a"/><path d="M0,10 Q50,30 100,5" fill="none" stroke="%23fff" stroke-width="2"/></svg>') no-repeat center bottom;
+background-size: 100% 100%; z-index: 0;
+}
+.emp-v2-btn-annuler, .emp-v2-btn-save {
+flex: 1; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800;
+cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+transition: 0.2s; position: relative; z-index: 1;
+border: 2px solid #fff;
+}
+.emp-v2-btn-annuler {
+background: linear-gradient(180deg, #333 0%, #111 100%);
+color: #fff;
+}
+.emp-v2-btn-save {
+background: linear-gradient(180deg, #ff1a1a 0%, #990000 100%);
+color: #fff;
+box-shadow: 0 0 15px rgba(255,26,26,0.6);
+}
+.emp-v2-btn-annuler:hover { background: #444; transform: translateY(-2px); }
+.emp-v2-btn-save:hover { box-shadow: 0 0 25px rgba(255,26,26,0.9); transform: translateY(-2px); }
+@media(max-width: 768px) {
+.emp-v2-header { padding: 15px; }
+.emp-v2-logo { height: 45px; }
+.emp-v2-ribbon { margin-left: 10px; padding: 8px 15px; }
+.emp-v2-ribbon h3 { font-size: 18px; }
+.emp-v2-close { width: 35px; height: 35px; }
+.emp-v2-body { padding: 20px 15px; }
+.emp-v2-footer { flex-direction: column; padding: 20px 15px; }
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -6441,166 +6626,593 @@ return prefix+"-"+String(max+1).padStart(4,"0");
 }
 
 function ouvrirModalClient(id=null, ajouterVehiculeDirect=false){
-    let c={nom:"",prenom:"",tel:"",adr:"",type:"Particulier"};
-    let refAuto = "";
-    
-    if(id){
-        const existing = data.clients.find(x=>x.id===id);
-        if(existing) c = {...existing};
-        refAuto = c.ref || "";
-    } else {
-        // ✅ Génération auto de l'identifiant
-        const prefix = "PART";
-        const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
-        const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
-        const max = nums.length > 0 ? Math.max(...nums) : 0;
-        refAuto = prefix + "-" + String(max + 1).padStart(4, "0");
+let c={nom:"",prenom:"",tel:"",adr:"",type:"Particulier",contact:"",nif:"",rccm:""};
+let refAuto = "";
+if(id){
+const existing = data.clients.find(x=>x.id===id);
+if(existing) c = {...existing};
+refAuto = c.ref || "";
+} else {
+const prefix = "PART";
+const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
+const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
+const max = nums.length > 0 ? Math.max(...nums) : 0;
+refAuto = prefix + "-" + String(max + 1).padStart(4, "0");
+}
+
+const modal=document.createElement('div');
+modal.className='modal-overlay';
+modal.id='modal-client';
+modal.innerHTML=`
+<div class="modal modal-client-v3">
+<!-- HEADER V3 -->
+<div class="client-v3-header">
+<div class="client-v3-header-content">
+<div class="client-v3-logo-area">
+<img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'">
+<span>Garage Automobile • Mécanique • Pièces Détachées</span>
+</div>
+<div class="client-v3-title">
+<i class="fa-solid fa-users"></i>
+${id ? 'Modifier le client' : 'Nouveau client'}
+</div>
+<button class="client-v3-close" onclick="document.getElementById('modal-client').remove()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+</div>
+
+<!-- BODY V3 -->
+<div class="client-v3-body">
+
+<!-- Section Informations -->
+<div class="v3-section">
+<div class="v3-section-ribbon">
+<i class="fa-solid fa-user"></i> Informations client
+</div>
+
+<!-- IDENTIFIANT AUTO -->
+<div style="background:rgba(255,26,26,0.1); border:1px solid #ff1a1a; border-radius:8px; padding:10px 15px; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+<i class="fa-solid fa-id-badge" style="color:#ff1a1a; font-size:16px;"></i>
+<div style="flex:1;">
+<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase; font-weight:700;">Identifiant client</div>
+<div id="refAutoDisplay" style="font-size:14px; font-weight:900; color:#fff; font-family:monospace;">${refAuto || '—'}</div>
+</div>
+<input type="hidden" id="cli_ref_auto" value="${refAuto}">
+</div>
+
+<div class="v3-grid">
+<div class="v3-field">
+<label><i class="fa-solid fa-users"></i> Type de client <span class="req">*</span></label>
+<select id="cli_type" class="v3-input" onchange="toggleChampsEntreprise();majRefAuto()">
+<option value="Particulier" ${c.type==='Particulier'?'selected':''}>👤 Particulier</option>
+<option value="Entreprise" ${c.type==='Entreprise'?'selected':''}>🏢 Société / Entreprise</option>
+</select>
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-user"></i> Nom ${c.type==='Entreprise'?'de la société':'<span class="req">*</span>'}</label>
+<input id="cli_nom" type="text" class="v3-input" value="${e(c.nom||'')}" placeholder="${c.type==='Entreprise'?'Ex. : SARL BAH':'Ex. : Diallo'}">
+</div>
+<div class="v3-field" id="field_prenom" style="display:${c.type==='Particulier'?'block':'none'};">
+<label><i class="fa-solid fa-user"></i> Prénom</label>
+<input id="cli_prenom" type="text" class="v3-input" value="${e(c.prenom||'')}" placeholder="Ex. : Mamadou">
+</div>
+</div>
+
+<!-- ✅ CHAMPS SPÉCIFIQUES ENTREPRISE (cachés par défaut) -->
+<div id="champs_entreprise" style="display:${c.type==='Entreprise'?'block':'none'}; margin-top:15px;">
+<div style="background:rgba(168,85,247,0.08); border:1.5px solid #a855f7; border-radius:10px; padding:15px; margin-bottom:15px;">
+<div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+<i class="fa-solid fa-building" style="color:#a855f7; font-size:16px;"></i>
+<span style="color:#fff; font-size:13px; font-weight:800; text-transform:uppercase;">Informations de la société</span>
+</div>
+
+<div class="v3-grid-2" style="margin-bottom:15px;">
+<div class="v3-field">
+<label><i class="fa-solid fa-user-tie"></i> Personne à contacter <span class="req">*</span></label>
+<input id="cli_contact" type="text" class="v3-input" value="${e(c.contact||'')}" placeholder="Ex. : M. Diallo (Directeur)">
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-phone"></i> Téléphone contact</label>
+<input id="cli_tel_contact" type="text" class="v3-input" value="${e(c.tel_contact||'')}" placeholder="Téléphone direct" maxlength="9">
+</div>
+</div>
+
+<div class="v3-grid-2">
+<div class="v3-field">
+<label><i class="fa-solid fa-id-card"></i> NIF <span class="req">*</span></label>
+<input id="cli_nif" type="text" class="v3-input" value="${e(c.nif||'')}" placeholder="N° Identification Fiscale" style="text-transform:uppercase;">
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-file-contract"></i> RCCM <span class="req">*</span></label>
+<input id="cli_rccm" type="text" class="v3-input" value="${e(c.rccm||'')}" placeholder="Ex. : GN.TCC.2026.B.13913" style="text-transform:uppercase;">
+</div>
+</div>
+</div>
+</div>
+
+<div class="v3-grid-2" style="margin-top:15px;">
+<div class="v3-field">
+<label><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
+<input id="cli_tel" type="text" class="v3-input" value="${e(c.tel||'')}" placeholder="Ex. : 622000000" maxlength="9">
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-location-dot"></i> Adresse <span class="req">*</span></label>
+<input id="cli_adr" type="text" class="v3-input" value="${e(c.adr||'')}" placeholder="Ex. : Kaloum, Conakry">
+</div>
+</div>
+</div>
+
+<!-- Section Véhicules -->
+<div class="v3-section">
+<div class="v3-section-ribbon">
+<i class="fa-solid fa-car"></i> Véhicules du client
+</div>
+<div class="v3-add-vehicule" onclick="document.getElementById('cli_add_veh_cb').click()">
+<div class="v3-add-vehicule-left">
+<input type="checkbox" id="cli_add_veh_cb" ${ajouterVehiculeDirect?'checked':''}
+onclick="event.stopPropagation()"
+onchange="toggleChampsVehiculeClient(this.checked)">
+<i class="fa-solid fa-car-side"></i>
+Ajouter un véhicule pour ce client
+</div>
+<div class="v3-add-vehicule-right">
+<i class="fa-solid fa-car"></i>
+</div>
+</div>
+<div id="champs_vehicule" style="display:${ajouterVehiculeDirect?'block':'none'}; margin-top:15px; background:rgba(0,0,0,.4); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:15px;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
+<div class="v3-field">
+<label><i class="fa-solid fa-car"></i> Marque <span class="req">*</span></label>
+<input id="veh_marque" type="text" class="v3-input" placeholder="Ex. : TOYOTA" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-car-side"></i> Modèle <span class="req">*</span></label>
+<input id="veh_modele" type="text" class="v3-input" placeholder="Ex. : RAV4" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+</div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
+<div class="v3-field">
+<label><i class="fa-solid fa-hashtag"></i> Immatriculation <span class="req">*</span></label>
+<input id="veh_immat" type="text" class="v3-input" placeholder="Ex. : RC-1234-A" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-fingerprint"></i> VIN / Châssis</label>
+<input id="veh_vin" type="text" class="v3-input" placeholder="Ex. : 1HGCM82633A004352" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+</div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+<div class="v3-field">
+<label><i class="fa-solid fa-gas-pump"></i> Carburant</label>
+<select id="veh_carb" class="v3-input">
+<option value="">—</option>
+<option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option>
+</select>
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-gears"></i> Boîte</label>
+<select id="veh_boite" class="v3-input">
+<option value="">—</option>
+<option>Manuelle</option><option>Automatique</option>
+</select>
+</div>
+<div class="v3-field">
+<label><i class="fa-solid fa-gauge-high"></i> Kilométrage</label>
+<input id="veh_km" type="number" class="v3-input" placeholder="0" min="0">
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- FOOTER V3 -->
+<div class="client-v3-footer">
+<button class="client-v3-btn-annuler" onclick="document.getElementById('modal-client').remove()">
+<i class="fa-solid fa-circle-xmark"></i> Annuler
+</button>
+<button class="client-v3-btn-save" onclick="sauvegarderClient('${id||''}')">
+<i class="fa-solid fa-floppy-disk"></i> Enregistrer
+</button>
+</div>
+</div>`;
+document.body.appendChild(modal);
+
+// Initialisation : afficher/masquer les champs selon le type
+setTimeout(() => toggleChampsEntreprise(), 50);
+}
+// ========================================
+// AFFICHER/MASQUER CHAMPS ENTREPRISE
+// ========================================
+function toggleChampsEntreprise(){
+const type = document.getElementById('cli_type')?.value || 'Particulier';
+const divEntreprise = document.getElementById('champs_entreprise');
+const fieldPrenom = document.getElementById('field_prenom');
+
+if(type === 'Entreprise'){
+// Afficher les champs entreprise
+if(divEntreprise) {
+divEntreprise.style.display = 'block';
+divEntreprise.style.opacity = '0';
+divEntreprise.style.transform = 'translateY(-10px)';
+setTimeout(() => {
+divEntreprise.style.transition = 'all 0.3s ease';
+divEntreprise.style.opacity = '1';
+divEntreprise.style.transform = 'translateY(0)';
+}, 10);
+}
+// Cacher le champ prénom (inutile pour une société)
+if(fieldPrenom) fieldPrenom.style.display = 'none';
+
+// Mettre à jour le placeholder du nom
+const inputNom = document.getElementById('cli_nom');
+if(inputNom) inputNom.placeholder = 'Ex. : SARL BAH, Société XYZ...';
+
+} else {
+// Cacher les champs entreprise
+if(divEntreprise) divEntreprise.style.display = 'none';
+// Afficher le champ prénom
+if(fieldPrenom) fieldPrenom.style.display = 'block';
+
+// Réinitialiser les champs entreprise
+['cli_contact', 'cli_tel_contact', 'cli_nif', 'cli_rccm'].forEach(id => {
+const el = document.getElementById(id);
+if(el) el.value = '';
+});
+
+// Mettre à jour le placeholder du nom
+const inputNom = document.getElementById('cli_nom');
+if(inputNom) inputNom.placeholder = 'Ex. : Diallo';
+}
+}
+// ========================================
+// RECHERCHE ANTI-DOUBLON
+// ========================================
+function rechercherDoublonClient(valeur){
+    const container = document.getElementById('cli_doublon_results');
+    if(!container) return;
+
+    if(!valeur || valeur.length < 2){
+        container.innerHTML = '';
+        return;
     }
-    
-    const modal=document.createElement('div');
-    modal.className='modal-overlay';
-    modal.id='modal-client';
-    modal.innerHTML=`
-    <div class="modal modal-client-v3">
-        <!-- HEADER V3 -->
-        <div class="client-v3-header">
-            <div class="client-v3-header-content">
-                <div class="client-v3-logo-area">
-                    <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'">
-                    <span>Garage Automobile • Mécanique • Pièces Détachées</span>
+
+    const search = valeur.toLowerCase();
+    const matches = data.clients.filter(c => 
+        (c.nom || '').toLowerCase().includes(search) ||
+        (c.prenom || '').toLowerCase().includes(search) ||
+        (c.tel || '').includes(valeur)
+    ).slice(0, 4);
+
+    if(matches.length === 0){
+        container.innerHTML = '<div style="padding:8px;color:#10b981;font-size:11px;"><i class="fa-solid fa-circle-check"></i> Aucun doublon trouvé. Vous pouvez créer ce client.</div>';
+    } else {
+        container.innerHTML = `<div style="padding:8px;color:#f59e0b;font-size:11px;margin-bottom:8px;"><i class="fa-solid fa-triangle-exclamation"></i> ${matches.length} client(s) similaire(s) trouvé(s) :</div>` +
+        matches.map(c => `
+            <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#fff;">${e(c.nom)} ${e(c.prenom||'')}</div>
+                    <div style="font-size:10px;color:#a1a1aa;">📞 ${e(c.tel||'—')} · ${e(c.ref||'')}</div>
                 </div>
-                <div class="client-v3-title">
-                    <i class="fa-solid fa-users"></i>
-                    ${id ? 'Modifier le client' : 'Nouveau client'}
-                </div>
-                <button class="client-v3-close" onclick="document.getElementById('modal-client').remove()">
-                    <i class="fa-solid fa-xmark"></i>
+                <button class="btn btn-secondary" style="padding:4px 10px;font-size:10px;" onclick="remplirDepuisClient('${c.id}')">
+                    <i class="fa-solid fa-pen"></i> Modifier
                 </button>
             </div>
-        </div>
-        
-        <!-- BODY V3 -->
-        <div class="client-v3-body">
-            <!-- Section Informations -->
-            <div class="v3-section">
-                <div class="v3-section-ribbon">
-                    <i class="fa-solid fa-user"></i> Informations client
-                </div>
-                
-                <!-- ✅ IDENTIFIANT AUTO (compact) -->
-                <div style="background:rgba(255,26,26,0.1); border:1px solid #ff1a1a; border-radius:8px; padding:10px 15px; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
-                    <i class="fa-solid fa-id-badge" style="color:#ff1a1a; font-size:16px;"></i>
-                    <div style="flex:1;">
-                        <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase; font-weight:700;">Identifiant client</div>
-                        <div id="refAutoDisplay" style="font-size:14px; font-weight:900; color:#fff; font-family:monospace;">${refAuto || '—'}</div>
-                    </div>
-                    <input type="hidden" id="cli_ref_auto" value="${refAuto}">
-                </div>
-                
-                <div class="v3-grid">
-                    <div class="v3-field">
-                        <label><i class="fa-solid fa-users"></i> Type de client <span class="req">*</span></label>
-                        <select id="cli_type" class="v3-input" onchange="majRefAuto()">
-                            <option value="Particulier" ${c.type==='Particulier'?'selected':''}>Particulier</option>
-                            <option value="Entreprise" ${c.type==='Entreprise'?'selected':''}>Entreprise</option>
-                        </select>
-                    </div>
-                    <div class="v3-field">
-                        <label><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
-                        <input id="cli_nom" type="text" class="v3-input" value="${e(c.nom||'')}" placeholder="Ex. : Diallo">
-                    </div>
-                    <div class="v3-field">
-                        <label><i class="fa-solid fa-user"></i> Prénom</label>
-                        <input id="cli_prenom" type="text" class="v3-input" value="${e(c.prenom||'')}" placeholder="Ex. : Mamadou">
-                    </div>
-                </div>
-                <div class="v3-grid-2" style="margin-top:15px;">
-                    <div class="v3-field">
-                        <label><i class="fa-solid fa-phone"></i> Téléphone (9 chiffres) <span class="req">*</span></label>
-                        <input id="cli_tel" type="text" class="v3-input" value="${e(c.tel||'')}" placeholder="Ex. : 622000000">
-                    </div>
-                    <div class="v3-field">
-                        <label><i class="fa-solid fa-location-dot"></i> Adresse <span class="req">*</span></label>
-                        <input id="cli_adr" type="text" class="v3-input" value="${e(c.adr||'')}" placeholder="Ex. : Kaloum, Conakry">
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Section Véhicules -->
-            <div class="v3-section">
-                <div class="v3-section-ribbon">
-                    <i class="fa-solid fa-car"></i> Véhicules du client
-                </div>
-                <div class="v3-add-vehicule" onclick="document.getElementById('cli_add_veh_cb').click()">
-                    <div class="v3-add-vehicule-left">
-                        <input type="checkbox" id="cli_add_veh_cb" ${ajouterVehiculeDirect?'checked':''} 
-                               onclick="event.stopPropagation()" 
-                               onchange="toggleChampsVehiculeClient(this.checked)">
-                        <i class="fa-solid fa-car-side"></i>
-                        Ajouter un véhicule pour ce client
-                    </div>
-                    <div class="v3-add-vehicule-right">
-                        <i class="fa-solid fa-car"></i>
-                    </div>
-                </div>
-                
-                <!-- ✅ CHAMPS VÉHICULE (cachés par défaut) -->
-                <div id="champs_vehicule" style="display:${ajouterVehiculeDirect?'block':'none'}; margin-top:15px; background:rgba(0,0,0,.4); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:15px;">
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-car"></i> Marque <span class="req">*</span></label>
-                            <input id="veh_marque" type="text" class="v3-input" placeholder="Ex. : TOYOTA" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
-                        </div>
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-car-side"></i> Modèle <span class="req">*</span></label>
-                            <input id="veh_modele" type="text" class="v3-input" placeholder="Ex. : RAV4" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-hashtag"></i> Immatriculation <span class="req">*</span></label>
-                            <input id="veh_immat" type="text" class="v3-input" placeholder="Ex. : RC-1234-A" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
-                        </div>
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-fingerprint"></i> VIN / Châssis</label>
-                            <input id="veh_vin" type="text" class="v3-input" placeholder="Ex. : 1HGCM82633A004352" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-gas-pump"></i> Carburant</label>
-                            <select id="veh_carb" class="v3-input">
-                                <option value="">—</option>
-                                <option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option>
-                            </select>
-                        </div>
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-gears"></i> Boîte</label>
-                            <select id="veh_boite" class="v3-input">
-                                <option value="">—</option>
-                                <option>Manuelle</option><option>Automatique</option>
-                            </select>
-                        </div>
-                        <div class="v3-field">
-                            <label><i class="fa-solid fa-gauge-high"></i> Kilométrage</label>
-                            <input id="veh_km" type="number" class="v3-input" placeholder="0" min="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- FOOTER V3 -->
-        <div class="client-v3-footer">
-            <button class="client-v3-btn-annuler" onclick="document.getElementById('modal-client').remove()">
-                <i class="fa-solid fa-circle-xmark"></i> Annuler
-            </button>
-            <button class="client-v3-btn-save" onclick="sauvegarderClient('${id||''}')">
-                <i class="fa-solid fa-floppy-disk"></i> Enregistrer
-            </button>
-        </div>
-    </div>`;
-    document.body.appendChild(modal);
+        `).join("");
+    }
+}
+
+function remplirDepuisClient(clientId){
+    const cl = data.clients.find(c => c.id === clientId);
+    if(!cl) return;
+    document.getElementById('cli_nom').value = cl.nom || '';
+    document.getElementById('cli_prenom').value = cl.prenom || '';
+    document.getElementById('cli_tel').value = cl.tel || '';
+    document.getElementById('cli_adr').value = cl.adr || '';
+    document.getElementById('cli_type').value = cl.type || 'Particulier';
+    document.getElementById('cli_email').value = cl.email || '';
+    document.getElementById('cli_note').value = cl.note || '';
+    document.getElementById('cli_contact').value = cl.contact || '';
+    document.getElementById('cli_nif').value = cl.nif || '';
+    document.getElementById('cli_rccm').value = cl.rccm || '';
+    majRefAuto();
+    toggleChampsEntreprise();
+    majProgression();
+    majPreviewClient();
+    toast("Client chargé pour modification.", "info");
+}
+
+// ========================================
+// AFFICHER/MASQUER CHAMPS ENTREPRISE
+// ========================================
+function toggleChampsEntreprise(){
+    const type = document.getElementById('cli_type')?.value || 'Particulier';
+    const divEntreprise = document.getElementById('champs_entreprise');
+    if(!divEntreprise) return;
+
+    if(type === 'Entreprise'){
+        divEntreprise.style.display = 'block';
+        divEntreprise.style.opacity = '0';
+        divEntreprise.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+            divEntreprise.style.transition = 'all 0.3s ease';
+            divEntreprise.style.opacity = '1';
+            divEntreprise.style.transform = 'translateY(0)';
+        }, 10);
+    } else {
+        divEntreprise.style.display = 'none';
+        // Réinitialiser les champs entreprise
+        ['cli_contact', 'cli_email', 'cli_nif', 'cli_rccm'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.value = '';
+        });
+    }
+    majProgression();
+}
+
+// ========================================
+// VALIDATION TÉLÉPHONE EN DIRECT
+// ========================================
+function validerTelephone(input){
+    const feedback = document.getElementById('tel_feedback');
+    if(!feedback) return;
+    const val = input.value.replace(/\D/g,'');
+    input.value = val;
+    if(val.length === 0){
+        feedback.innerHTML = '';
+        input.style.borderColor = '#fff';
+    } else if(val.length < 9){
+        feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore ' + (9 - val.length) + ' chiffre(s)</span>';
+        input.style.borderColor = '#f59e0b';
+    } else if(val.length === 9){
+        feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>';
+        input.style.borderColor = '#10b981';
+    } else {
+        feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>';
+        input.style.borderColor = '#e50914';
+    }
+}
+
+// ========================================
+// BARRE DE PROGRESSION
+// ========================================
+function majProgression(){
+    const nom = document.getElementById('cli_nom')?.value || '';
+    const tel = document.getElementById('cli_tel')?.value || '';
+    const adr = document.getElementById('cli_adr')?.value || '';
+    const type = document.getElementById('cli_type')?.value || '';
+    const email = document.getElementById('cli_email')?.value || '';
+
+    let champs = 0;
+    let total = 4;
+    if(nom.trim()) champs++;
+    if(tel.trim() && tel.length === 9) champs++;
+    if(adr.trim()) champs++;
+    if(type) champs++;
+    
+    // Pour Entreprise, email est obligatoire
+    if(type === 'Entreprise'){
+        total = 5;
+        if(email.trim()) champs++;
+    }
+
+    const pct = Math.round((champs / total) * 100);
+    const bar = document.getElementById('progression_bar');
+    const txt = document.getElementById('progression_pct');
+    if(bar) bar.style.width = pct + '%';
+    if(txt) txt.textContent = pct + '%';
+
+    majPreviewClient();
+}
+
+// ========================================
+// PRÉVISUALISATION CARTE CLIENT
+// ========================================
+function majPreviewClient(){
+    const nom = document.getElementById('cli_nom')?.value || '';
+    const prenom = document.getElementById('cli_prenom')?.value || '';
+    const tel = document.getElementById('cli_tel')?.value || '';
+    const type = document.getElementById('cli_type')?.value || 'Particulier';
+    const ref = document.getElementById('cli_ref_auto')?.value || '—';
+    const email = document.getElementById('cli_email')?.value || '';
+    const contact = document.getElementById('cli_contact')?.value || '';
+
+    const avatar = document.getElementById('preview_avatar');
+    const previewNom = document.getElementById('preview_nom');
+    const previewRef = document.getElementById('preview_ref');
+    const previewTel = document.getElementById('preview_tel');
+    const previewType = document.getElementById('preview_type');
+    const previewWhatsapp = document.getElementById('preview_whatsapp');
+    const previewAppel = document.getElementById('preview_appel');
+
+    if(avatar){
+        avatar.textContent = nom ? nom.substring(0,2).toUpperCase() : '?';
+        avatar.style.background = type === 'Entreprise' 
+            ? 'linear-gradient(135deg,#6366f1,#4f46e5)' 
+            : 'linear-gradient(135deg,#ff1a1a,#990000)';
+    }
+    if(previewNom){
+        let nomAffiche = (nom + ' ' + prenom).trim() || 'Nom du client';
+        if(type === 'Entreprise' && contact) nomAffiche += ` · ${contact}`;
+        previewNom.textContent = nomAffiche;
+    }
+    if(previewRef) previewRef.textContent = 'Réf: ' + ref;
+    if(previewTel) previewTel.textContent = '📞 ' + (tel || '—');
+    if(previewType){
+        const icone = type === 'Entreprise' ? '🏢' : '👤';
+        previewType.textContent = icone + ' ' + type;
+    }
+
+    if(previewWhatsapp){
+        if(tel && tel.length === 9){
+            previewWhatsapp.href = 'https://wa.me/224' + tel;
+            previewWhatsapp.style.opacity = '1';
+            previewWhatsapp.style.pointerEvents = 'auto';
+        } else {
+            previewWhatsapp.href = '#';
+            previewWhatsapp.style.opacity = '0.4';
+            previewWhatsapp.style.pointerEvents = 'none';
+        }
+    }
+    if(previewAppel){
+        if(tel && tel.length === 9){
+            previewAppel.href = 'tel:+224' + tel;
+            previewAppel.style.opacity = '1';
+            previewAppel.style.pointerEvents = 'auto';
+        } else {
+            previewAppel.href = '#';
+            previewAppel.style.opacity = '0.4';
+            previewAppel.style.pointerEvents = 'none';
+        }
+    }
+}
+// ========================================
+// RECHERCHE ANTI-DOUBLON
+// ========================================
+function rechercherDoublonClient(valeur){
+const container = document.getElementById('cli_doublon_results');
+if(!container) return;
+
+if(!valeur || valeur.length < 2){
+container.innerHTML = '';
+return;
+}
+
+const search = valeur.toLowerCase();
+const matches = data.clients.filter(c => 
+(c.nom || '').toLowerCase().includes(search) ||
+(c.prenom || '').toLowerCase().includes(search) ||
+(c.tel || '').includes(valeur)
+).slice(0, 4);
+
+if(matches.length === 0){
+container.innerHTML = '<div style="padding:8px;color:#10b981;font-size:11px;"><i class="fa-solid fa-circle-check"></i> Aucun doublon trouvé. Vous pouvez créer ce client.</div>';
+} else {
+container.innerHTML = `<div style="padding:8px;color:#f59e0b;font-size:11px;margin-bottom:8px;"><i class="fa-solid fa-triangle-exclamation"></i> ${matches.length} client(s) similaire(s) trouvé(s) :</div>` +
+matches.map(c => `
+<div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+<div>
+<div style="font-size:12px;font-weight:700;color:#fff;">${e(c.nom)} ${e(c.prenom||'')}</div>
+<div style="font-size:10px;color:#a1a1aa;">📞 ${e(c.tel||'—')} · ${e(c.ref||'')}</div>
+</div>
+<button class="btn btn-secondary" style="padding:4px 10px;font-size:10px;" onclick="remplirDepuisClient('${c.id}')">
+<i class="fa-solid fa-pen"></i> Modifier
+</button>
+</div>
+`).join("");
+}
+}
+
+function remplirDepuisClient(clientId){
+const cl = data.clients.find(c => c.id === clientId);
+if(!cl) return;
+document.getElementById('cli_nom').value = cl.nom || '';
+document.getElementById('cli_prenom').value = cl.prenom || '';
+document.getElementById('cli_tel').value = cl.tel || '';
+document.getElementById('cli_adr').value = cl.adr || '';
+document.getElementById('cli_type').value = cl.type || 'Particulier';
+document.getElementById('cli_email').value = cl.email || '';
+document.getElementById('cli_note').value = cl.note || '';
+majRefAuto();
+majProgression();
+majPreviewClient();
+toast("Client chargé pour modification.", "info");
+}
+
+// ========================================
+// VALIDATION TÉLÉPHONE EN DIRECT
+// ========================================
+function validerTelephone(input){
+const feedback = document.getElementById('tel_feedback');
+if(!feedback) return;
+const val = input.value.replace(/\D/g,'');
+input.value = val;
+if(val.length === 0){
+feedback.innerHTML = '';
+input.style.borderColor = '#fff';
+} else if(val.length < 9){
+feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore ' + (9 - val.length) + ' chiffre(s)</span>';
+input.style.borderColor = '#f59e0b';
+} else if(val.length === 9){
+feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>';
+input.style.borderColor = '#10b981';
+} else {
+feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>';
+input.style.borderColor = '#e50914';
+}
+}
+
+// ========================================
+// BARRE DE PROGRESSION
+// ========================================
+function majProgression(){
+const nom = document.getElementById('cli_nom')?.value || '';
+const tel = document.getElementById('cli_tel')?.value || '';
+const adr = document.getElementById('cli_adr')?.value || '';
+const type = document.getElementById('cli_type')?.value || '';
+
+let champs = 0;
+let total = 4;
+if(nom.trim()) champs++;
+if(tel.trim() && tel.length === 9) champs++;
+if(adr.trim()) champs++;
+if(type) champs++;
+
+const pct = Math.round((champs / total) * 100);
+const bar = document.getElementById('progression_bar');
+const txt = document.getElementById('progression_pct');
+if(bar) bar.style.width = pct + '%';
+if(txt) txt.textContent = pct + '%';
+
+majPreviewClient();
+}
+
+// ========================================
+// PRÉVISUALISATION CARTE CLIENT
+// ========================================
+function majPreviewClient(){
+const nom = document.getElementById('cli_nom')?.value || '';
+const prenom = document.getElementById('cli_prenom')?.value || '';
+const tel = document.getElementById('cli_tel')?.value || '';
+const type = document.getElementById('cli_type')?.value || 'Particulier';
+const ref = document.getElementById('cli_ref_auto')?.value || '—';
+
+const avatar = document.getElementById('preview_avatar');
+const previewNom = document.getElementById('preview_nom');
+const previewRef = document.getElementById('preview_ref');
+const previewTel = document.getElementById('preview_tel');
+const previewType = document.getElementById('preview_type');
+const previewWhatsapp = document.getElementById('preview_whatsapp');
+const previewAppel = document.getElementById('preview_appel');
+
+if(avatar) avatar.textContent = nom ? nom.substring(0,2).toUpperCase() : '?';
+if(previewNom) previewNom.textContent = (nom + ' ' + prenom).trim() || 'Nom du client';
+if(previewRef) previewRef.textContent = 'Réf: ' + ref;
+if(previewTel) previewTel.textContent = '📞 ' + (tel || '—');
+if(previewType) previewType.textContent = (type === 'Entreprise' ? '🏢' : '👤') + ' ' + type;
+
+if(previewWhatsapp){
+if(tel && tel.length === 9){
+previewWhatsapp.href = 'https://wa.me/224' + tel;
+previewWhatsapp.style.opacity = '1';
+previewWhatsapp.style.pointerEvents = 'auto';
+} else {
+previewWhatsapp.href = '#';
+previewWhatsapp.style.opacity = '0.4';
+previewWhatsapp.style.pointerEvents = 'none';
+}
+}
+if(previewAppel){
+if(tel && tel.length === 9){
+previewAppel.href = 'tel:+224' + tel;
+previewAppel.style.opacity = '1';
+previewAppel.style.pointerEvents = 'auto';
+} else {
+previewAppel.href = '#';
+previewAppel.style.opacity = '0.4';
+previewAppel.style.pointerEvents = 'none';
+}
+}
 }
 /* =========================================
 MISE À JOUR AUTO DE LA RÉFÉRENCE CLIENT
@@ -6648,128 +7260,118 @@ function majRefAuto(){
 SAUVEGARDE CLIENT + VÉHICULE
 ========================================= */
 async function sauvegarderClient(id) {
-    const modal = document.getElementById('modal-client');
-    if (!modal) return;
+const modal = document.getElementById('modal-client');
+if (!modal) return;
 
-    // ✅ Récupération des valeurs
-    const nom = $("cli_nom").value.trim();
-    const prenom = $("cli_prenom").value.trim();
-    const tel = $("cli_tel").value.trim().replace(/\s/g, '').replace('+224', '');
-    const adr = $("cli_adr").value.trim();
-    const type = $("cli_type").value;
+// Récupération des valeurs
+const nom = $("cli_nom").value.trim();
+const prenom = $("cli_prenom")?.value.trim() || "";
+const tel = $("cli_tel").value.trim().replace(/\s/g, '').replace('+224', '');
+const adr = $("cli_adr").value.trim();
+const type = $("cli_type").value;
 
-    // ✅ Validations
-    if (!nom) {
-        toast("Le nom est obligatoire.", "error");
-        return;
-    }
-    if (!tel || tel.length !== 9) {
-        toast("Le téléphone doit contenir 9 chiffres.", "error");
-        return;
-    }
-    if (!adr) {
-        toast("L'adresse est obligatoire.", "error");
-        return;
-    }
+// ✅ Nouveaux champs entreprise
+const contact = $("cli_contact")?.value.trim() || "";
+const tel_contact = $("cli_tel_contact")?.value.trim() || "";
+const nif = $("cli_nif")?.value.trim().toUpperCase() || "";
+const rccm = $("cli_rccm")?.value.trim().toUpperCase() || "";
 
-    // ✅ Concaténation Nom + Prénom
-    const nomComplet = prenom ? `${nom} ${prenom}` : nom;
+// Validations de base
+if (!nom) { toast("Le nom est obligatoire.", "error"); return; }
+if (!tel || tel.length !== 9) { toast("Le téléphone doit contenir 9 chiffres.", "error"); return; }
+if (!adr) { toast("L'adresse est obligatoire.", "error"); return; }
 
-    // ✅ Génération auto de la référence
-    const prefix = type === "Entreprise" ? "SOC" : "PART";
-    const rows = (data.clients || []).filter(x => (x.ref || "").startsWith(prefix + "-"));
-    const nums = rows.map(r => parseInt((r.ref || "").split("-")[1], 10) || 0);
-    const max = nums.length > 0 ? Math.max(...nums) : 0;
-    const ref = prefix + "-" + String(max + 1).padStart(4, "0");
+// ✅ Validations spécifiques Entreprise
+if (type === "Entreprise") {
+if (!contact) { toast("La personne à contacter est obligatoire pour une société.", "error"); return; }
+if (!nif) { toast("Le NIF est obligatoire pour une société.", "error"); return; }
+if (!rccm) { toast("Le RCCM est obligatoire pour une société.", "error"); return; }
+}
 
-    // ✅ Payload client
-    const clientPayload = {
-        nom: nomComplet,
-        prenom: prenom,
-        tel: tel,
-        adr: adr,
-        type: type,
-        ref: ref
-    };
+// Concaténation Nom + Prénom (seulement pour Particulier)
+const nomComplet = (type === 'Particulier' && prenom) ? `${nom} ${prenom}` : nom;
 
-    // ✅ Gestion de l'ajout de véhicule
-    const ajouterVehicule = document.getElementById('cli_add_veh_cb')?.checked || false;
-    const veh_marque = $("veh_marque")?.value.trim().toUpperCase() || "";
-    const veh_modele = $("veh_modele")?.value.trim().toUpperCase() || "";
-    const veh_immat = $("veh_immat")?.value.trim().toUpperCase() || "";
-    const veh_vin = $("veh_vin")?.value.trim().toUpperCase() || "";
-    const veh_carb = $("veh_carb")?.value || "";
-    const veh_boite = $("veh_boite")?.value || "";
-    const veh_km = +$("veh_km")?.value || 0;
+// Génération auto de la référence
+const prefix = type === "Entreprise" ? "SOC" : "PART";
+const rows = (data.clients || []).filter(x => (x.ref || "").startsWith(prefix + "-"));
+const nums = rows.map(r => parseInt((r.ref || "").split("-")[1], 10) || 0);
+const max = nums.length > 0 ? Math.max(...nums) : 0;
+const ref = prefix + "-" + String(max + 1).padStart(4, "0");
 
-    // ✅ Validation véhicule si la case est cochée
-    if (ajouterVehicule && (!veh_marque || !veh_modele || !veh_immat)) {
-        toast("Véhicule : marque, modèle et immatriculation obligatoires.", "error");
-        return;
-    }
+// ✅ Payload client complet
+const clientPayload = {
+nom: nomComplet,
+prenom: type === 'Particulier' ? prenom : "",
+tel: tel,
+adr: adr,
+type: type,
+ref: ref,
+contact: contact,
+tel_contact: tel_contact,
+nif: nif,
+rccm: rccm
+};
 
-    // ✅ Bouton en chargement
-    const btn = modal.querySelector('.client-v3-btn-save');
-    if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
-        btn.disabled = true;
-    }
+// Gestion de l'ajout de véhicule
+const ajouterVehicule = document.getElementById('cli_add_veh_cb')?.checked || false;
+const veh_marque = $("veh_marque")?.value.trim().toUpperCase() || "";
+const veh_modele = $("veh_modele")?.value.trim().toUpperCase() || "";
+const veh_immat = $("veh_immat")?.value.trim().toUpperCase() || "";
+const veh_vin = $("veh_vin")?.value.trim().toUpperCase() || "";
+const veh_carb = $("veh_carb")?.value || "";
+const veh_boite = $("veh_boite")?.value || "";
+const veh_km = +$("veh_km")?.value || 0;
 
-    try {
-        let clientId = id;
+if (ajouterVehicule && (!veh_marque || !veh_modele || !veh_immat)) {
+toast("Véhicule : marque, modèle et immatriculation obligatoires.", "error");
+return;
+}
 
-        // ✅ 1. Enregistrer le client (création ou modification)
-        if (id) {
-            // Modification : on garde la ref existante
-            const existing = data.clients.find(x => x.id === id);
-            if (existing && existing.ref) {
-                clientPayload.ref = existing.ref;
-            }
-            const { error } = await supa.from("clients").update(clientPayload).eq("id", id);
-            if (error) throw error;
-            await jlog("Modification client", nomComplet, `Type: ${type}`);
-        } else {
-            // Création
-            clientPayload.created_by = session.user.id;
-            const { data: newClient, error } = await supa.from("clients").insert(clientPayload).select().single();
-            if (error) throw error;
-            clientId = newClient.id;
-            await jlog("Création client", nomComplet, `Type: ${type}, Ref: ${ref}`);
-        }
+// Bouton en chargement
+const btn = modal.querySelector('.client-v3-btn-save');
+if (btn) { btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; btn.disabled = true; }
 
-        // ✅ 2. Enregistrer le véhicule (si la case est cochée, en création OU modification)
-        if (ajouterVehicule) {
-            const vehiculePayload = {
-                client_id: clientId,
-                marque: veh_marque,
-                modele: veh_modele,
-                immat: veh_immat,
-                vin: veh_vin,
-                carburant: veh_carb,
-                boite: veh_boite,
-                kilometrage: veh_km,
-                created_by: session.user.id
-            };
+try {
+let clientId = id;
+if (id) {
+const existing = data.clients.find(x => x.id === id);
+if (existing && existing.ref) clientPayload.ref = existing.ref;
+const { error } = await supa.from("clients").update(clientPayload).eq("id", id);
+if (error) throw error;
+await jlog("Modification client", nomComplet, `Type: ${type}`);
+} else {
+clientPayload.created_by = session.user.id;
+const { data: newClient, error } = await supa.from("clients").insert(clientPayload).select().single();
+if (error) throw error;
+clientId = newClient.id;
+await jlog("Création client", nomComplet, `Type: ${type}, Ref: ${ref}`);
+}
 
-            const { error: vehError } = await supa.from("vehicules").insert(vehiculePayload);
-            if (vehError) throw vehError;
+if (ajouterVehicule) {
+const vehiculePayload = {
+client_id: clientId,
+marque: veh_marque,
+modele: veh_modele,
+immat: veh_immat,
+vin: veh_vin,
+carburant: veh_carb,
+boite: veh_boite,
+kilometrage: veh_km,
+created_by: session.user.id
+};
+const { error: vehError } = await supa.from("vehicules").insert(vehiculePayload);
+if (vehError) throw vehError;
+await jlog("Ajout véhicule", `${veh_marque} ${veh_modele} (${veh_immat})`, `Client: ${nomComplet}`);
+}
 
-            await jlog("Ajout véhicule", `${veh_marque} ${veh_modele} (${veh_immat})`, `Client: ${nomComplet}`);
-        }
-
-        // ✅ 3. Fermer le modal et recharger
-        modal.remove();
-        toast(ajouterVehicule ? "✅ Client et véhicule enregistrés !" : "✅ Client enregistré !");
-        await loadAllData();
-
-    } catch (err) {
-        console.error("Erreur sauvegarde client :", err);
-        toast("Erreur : " + err.message, "error");
-        if (btn) {
-            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer';
-            btn.disabled = false;
-        }
-    }
+modal.remove();
+toast(ajouterVehicule ? "✅ Client et véhicule enregistrés !" : "✅ Client enregistré !");
+await loadAllData();
+} catch (err) {
+console.error("Erreur sauvegarde client :", err);
+toast("Erreur : " + err.message, "error");
+if (btn) { btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
+}
 }
 function ouvrirModalFournisseur(id=null){
   let fo={nom:"",prenom:"",contact:"",telephone:"",adresse:"", justificatif:""};
@@ -11320,97 +11922,451 @@ q = valeur;
 st_page = 1;
 renderStock(document.getElementById('app'));
 }
-function ouvrirModalTech(id = null){
-let t = {nom:"", prenom:"", specialite:"", telephone:"", adresse:""};
-if(id) t = data.techs.find(x => x.id === id) || t;
-const modal = document.createElement('div');
-modal.className = 'modal-overlay';
-modal.id = 'modal-tech';
-modal.innerHTML=`
-<div class="modal modal-tech-v2">
-<div class="tech-v2-header">
-<img src="${LOGO_URL}" alt="Logo" class="tech-v2-logo" onerror="this.style.display='none'">
-<button class="tech-v2-close" onclick="document.getElementById('modal-tech').remove()">
-<i class="fa-solid fa-xmark"></i>
-</button>
-</div>
-<div style="padding: 0 20px;">
-<div class="tech-v2-ribbon">
-<i class="fa-solid fa-wrench"></i>
-<h3>${id ? 'Modifier technicien' : 'Nouveau technicien'}</h3>
-</div>
-</div>
-<div class="tech-v2-body">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-<div class="tech-v2-fieldset">
-<label class="tech-v2-label"><i class="fa-solid fa-user"></i> Prénom <span class="req">*</span></label>
-<input id="tech_prenom" type="text" class="tech-v2-input" value="${e(t.prenom)}" placeholder="Ex. : Souleymane">
-</div>
-<div class="tech-v2-fieldset">
-<label class="tech-v2-label"><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
-<input id="tech_nom" type="text" class="tech-v2-input" value="${e(t.nom)}" placeholder="Ex. : Diallo">
-</div>
-</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-<div class="tech-v2-fieldset">
-<label class="tech-v2-label"><i class="fa-solid fa-gear"></i> Spécialité <span class="req">*</span></label>
-<select id="tech_spec" class="tech-v2-input">
-<option value="">Choisir une spécialité...</option>
-<option value="Mécanicien" ${t.specialite==='Mécanicien'?'selected':''}>Mécanicien</option>
-<option value="Électricien" ${t.specialite==='Électricien'?'selected':''}>Électricien</option>
-<option value="Carrossier" ${t.specialite==='Carrossier'?'selected':''}>Carrossier</option>
-<option value="Peintre" ${t.specialite==='Peintre'?'selected':''}>Peintre</option>
-<option value="Chef d'atelier" ${t.specialite==="Chef d'atelier"?'selected':''}>Chef d'atelier</option>
-</select>
-</div>
-<div class="tech-v2-fieldset">
-<label class="tech-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
-<input id="tech_tel" type="text" class="tech-v2-input" value="${e(t.telephone || '')}" placeholder="Ex. : +224 621 00 00 00">
-</div>
-</div>
-<div class="tech-v2-fieldset">
-<label class="tech-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse</label>
-<input id="tech_adresse" type="text" class="tech-v2-input" value="${e(t.adresse || '')}" placeholder="Ex. : Kaloum, Conakry">
-</div>
-</div>
-<div class="tech-v2-footer">
-<button type="button" class="tech-v2-btn-annuler" onclick="document.getElementById('modal-tech').remove()">
-<i class="fa-solid fa-circle-xmark"></i> Annuler
-</button>
-<button type="button" class="tech-v2-btn-save" onclick="sauvegarderTech('${id||''}')">
-<i class="fa-solid fa-floppy-disk"></i> Enregistrer
-</button>
-</div>
-</div>`;
-document.body.appendChild(modal);
+function ouvrirModalTech(id = null) {
+    let t = { nom: "", prenom: "", specialite: "", telephone: "", adresse: "", statut: "Actif" };
+    if (id) t = data.techs.find(x => x.id === id) || t;
+
+    // KPI techniciens
+    const total = data.techs.length;
+    const actifs = data.techs.filter(t => !t.statut || t.statut === "Actif").length;
+    const specialites = [...new Set(data.techs.map(t => t.specialite).filter(s => s))].length;
+    
+    // Interventions par technicien
+    const interventionsParTech = {};
+    data.techs.forEach(t => { interventionsParTech[t.id] = 0; });
+    data.factures.filter(fa => fa.statut === "Payé").forEach(fa => {
+        if (fa.technicien_id && interventionsParTech[fa.technicien_id] !== undefined) {
+            interventionsParTech[fa.technicien_id]++;
+        }
+    });
+
+    // 5 derniers techniciens créés
+    const derniersTechs = [...data.techs]
+        .filter(t => t.created_at)
+        .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))
+        .slice(0, 5);
+
+    // Icônes par spécialité
+    const specIcons = {
+        'Mécanicien': 'fa-wrench',
+        'Électricien': 'fa-bolt',
+        'Carrossier': 'fa-car',
+        'Peintre': 'fa-paint-roller',
+        "Chef d'atelier": 'fa-user-tie'
+    };
+
+    // Couleurs par spécialité
+    const specColors = {
+        'Mécanicien': { bg: 'rgba(229,9,20,.15)', border: 'rgba(229,9,20,.4)', text: '#e50914' },
+        'Électricien': { bg: 'rgba(245,158,11,.15)', border: 'rgba(245,158,11,.4)', text: '#f59e0b' },
+        'Carrossier': { bg: 'rgba(59,130,246,.15)', border: 'rgba(59,130,246,.4)', text: '#3b82f6' },
+        'Peintre': { bg: 'rgba(168,85,247,.15)', border: 'rgba(168,85,247,.4)', text: '#a855f7' },
+        "Chef d'atelier": { bg: 'rgba(16,185,129,.15)', border: 'rgba(16,185,129,.4)', text: '#10b981' }
+    };
+
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'modal-tech';
+    modal.innerHTML = `
+    <div class="modal modal-tech-v2">
+        <!-- HEADER V2 -->
+        <div class="tech-v2-header">
+            <img src="${LOGO_URL}" alt="Logo" class="tech-v2-logo" onerror="this.style.display='none'">
+            <button class="tech-v2-close" onclick="document.getElementById('modal-tech').remove()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div style="padding: 0 20px;">
+            <div class="tech-v2-ribbon">
+                <i class="fa-solid fa-wrench"></i>
+                <h3>${id ? 'Modifier technicien' : 'Nouveau technicien'}</h3>
+            </div>
+        </div>
+
+        <!-- KPI BAR -->
+        <div style="background:#0a0a0a;padding:10px 25px;display:flex;gap:15px;border-bottom:1px solid #222;">
+            <div style="flex:1;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+                <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Total</div>
+                <div style="font-size:18px;font-weight:900;color:#10b981;">${total}</div>
+            </div>
+            <div style="flex:1;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+                <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Actifs</div>
+                <div style="font-size:18px;font-weight:900;color:#3b82f6;">${actifs}</div>
+            </div>
+            <div style="flex:1;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+                <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Spécialités</div>
+                <div style="font-size:18px;font-weight:900;color:#a855f7;">${specialites}</div>
+            </div>
+        </div>
+
+        <!-- BARRE DE PROGRESSION -->
+        <div style="padding:15px 25px 5px 25px;background:#050505;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:11px;color:#a1a1aa;">Progression du formulaire</span>
+                <span id="tech_progression_pct" style="font-size:11px;color:#ff1a1a;font-weight:700;">0%</span>
+            </div>
+            <div style="background:#222;height:6px;border-radius:3px;overflow:hidden;">
+                <div id="tech_progression_bar" style="background:linear-gradient(90deg,#ff1a1a,#ff4d6d);height:100%;width:0%;border-radius:3px;transition:width 0.3s;"></div>
+            </div>
+        </div>
+
+        <!-- BODY V2 -->
+        <div class="tech-v2-body">
+
+            <!-- RECHERCHE ANTI-DOUBLON -->
+            <div class="tech-v2-section" style="border-color:#3b82f6;">
+                <div class="tech-v2-section-title" style="background:linear-gradient(90deg,#3b82f6,#1d4ed8);">
+                    <i class="fa-solid fa-magnifying-glass"></i> Recherche anti-doublon
+                </div>
+                <div style="margin-top:10px;">
+                    <input type="text" id="tech_search_doublon" class="tech-v2-input"
+                        placeholder="🔍 Tapez un nom ou téléphone pour vérifier..."
+                        oninput="rechercherDoublonTech(this.value)" style="border-color:#3b82f6 !important;">
+                    <div id="tech_doublon_results" style="margin-top:10px;"></div>
+                </div>
+            </div>
+
+            <!-- Section Informations -->
+            <div class="tech-v2-section">
+                <div class="tech-v2-section-title">
+                    <i class="fa-solid fa-user"></i> Informations technicien
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="tech-v2-fieldset">
+                        <label class="tech-v2-label"><i class="fa-solid fa-user"></i> Prénom <span class="req">*</span></label>
+                        <input id="tech_prenom" type="text" class="tech-v2-input" value="${e(t.prenom)}" placeholder="Ex. : Souleymane" oninput="majProgressionTech()">
+                    </div>
+                    <div class="tech-v2-fieldset">
+                        <label class="tech-v2-label"><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
+                        <input id="tech_nom" type="text" class="tech-v2-input" value="${e(t.nom)}" placeholder="Ex. : Diallo" oninput="majProgressionTech()">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div class="tech-v2-fieldset">
+                        <label class="tech-v2-label"><i class="fa-solid fa-gear"></i> Spécialité <span class="req">*</span></label>
+                        <select id="tech_spec" class="tech-v2-input" onchange="majProgressionTech()">
+                            <option value="">Choisir une spécialité...</option>
+                            <option value="Mécanicien" ${t.specialite==='Mécanicien'?'selected':''}>🔧 Mécanicien</option>
+                            <option value="Électricien" ${t.specialite==='Électricien'?'selected':''}>⚡ Électricien</option>
+                            <option value="Carrossier" ${t.specialite==='Carrossier'?'selected':''}>🚗 Carrossier</option>
+                            <option value="Peintre" ${t.specialite==='Peintre'?'selected':''}>🎨 Peintre</option>
+                            <option value="Chef d'atelier" ${t.specialite==="Chef d'atelier"?'selected':''}>👔 Chef d'atelier</option>
+                        </select>
+                    </div>
+                    <div class="tech-v2-fieldset">
+                        <label class="tech-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
+                        <input id="tech_tel" type="text" class="tech-v2-input" value="${e(t.telephone || '')}" placeholder="Ex. : 621000000" maxlength="9" oninput="validerTelephoneTech(this);majProgressionTech()">
+                        <div id="tech_tel_feedback" style="font-size:10px;margin-top:4px;height:14px;"></div>
+                    </div>
+                </div>
+
+                <div class="tech-v2-fieldset" style="margin-top:15px;">
+                    <label class="tech-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse</label>
+                    <input id="tech_adresse" type="text" class="tech-v2-input" value="${e(t.adresse || '')}" placeholder="Ex. : Kaloum, Conakry" oninput="majProgressionTech()">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div class="tech-v2-fieldset">
+                        <label class="tech-v2-label"><i class="fa-solid fa-circle-check"></i> Statut</label>
+                        <select id="tech_statut" class="tech-v2-input">
+                            <option value="Actif" ${t.statut==='Actif'?'selected':''}>✅ Actif</option>
+                            <option value="Congé" ${t.statut==='Congé'?'selected':''}>🏖️ En congé</option>
+                            <option value="Inactif" ${t.statut==='Inactif'?'selected':''}>⛔ Inactif</option>
+                        </select>
+                    </div>
+                    <div class="tech-v2-fieldset">
+                        <label class="tech-v2-label"><i class="fa-solid fa-briefcase"></i> Expérience</label>
+                        <select id="tech_experience" class="tech-v2-input">
+                            <option value="">—</option>
+                            <option value="Débutant" ${t.experience==='Débutant'?'selected':''}>Débutant (0-2 ans)</option>
+                            <option value="Intermédiaire" ${t.experience==='Intermédiaire'?'selected':''}>Intermédiaire (2-5 ans)</option>
+                            <option value="Confirmé" ${t.experience==='Confirmé'?'selected':''}>Confirmé (5-10 ans)</option>
+                            <option value="Expert" ${t.experience==='Expert'?'selected':''}>Expert (10+ ans)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRÉVISUALISATION CARTE TECHNICIEN -->
+            <div class="tech-v2-section" style="background:rgba(255,26,26,0.05);border-color:#ff1a1a;">
+                <div class="tech-v2-section-title">
+                    <i class="fa-solid fa-eye"></i> Aperçu carte technicien
+                </div>
+                <div id="tech_preview_card" style="margin-top:10px;background:#111;border:1px solid #333;border-radius:10px;padding:15px;display:flex;gap:15px;align-items:center;">
+                    <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ff1a1a,#990000);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex-shrink:0;" id="tech_preview_avatar">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <div style="flex:1;">
+                        <div style="font-size:16px;font-weight:800;color:#fff;" id="tech_preview_nom">Nom du technicien</div>
+                        <div style="font-size:11px;color:#a1a1aa;margin-top:3px;" id="tech_preview_spec">Spécialité</div>
+                        <div style="display:flex;gap:15px;margin-top:8px;flex-wrap:wrap;">
+                            <span style="font-size:11px;color:#a1a1aa;" id="tech_preview_tel">📞 —</span>
+                            <span style="font-size:11px;color:#a1a1aa;" id="tech_preview_statut">✅ Actif</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <a id="tech_preview_whatsapp" href="#" target="_blank" style="width:36px;height:36px;border-radius:8px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a id="tech_preview_appel" href="#" style="width:36px;height:36px;border-radius:8px;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;" title="Appeler">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DERNIERS TECHNICIENS -->
+            ${derniersTechs.length > 0 ? `
+            <div class="tech-v2-section" style="background:rgba(59,130,246,0.05);border-color:#3b82f6;">
+                <div class="tech-v2-section-title" style="background:linear-gradient(90deg,#3b82f6,#1d4ed8);">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Derniers techniciens
+                </div>
+                <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                    ${derniersTechs.map(tech => {
+                        const nbInterv = interventionsParTech[tech.id] || 0;
+                        const icon = specIcons[tech.specialite] || 'fa-wrench';
+                        const couleur = specColors[tech.specialite] || { bg: 'rgba(161,161,170,.15)', text: '#a1a1aa' };
+                        return `<div onclick="remplirDepuisTech('${tech.id}')" style="background:#111;border:1px solid #333;border-radius:8px;padding:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:0.2s;" onmouseover="this.style.borderColor='#ff1a1a'" onmouseout="this.style.borderColor='#333'">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <div style="width:36px;height:36px;border-radius:50%;background:${couleur.bg};color:${couleur.text};display:flex;align-items:center;justify-content:center;">
+                                    <i class="fa-solid ${icon}"></i>
+                                </div>
+                                <div>
+                                    <div style="font-size:12px;font-weight:700;color:#fff;">${e(tech.nom)} ${e(tech.prenom||'')}</div>
+                                    <div style="font-size:10px;color:#a1a1aa;">🔧 ${e(tech.specialite||'—')} · 📞 ${e(tech.telephone||'—')} · 🔨 ${nbInterv} interv.</div>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right" style="color:#ff1a1a;"></i>
+                        </div>`;
+                    }).join("")}
+                </div>
+            </div>
+            ` : ''}
+
+        </div>
+
+        <!-- FOOTER V2 -->
+        <div class="tech-v2-footer">
+            <button type="button" class="tech-v2-btn-annuler" onclick="document.getElementById('modal-tech').remove()">
+                <i class="fa-solid fa-circle-xmark"></i> Annuler
+            </button>
+            <button type="button" class="tech-v2-btn-save" onclick="sauvegarderTech('${id||''}')">
+                <i class="fa-solid fa-floppy-disk"></i> ${id ? 'Mettre à jour' : 'Enregistrer'}
+            </button>
+        </div>
+    </div>`;
+    document.body.appendChild(modal);
+
+    // Initialisation
+    majProgressionTech();
+    majPreviewTech();
+
+    // Écouteurs pour la prévisualisation
+    ['tech_nom', 'tech_prenom', 'tech_tel', 'tech_spec', 'tech_statut'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', majPreviewTech);
+            el.addEventListener('change', majPreviewTech);
+        }
+    });
+}
+
+// ========================================
+// RECHERCHE ANTI-DOUBLON TECHNICIEN
+// ========================================
+function rechercherDoublonTech(valeur) {
+    const container = document.getElementById('tech_doublon_results');
+    if (!container) return;
+
+    if (!valeur || valeur.length < 2) {
+        container.innerHTML = '';
+        return;
+    }
+
+    const search = valeur.toLowerCase();
+    const matches = data.techs.filter(t =>
+        (t.nom || '').toLowerCase().includes(search) ||
+        (t.prenom || '').toLowerCase().includes(search) ||
+        (t.telephone || '').includes(valeur)
+    ).slice(0, 4);
+
+    if (matches.length === 0) {
+        container.innerHTML = '<div style="padding:8px;color:#10b981;font-size:11px;"><i class="fa-solid fa-circle-check"></i> Aucun doublon trouvé. Vous pouvez créer ce technicien.</div>';
+    } else {
+        container.innerHTML = `<div style="padding:8px;color:#f59e0b;font-size:11px;margin-bottom:8px;"><i class="fa-solid fa-triangle-exclamation"></i> ${matches.length} technicien(s) similaire(s) :</div>` +
+        matches.map(t => `
+            <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#fff;">${e(t.nom)} ${e(t.prenom||'')}</div>
+                    <div style="font-size:10px;color:#a1a1aa;">🔧 ${e(t.specialite||'—')} · 📞 ${e(t.telephone||'—')}</div>
+                </div>
+                <button class="btn btn-secondary" style="padding:4px 10px;font-size:10px;" onclick="remplirDepuisTech('${t.id}')">
+                    <i class="fa-solid fa-pen"></i> Modifier
+                </button>
+            </div>
+        `).join("");
+    }
+}
+
+function remplirDepuisTech(techId) {
+    const t = data.techs.find(x => x.id === techId);
+    if (!t) return;
+    document.getElementById('tech_nom').value = t.nom || '';
+    document.getElementById('tech_prenom').value = t.prenom || '';
+    document.getElementById('tech_spec').value = t.specialite || '';
+    document.getElementById('tech_tel').value = t.telephone || '';
+    document.getElementById('tech_adresse').value = t.adresse || '';
+    document.getElementById('tech_statut').value = t.statut || 'Actif';
+    document.getElementById('tech_experience').value = t.experience || '';
+    majProgressionTech();
+    majPreviewTech();
+    toast("Technicien chargé pour modification.", "info");
+}
+
+// ========================================
+// VALIDATION TÉLÉPHONE TECHNICIEN
+// ========================================
+function validerTelephoneTech(input) {
+    const feedback = document.getElementById('tech_tel_feedback');
+    if (!feedback) return;
+    const val = input.value.replace(/\D/g, '');
+    input.value = val;
+    if (val.length === 0) {
+        feedback.innerHTML = '';
+        input.style.borderColor = '#fff';
+    } else if (val.length < 9) {
+        feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore ' + (9 - val.length) + ' chiffre(s)</span>';
+        input.style.borderColor = '#f59e0b';
+    } else if (val.length === 9) {
+        feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>';
+        input.style.borderColor = '#10b981';
+    } else {
+        feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>';
+        input.style.borderColor = '#e50914';
+    }
+}
+
+// ========================================
+// BARRE DE PROGRESSION TECHNICIEN
+// ========================================
+function majProgressionTech() {
+    const nom = document.getElementById('tech_nom')?.value || '';
+    const prenom = document.getElementById('tech_prenom')?.value || '';
+    const spec = document.getElementById('tech_spec')?.value || '';
+    const tel = document.getElementById('tech_tel')?.value || '';
+
+    let champs = 0;
+    const total = 4;
+    if (nom.trim()) champs++;
+    if (prenom.trim()) champs++;
+    if (spec) champs++;
+    if (tel.trim() && tel.length === 9) champs++;
+
+    const pct = Math.round((champs / total) * 100);
+    const bar = document.getElementById('tech_progression_bar');
+    const txt = document.getElementById('tech_progression_pct');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = pct + '%';
+
+    majPreviewTech();
+}
+
+// ========================================
+// PRÉVISUALISATION CARTE TECHNICIEN
+// ========================================
+function majPreviewTech() {
+    const nom = document.getElementById('tech_nom')?.value || '';
+    const prenom = document.getElementById('tech_prenom')?.value || '';
+    const spec = document.getElementById('tech_spec')?.value || '';
+    const tel = document.getElementById('tech_tel')?.value || '';
+    const statut = document.getElementById('tech_statut')?.value || 'Actif';
+
+    const specIcons = {
+        'Mécanicien': 'fa-wrench',
+        'Électricien': 'fa-bolt',
+        'Carrossier': 'fa-car',
+        'Peintre': 'fa-paint-roller',
+        "Chef d'atelier": 'fa-user-tie'
+    };
+
+    const avatar = document.getElementById('tech_preview_avatar');
+    const previewNom = document.getElementById('tech_preview_nom');
+    const previewSpec = document.getElementById('tech_preview_spec');
+    const previewTel = document.getElementById('tech_preview_tel');
+    const previewStatut = document.getElementById('tech_preview_statut');
+    const previewWhatsapp = document.getElementById('tech_preview_whatsapp');
+    const previewAppel = document.getElementById('tech_preview_appel');
+
+    const icon = specIcons[spec] || 'fa-wrench';
+    if (avatar) {
+        avatar.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    }
+    if (previewNom) previewNom.textContent = (nom + ' ' + prenom).trim() || 'Nom du technicien';
+    if (previewSpec) previewSpec.textContent = spec || 'Spécialité';
+    if (previewTel) previewTel.textContent = '📞 ' + (tel || '—');
+    if (previewStatut) {
+        const icone = statut === 'Actif' ? '✅' : statut === 'Congé' ? '🏖️' : '⛔';
+        previewStatut.textContent = icone + ' ' + statut;
+    }
+
+    if (previewWhatsapp) {
+        if (tel && tel.length === 9) {
+            previewWhatsapp.href = 'https://wa.me/224' + tel;
+            previewWhatsapp.style.opacity = '1';
+            previewWhatsapp.style.pointerEvents = 'auto';
+        } else {
+            previewWhatsapp.href = '#';
+            previewWhatsapp.style.opacity = '0.4';
+            previewWhatsapp.style.pointerEvents = 'none';
+        }
+    }
+    if (previewAppel) {
+        if (tel && tel.length === 9) {
+            previewAppel.href = 'tel:+224' + tel;
+            previewAppel.style.opacity = '1';
+            previewAppel.style.pointerEvents = 'auto';
+        } else {
+            previewAppel.href = '#';
+            previewAppel.style.opacity = '0.4';
+            previewAppel.style.pointerEvents = 'none';
+        }
+    }
 }
 async function sauvegarderTech(id){
-const prenom=$("tech_prenom").value.trim();
-const nom=$("tech_nom").value.trim();
-const specialite=$("tech_spec").value;
-const telephone=$("tech_tel").value.trim();
-const adresse=$("tech_adresse").value.trim();
-if(!prenom||!nom||!specialite||!telephone){
-toast("Veuillez remplir tous les champs obligatoires (*).","error");
-return;
-}
-const payload={nom, prenom, specialite, telephone, adresse, statut: "Actif"};
-try{
-if(id){
-const{error}=await supa.from("techniciens").update(payload).eq("id",id);
-if(error) throw error;
-await jlog("Modification technicien", `${prenom} ${nom}`, "");
-}else{
-const{error}=await supa.from("techniciens").insert(payload);
-if(error) throw error;
-await jlog("Nouveau technicien", `${prenom} ${nom}`, specialite);
-}
-document.getElementById('modal-tech').remove();
-toast("Technicien enregistré !");
-await loadAllData();
-}catch(err){
-toast("Erreur : "+err.message,"error");
-}
+    const prenom=$("tech_prenom").value.trim();
+    const nom=$("tech_nom").value.trim();
+    const specialite=$("tech_spec").value;
+    const telephone=$("tech_tel").value.trim();
+    const adresse=$("tech_adresse").value.trim();
+    
+    if(!prenom||!nom||!specialite||!telephone){
+        toast("Veuillez remplir tous les champs obligatoires (*).","error");
+        return;
+    }
+    
+    // ✅ Payload SANS created_by (colonne inexistante)
+    const payload = { nom, prenom, specialite, telephone, adresse, statut: "Actif" };
+    
+    try{
+        if(id){
+            const{error}=await supa.from("techniciens").update(payload).eq("id",id);
+            if(error) throw error;
+            await jlog("Modification technicien", `${prenom} ${nom}`, specialite);
+        } else {
+            // ✅ On retire la ligne created_by
+            const{error}=await supa.from("techniciens").insert(payload);
+            if(error) throw error;
+            await jlog("Nouveau technicien", `${prenom} ${nom}`, specialite);
+        }
+        document.getElementById('modal-tech').remove();
+        toast("✅ Technicien enregistré !");
+        await loadAllData();
+    }catch(err){
+        toast("❌ Erreur : "+err.message,"error");
+        console.error("Erreur sauvegarde technicien:", err);
+    }
 }
 async function deleteTech(id){
 if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
@@ -11862,8 +12818,21 @@ function exporterTechsCSV(){
     toast(`${liste.length} technicien(s) exporté(s) !`, "success");
 }
 function ouvrirModalEmploye(id=null){
-let emp={nom:"",prenom:"",poste:"",telephone:"",salaire:0,date_embauche:""};
+let emp={nom:"",prenom:"",poste:"",service:"",telephone:"",salaire_base:0,date_embauche:"",type:"Personne Physique",statut:"Actif",adresse:"",email:""};
 if(id) emp=data.employes.find(x=>x.id===id)||emp;
+
+// KPI en temps réel
+const totalEmp = data.employes.length;
+const actifs = data.employes.filter(e => !e.statut || e.statut === "Actif").length;
+const masseSalariale = data.employes.filter(e => !e.statut || e.statut === "Actif").reduce((a,e)=>a+(+e.salaire_base||0),0);
+
+// Icônes par poste
+const posteIcons = {
+'Mécanicien':'fa-wrench','Électricien':'fa-bolt','Carrossier':'fa-car',
+"Chef d'atelier":'fa-user-tie','Secrétaire':'fa-desktop','Comptable':'fa-calculator',
+'Directeur':'fa-crown','Gardien':'fa-shield-halved','Magasinier':'fa-boxes-stacked','Autre':'fa-briefcase'
+};
+
 const modal=document.createElement('div');
 modal.className='modal-overlay';
 modal.id='modal-employe';
@@ -11881,108 +12850,546 @@ modal.innerHTML=`
 <h3>${id ? 'Modifier employé' : 'Nouvel employé'}</h3>
 </div>
 </div>
+
+<!-- KPI BAR -->
+<div style="background:#0a0a0a;padding:10px 25px;display:flex;gap:15px;border-bottom:1px solid #222;">
+<div style="flex:1;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+<div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Total</div>
+<div style="font-size:18px;font-weight:900;color:#10b981;">${totalEmp}</div>
+</div>
+<div style="flex:1;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+<div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Actifs</div>
+<div style="font-size:18px;font-weight:900;color:#3b82f6;">${actifs}</div>
+</div>
+<div style="flex:1;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+<div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Masse salariale</div>
+<div style="font-size:18px;font-weight:900;color:#a855f7;">${f(masseSalariale)}</div>
+</div>
+</div>
+
 <div class="emp-v2-body">
+
+<!-- SECTION 1 : TYPE & IDENTITÉ -->
+<div class="emp-v2-section">
+<div class="emp-v2-section-title"><i class="fa-solid fa-user"></i> Informations personnelles</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
 <div class="emp-v2-fieldset">
-<label class="emp-v2-label"><i class="fa-solid fa-users"></i> Type de personne <span class="req">*</span></label>
-<select id="emp_type" class="emp-v2-input">
-<option value="Personne Physique" ${emp.type === 'Personne Physique' ? 'selected' : ''}>Personne Physique</option>
-<option value="Personne Morale" ${emp.type === 'Personne Morale' ? 'selected' : ''}>Personne Morale</option>
+<label class="emp-v2-label"><i class="fa-solid fa-users"></i> Type <span class="req">*</span></label>
+<select id="emp_type" class="emp-v2-input" onchange="toggleChampsEmploye()">
+<option value="Personne Physique" ${emp.type==='Personne Physique'?'selected':''}>👤 Personne Physique</option>
+<option value="Personne Morale" ${emp.type==='Personne Morale'?'selected':''}>🏢 Personne Morale</option>
 </select>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
 <div class="emp-v2-fieldset">
 <label class="emp-v2-label"><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
 <input id="emp_nom" type="text" class="emp-v2-input" value="${e(emp.nom)}" placeholder="Ex. : Diallo">
 </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px;">
 <div class="emp-v2-fieldset">
 <label class="emp-v2-label"><i class="fa-solid fa-user"></i> Prénom</label>
-<input id="emp_prenom" type="text" class="emp-v2-input" value="${e(emp.prenom)}" placeholder="Ex. : Souleymane">
+<input id="emp_prenom" type="text" class="emp-v2-input" value="${e(emp.prenom||'')}" placeholder="Ex. : Souleymane">
+</div>
+<div class="emp-v2-fieldset">
+<label class="emp-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
+<input id="emp_tel" type="text" class="emp-v2-input" value="${e(emp.telephone||'')}" placeholder="Ex. : 621000000" maxlength="9" oninput="validerTelephoneEmp(this)">
+<div id="emp_tel_feedback" style="font-size:10px;margin-top:4px;height:14px;"></div>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+
+<div class="emp-v2-fieldset" style="margin-top:15px;">
+<label class="emp-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse</label>
+<input id="emp_adresse" type="text" class="emp-v2-input" value="${e(emp.adresse||'')}" placeholder="Ex. : Kaloum, Conakry">
+</div>
+
+<!-- CHAMPS ENTREPRISE (cachés par défaut) -->
+<div id="champs_entreprise" style="display:${emp.type==='Personne Morale'?'block':'none'};margin-top:15px;background:rgba(168,85,247,0.08);border:1.5px solid #a855f7;border-radius:10px;padding:15px;">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+<i class="fa-solid fa-building" style="color:#a855f7;font-size:16px;"></i>
+<span style="color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;">Informations entreprise</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+<div class="emp-v2-fieldset">
+<label class="emp-v2-label"><i class="fa-solid fa-user-tie"></i> Personne à contacter <span class="req">*</span></label>
+<input id="emp_contact" type="text" class="emp-v2-input" value="${e(emp.contact||'')}" placeholder="Ex. : M. Diallo (Directeur)">
+</div>
+<div class="emp-v2-fieldset">
+<label class="emp-v2-label"><i class="fa-solid fa-envelope"></i> E-mail <span class="req">*</span></label>
+<input id="emp_email" type="email" class="emp-v2-input" value="${e(emp.email||'')}" placeholder="Ex. : contact@societe.com">
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px;">
+<div class="emp-v2-fieldset">
+<label class="emp-v2-label"><i class="fa-solid fa-id-card"></i> NIF <span class="req">*</span></label>
+<input id="emp_nif" type="text" class="emp-v2-input" value="${e(emp.nif||'')}" placeholder="N° Identification Fiscale" style="text-transform:uppercase;">
+</div>
+<div class="emp-v2-fieldset">
+<label class="emp-v2-label"><i class="fa-solid fa-file-contract"></i> RCCM <span class="req">*</span></label>
+<input id="emp_rccm" type="text" class="emp-v2-input" value="${e(emp.rccm||'')}" placeholder="Ex. : GN.TCC.2026.B.13913" style="text-transform:uppercase;">
+</div>
+</div>
+</div>
+</div>
+
+<!-- SECTION 2 : POSTE & SERVICE -->
+<div class="emp-v2-section">
+<div class="emp-v2-section-title"><i class="fa-solid fa-briefcase"></i> Poste & Service</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
 <div class="emp-v2-fieldset">
 <label class="emp-v2-label"><i class="fa-solid fa-briefcase"></i> Poste / Fonction <span class="req">*</span></label>
 <select id="emp_poste" class="emp-v2-input">
-<option value="">Choisir un poste / une fonction...</option>
-<option value="Mécanicien" ${emp.poste==='Mécanicien'?'selected':''}>Mécanicien</option>
-<option value="Électricien" ${emp.poste==='Électricien'?'selected':''}>Électricien</option>
-<option value="Carrossier" ${emp.poste==='Carrossier'?'selected':''}>Carrossier</option>
-<option value="Chef d'atelier" ${emp.poste==="Chef d'atelier"?'selected':''}>Chef d'atelier</option>
-<option value="Secrétaire" ${emp.poste==='Secrétaire'?'selected':''}>Secrétaire</option>
-<option value="Comptable" ${emp.poste==='Comptable'?'selected':''}>Comptable</option>
-<option value="Directeur" ${emp.poste==='Directeur'?'selected':''}>Directeur</option>
-<option value="Autre" ${emp.poste==='Autre'?'selected':''}>Autre</option>
+<option value="">Choisir un poste...</option>
+<option value="Mécanicien" ${emp.poste==='Mécanicien'?'selected':''}>🔧 Mécanicien</option>
+<option value="Électricien" ${emp.poste==='Électricien'?'selected':''}>⚡ Électricien</option>
+<option value="Carrossier" ${emp.poste==='Carrossier'?'selected':''}>🚗 Carrossier</option>
+<option value="Chef d'atelier" ${emp.poste==="Chef d'atelier"?'selected':''}>👔 Chef d'atelier</option>
+<option value="Secrétaire" ${emp.poste==='Secrétaire'?'selected':''}>🖥️ Secrétaire</option>
+<option value="Comptable" ${emp.poste==='Comptable'?'selected':''}>🧮 Comptable</option>
+<option value="Directeur" ${emp.poste==='Directeur'?'selected':''}>👑 Directeur</option>
+<option value="Gardien" ${emp.poste==='Gardien'?'selected':''}>🛡️ Gardien</option>
+<option value="Magasinier" ${emp.poste==='Magasinier'?'selected':''}>📦 Magasinier</option>
+<option value="Autre" ${emp.poste==='Autre'?'selected':''}>📋 Autre</option>
 </select>
 </div>
 <div class="emp-v2-fieldset">
 <label class="emp-v2-label"><i class="fa-solid fa-layer-group"></i> Service</label>
 <select id="emp_service" class="emp-v2-input">
 <option value="">Choisir un service...</option>
-<option value="Atelier" ${emp.service==='Atelier'?'selected':''}>Atelier</option>
-<option value="Administration" ${emp.service==='Administration'?'selected':''}>Administration</option>
-<option value="Commercial" ${emp.service==='Commercial'?'selected':''}>Commercial</option>
-<option value="Direction" ${emp.service==='Direction'?'selected':''}>Direction</option>
-<option value="Magasin" ${emp.service==='Magasin'?'selected':''}>Magasin</option>
+<option value="Atelier" ${emp.service==='Atelier'?'selected':''}>🔧 Atelier</option>
+<option value="Administration" ${emp.service==='Administration'?'selected':''}>📋 Administration</option>
+<option value="Commercial" ${emp.service==='Commercial'?'selected':''}>💼 Commercial</option>
+<option value="Direction" ${emp.service==='Direction'?'selected':''}>👑 Direction</option>
+<option value="Magasin" ${emp.service==='Magasin'?'selected':''}>📦 Magasin</option>
 </select>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-<div class="emp-v2-fieldset">
-<label class="emp-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
-<input id="emp_tel" type="text" class="emp-v2-input" value="${e(emp.telephone||'')}" placeholder="Ex. : +224 621 00 00 00">
 </div>
+
+<!-- SECTION 3 : RÉMUNÉRATION & EMBAUCHE -->
+<div class="emp-v2-section">
+<div class="emp-v2-section-title"><i class="fa-solid fa-coins"></i> Rémunération & Embauche</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:15px;">
 <div class="emp-v2-fieldset">
-<label class="emp-v2-label"><i class="fa-solid fa-coins"></i> Salaire de base (GNF) <span class="req">*</span></label>
-<input id="emp_salaire" type="number" class="emp-v2-input" value="${emp.salaire_base||emp.salaire||0}" placeholder="Ex. : 2500000" min="0">
+<label class="emp-v2-label"><i class="fa-solid fa-money-bill-wave"></i> Salaire de base (GNF) <span class="req">*</span></label>
+<div style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:nowrap;">
+<button type="button" class="emp-salaire-btn" onclick="changeSalaire(-50000)" style="background:#333;color:#fff;border:1px solid #555;padding:8px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px;flex-shrink:0;">−50k</button>
+<button type="button" class="emp-salaire-btn" onclick="changeSalaire(-10000)" style="background:#333;color:#fff;border:1px solid #555;padding:8px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px;flex-shrink:0;">−10k</button>
+<input id="emp_salaire" type="text" class="emp-v2-input" value="${emp.salaire_base?Number(emp.salaire_base).toLocaleString('fr-FR').replace(/\u202f/g,' '):'0'}" placeholder="0" style="text-align:center;font-size:18px;font-weight:900;flex:1;min-width:0;" oninput="formatSalaireEmploye(this)">
+<button type="button" class="emp-salaire-btn" onclick="changeSalaire(10000)" style="background:#333;color:#fff;border:1px solid #555;padding:8px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px;flex-shrink:0;">+10k</button>
+<button type="button" class="emp-salaire-btn" onclick="changeSalaire(50000)" style="background:#333;color:#fff;border:1px solid #555;padding:8px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px;flex-shrink:0;">+50k</button>
 </div>
 </div>
 <div class="emp-v2-fieldset">
 <label class="emp-v2-label"><i class="fa-solid fa-calendar-days"></i> Date d'embauche</label>
-<input id="emp_date" type="date" class="emp-v2-input" value="${emp.date_embauche||''}">
+<input id="emp_date" type="text" class="emp-v2-input" value="${emp.date_embauche?emp.date_embauche.split('-').reverse().join('/'):''}" placeholder="JJ/MM/AAAA">
 </div>
 </div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-top:15px;">
+<div class="emp-v2-fieldset" style="visibility:hidden;">
+<label class="emp-v2-label"><i class="fa-solid fa-circle-check"></i> Espace réservé</label>
+<input type="text" class="emp-v2-input" readonly style="opacity:0;">
+</div>
+<div class="emp-v2-fieldset">
+<label class="emp-v2-label"><i class="fa-solid fa-circle-check"></i> Statut</label>
+<select id="emp_statut" class="emp-v2-input">
+<option value="Actif" ${emp.statut==='Actif'?'selected':''}>✅ Actif</option>
+<option value="Congé" ${emp.statut==='Congé'?'selected':''}>🏖️ En congé</option>
+<option value="Inactif" ${emp.statut==='Inactif'?'selected':''}>⛔ Inactif</option>
+</select>
+</div>
+</div>
+</div>
+
+</div>
+
 <div class="emp-v2-footer">
 <button type="button" class="emp-v2-btn-annuler" onclick="document.getElementById('modal-employe').remove()">
 <i class="fa-solid fa-circle-xmark"></i> Annuler
 </button>
 <button type="button" class="emp-v2-btn-save" onclick="sauvegarderEmploye('${id||''}')">
-<i class="fa-solid fa-floppy-disk"></i> Enregistrer
+<i class="fa-solid fa-floppy-disk"></i> ${id ? 'Mettre à jour' : 'Enregistrer'}
 </button>
 </div>
 </div>`;
 document.body.appendChild(modal);
+
+// Flatpickr pour la date
+flatpickr("#emp_date", { locale:"fr", dateFormat:"d/m/Y", disableMobile:true });
+
+// Formatage du salaire
+const salaireInput = document.getElementById('emp_salaire');
+if(salaireInput) {
+salaireInput.addEventListener('input', function() {
+let value = this.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+this.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ') : "0";
+});
+}
+}
+// ========================================
+// AFFICHER/MASQUER CHAMPS ENTREPRISE
+// ========================================
+function toggleChampsEmploye(){
+const type = document.getElementById('emp_type')?.value || 'Personne Physique';
+const divEntreprise = document.getElementById('champs_entreprise');
+if(!divEntreprise) return;
+
+if(type === 'Personne Morale'){
+divEntreprise.style.display = 'block';
+divEntreprise.style.opacity = '0';
+divEntreprise.style.transform = 'translateY(-10px)';
+setTimeout(() => {
+divEntreprise.style.transition = 'all 0.3s ease';
+divEntreprise.style.opacity = '1';
+divEntreprise.style.transform = 'translateY(0)';
+}, 10);
+} else {
+divEntreprise.style.display = 'none';
+['emp_contact', 'emp_email', 'emp_nif', 'emp_rccm'].forEach(id => {
+const el = document.getElementById(id);
+if(el) el.value = '';
+});
+}
+}
+
+// ========================================
+// VALIDATION TÉLÉPHONE
+// ========================================
+function validerTelephoneEmp(input){
+const feedback = document.getElementById('emp_tel_feedback');
+if(!feedback) return;
+const val = input.value.replace(/\D/g,'');
+input.value = val;
+if(val.length === 0){ feedback.innerHTML = ''; input.style.borderColor = '#fff'; }
+else if(val.length < 9){ feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore '+(9-val.length)+' chiffre(s)</span>'; input.style.borderColor = '#f59e0b'; }
+else if(val.length === 9){ feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>'; input.style.borderColor = '#10b981'; }
+else { feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>'; input.style.borderColor = '#e50914'; }
+}
+
+// ========================================
+// BOUTONS SALAIRE +/-
+// ========================================
+function changeSalaire(delta){
+const input = document.getElementById('emp_salaire');
+if(!input) return;
+let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+let num = parseInt(value) || 0;
+num += delta;
+if(num < 0) num = 0;
+input.value = Number(num).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+}
+
+function formatSalaireEmploye(input){
+let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+input.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ') : "0";
+}
+// ========================================
+// BOUTONS SALAIRE +/-
+// ========================================
+function changeSalaire(delta){
+const input = document.getElementById('emp_salaire');
+if(!input) return;
+let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+let num = parseInt(value) || 0;
+num += delta;
+if(num < 0) num = 0;
+input.value = Number(num).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+}
+
+function formatSalaireEmploye(input){
+let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+input.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ') : "0";
+}
+// ========================================
+// RECHERCHE ANTI-DOUBLON EMPLOYÉ
+// ========================================
+function rechercherDoublonEmploye(valeur){
+const container = document.getElementById('emp_doublon_results');
+if(!container) return;
+
+if(!valeur || valeur.length < 2){
+container.innerHTML = '';
+return;
+}
+
+const search = valeur.toLowerCase();
+const matches = data.employes.filter(e =>
+(e.nom || '').toLowerCase().includes(search) ||
+(e.prenom || '').toLowerCase().includes(search) ||
+(e.telephone || '').includes(valeur)
+).slice(0, 4);
+
+if(matches.length === 0){
+container.innerHTML = '<div style="padding:8px;color:#10b981;font-size:11px;"><i class="fa-solid fa-circle-check"></i> Aucun doublon trouvé. Vous pouvez créer cet employé.</div>';
+} else {
+container.innerHTML = `<div style="padding:8px;color:#f59e0b;font-size:11px;margin-bottom:8px;"><i class="fa-solid fa-triangle-exclamation"></i> ${matches.length} employé(s) similaire(s) :</div>` +
+matches.map(e => `
+<div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+<div>
+<div style="font-size:12px;font-weight:700;color:#fff;">${e(e.nom)} ${e(e.prenom||'')}</div>
+<div style="font-size:10px;color:#a1a1aa;">💼 ${e(e.poste||'—')} · 📞 ${e(e.telephone||'—')}</div>
+</div>
+<button class="btn btn-secondary" style="padding:4px 10px;font-size:10px;" onclick="remplirDepuisEmploye('${e.id}')">
+<i class="fa-solid fa-pen"></i> Modifier
+</button>
+</div>
+`).join("");
+}
+}
+
+function remplirDepuisEmploye(empId){
+const e = data.employes.find(x => x.id === empId);
+if(!e) return;
+document.getElementById('emp_nom').value = e.nom || '';
+document.getElementById('emp_prenom').value = e.prenom || '';
+document.getElementById('emp_poste').value = e.poste || '';
+document.getElementById('emp_service').value = e.service || '';
+document.getElementById('emp_tel').value = e.telephone || '';
+document.getElementById('emp_type').value = e.type || 'Personne Physique';
+document.getElementById('emp_email').value = e.email || '';
+document.getElementById('emp_contact').value = e.contact || '';
+document.getElementById('emp_nif').value = e.nif || '';
+document.getElementById('emp_rccm').value = e.rccm || '';
+document.getElementById('emp_salaire').value = e.salaire_base ? Number(e.salaire_base).toLocaleString('fr-FR').replace(/\u202f/g,' ') : '';
+toggleChampsEntrepriseEmploye();
+majProgressionEmploye();
+majPreviewEmploye();
+toast("Employé chargé pour modification.", "info");
+}
+
+// ========================================
+// AFFICHER/MASQUER CHAMPS ENTREPRISE
+// ========================================
+function toggleChampsEntrepriseEmploye(){
+const type = document.getElementById('emp_type')?.value || 'Personne Physique';
+const divEntreprise = document.getElementById('emp_champs_entreprise');
+if(!divEntreprise) return;
+
+if(type === 'Personne Morale'){
+divEntreprise.style.display = 'block';
+divEntreprise.style.opacity = '0';
+divEntreprise.style.transform = 'translateY(-10px)';
+setTimeout(() => {
+divEntreprise.style.transition = 'all 0.3s ease';
+divEntreprise.style.opacity = '1';
+divEntreprise.style.transform = 'translateY(0)';
+}, 10);
+} else {
+divEntreprise.style.display = 'none';
+['emp_contact','emp_email','emp_nif','emp_rccm'].forEach(id => {
+const el = document.getElementById(id);
+if(el) el.value = '';
+});
+}
+majProgressionEmploye();
+}
+
+// ========================================
+// VALIDATION TÉLÉPHONE
+// ========================================
+function validerTelephoneEmploye(input){
+const feedback = document.getElementById('emp_tel_feedback');
+if(!feedback) return;
+const val = input.value.replace(/\D/g,'');
+input.value = val;
+if(val.length === 0){
+feedback.innerHTML = '';
+input.style.borderColor = '#fff';
+} else if(val.length < 9){
+feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore ' + (9 - val.length) + ' chiffre(s)</span>';
+input.style.borderColor = '#f59e0b';
+} else if(val.length === 9){
+feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>';
+input.style.borderColor = '#10b981';
+} else {
+feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>';
+input.style.borderColor = '#e50914';
+}
+}
+
+// ========================================
+// FORMATAGE SALAIRE
+// ========================================
+function formatSalaireEmploye(input){
+let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+input.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g,' ') : "";
+}
+
+function changeEmpSalaire(delta){
+const input = document.getElementById('emp_salaire');
+if(!input) return;
+let val = parseInt(input.value.replace(/\s/g,'')) || 0;
+val += delta;
+if(val < 0) val = 0;
+input.value = Number(val).toLocaleString('fr-FR').replace(/\u202f/g,' ');
+majProgressionEmploye();
+majPreviewEmploye();
+}
+
+// ========================================
+// BARRE DE PROGRESSION
+// ========================================
+function majProgressionEmploye(){
+const nom = document.getElementById('emp_nom')?.value || '';
+const tel = document.getElementById('emp_tel')?.value || '';
+const poste = document.getElementById('emp_poste')?.value || '';
+const salaire = document.getElementById('emp_salaire')?.value || '';
+
+let champs = 0;
+const total = 4;
+if(nom.trim()) champs++;
+if(tel.trim() && tel.length === 9) champs++;
+if(poste) champs++;
+if(salaire.trim()) champs++;
+
+const pct = Math.round((champs / total) * 100);
+const bar = document.getElementById('emp_progression_bar');
+const txt = document.getElementById('emp_progression_pct');
+if(bar) bar.style.width = pct + '%';
+if(txt) txt.textContent = pct + '%';
+
+majPreviewEmploye();
+}
+
+// ========================================
+// APERÇU CARTE EMPLOYÉ
+// ========================================
+function majPreviewEmploye(){
+const nom = document.getElementById('emp_nom')?.value || '';
+const prenom = document.getElementById('emp_prenom')?.value || '';
+const poste = document.getElementById('emp_poste')?.value || '';
+const service = document.getElementById('emp_service')?.value || '';
+const tel = document.getElementById('emp_tel')?.value || '';
+const salaire = document.getElementById('emp_salaire')?.value || '';
+const type = document.getElementById('emp_type')?.value || 'Personne Physique';
+
+const avatar = document.getElementById('emp_preview_avatar');
+const previewNom = document.getElementById('emp_preview_nom');
+const previewPoste = document.getElementById('emp_preview_poste');
+const previewSalaire = document.getElementById('emp_preview_salaire');
+const previewService = document.getElementById('emp_preview_service');
+const previewWhatsapp = document.getElementById('emp_preview_whatsapp');
+const previewAppel = document.getElementById('emp_preview_appel');
+
+const posteIcons = {
+'Mécanicien':'fa-wrench','Électricien':'fa-bolt','Carrossier':'fa-car',
+'Peintre':'fa-paint-roller',"Chef d'atelier":'fa-user-tie',
+'Secrétaire':'fa-desktop','Comptable':'fa-calculator','Directeur':'fa-crown',
+'Gardien':'fa-shield-halved','Chauffeur':'fa-truck','Magasinier':'fa-boxes-stacked',
+'Commercial':'fa-handshake'
+};
+
+const icon = posteIcons[poste] || 'fa-user';
+
+if(avatar){
+avatar.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+avatar.style.background = type === 'Personne Morale'
+? 'linear-gradient(135deg,#6366f1,#4f46e5)'
+: 'linear-gradient(135deg,#ff1a1a,#990000)';
+}
+if(previewNom) previewNom.textContent = (nom + ' ' + prenom).trim() || 'Nom de l\'employé';
+if(previewPoste) previewPoste.textContent = poste || 'Poste';
+if(previewSalaire) previewSalaire.textContent = '💰 ' + (salaire ? salaire + ' GNF' : '—');
+if(previewService) previewService.textContent = '🏢 ' + (service || '—');
+
+if(previewWhatsapp){
+if(tel && tel.length === 9){
+previewWhatsapp.href = 'https://wa.me/224' + tel;
+previewWhatsapp.style.opacity = '1';
+previewWhatsapp.style.pointerEvents = 'auto';
+} else {
+previewWhatsapp.href = '#';
+previewWhatsapp.style.opacity = '0.4';
+previewWhatsapp.style.pointerEvents = 'none';
+}
+}
+if(previewAppel){
+if(tel && tel.length === 9){
+previewAppel.href = 'tel:+224' + tel;
+previewAppel.style.opacity = '1';
+previewAppel.style.pointerEvents = 'auto';
+} else {
+previewAppel.href = '#';
+previewAppel.style.opacity = '0.4';
+previewAppel.style.pointerEvents = 'none';
+}
+}
 }
 async function sauvegarderEmploye(id){
-    const nom = $("emp_nom").value.trim();
-    const prenom = $("emp_prenom") ? $("emp_prenom").value.trim() : "";
-    const poste = $("emp_poste").value.trim();
-    if(!nom || !poste) {
-        toast("Le nom et le poste sont obligatoires.","error");
-        return;
-    }
-    const payload = {
-        nom: nom,
-        prenom: prenom,
-        poste: poste,
-        telephone: $("emp_tel") ? $("emp_tel").value.trim() : "",
-        salaire_base: +($("emp_salaire") ? $("emp_salaire").value : 0) || 0,
-        date_embauche: $("emp_date") ? $("emp_date").value : null
-    };
-    try {
-        if(id){
-            const { error } = await supa.from("employes").update(payload).eq("id", id);
-            if(error) throw error;
-        } else {
-            const { error } = await supa.from("employes").insert(payload);
-            if(error) throw error;
-        }
-        document.getElementById('modal-employe').remove();
-        toast("Employé enregistré !");
-        await loadAllData();
-    } catch(err) {
-        console.error("[sauvegarderEmploye]", err);
-        toast("Erreur : " + err.message, "error");
-    }
+const nom = $("emp_nom").value.trim();
+const prenom = $("emp_prenom") ? $("emp_prenom").value.trim() : "";
+const poste = $("emp_poste").value.trim();
+const service = $("emp_service") ? $("emp_service").value : "";
+const type = $("emp_type") ? $("emp_type").value : "Personne Physique";
+const statut = $("emp_statut") ? $("emp_statut").value : "Actif";
+const telephone = $("emp_tel") ? $("emp_tel").value.trim() : "";
+const salaire_base = +($("emp_salaire") ? $("emp_salaire").value.replace(/\s/g,'') : 0) || 0;
+const adresse = $("emp_adresse") ? $("emp_adresse").value.trim() : "";
+
+// Champs entreprise
+const contact = $("emp_contact") ? $("emp_contact").value.trim() : "";
+const email = $("emp_email") ? $("emp_email").value.trim() : "";
+const nif = $("emp_nif") ? $("emp_nif").value.trim().toUpperCase() : "";
+const rccm = $("emp_rccm") ? $("emp_rccm").value.trim().toUpperCase() : "";
+
+// Date d'embauche (format JJ/MM/AAAA → AAAA-MM-JJ)
+let date_embauche = null;
+const dateVal = $("emp_date") ? $("emp_date").value : "";
+if(dateVal){
+const parts = dateVal.split('/');
+if(parts.length === 3) date_embauche = `${parts[2]}-${parts[1]}-${parts[0]}`;
+}
+
+// Validations
+if(!nom){ toast("Le nom est obligatoire.","error"); return; }
+if(!poste){ toast("Le poste est obligatoire.","error"); return; }
+if(!telephone || telephone.length !== 9){ toast("Le téléphone doit contenir 9 chiffres.","error"); return; }
+if(salaire_base <= 0){ toast("Le salaire de base est obligatoire.","error"); return; }
+
+// Validations spécifiques Entreprise
+if(type === "Personne Morale"){
+if(!contact){ toast("La personne à contacter est obligatoire pour une entreprise.","error"); return; }
+if(!email){ toast("L'email est obligatoire pour une entreprise.","error"); return; }
+if(!nif){ toast("Le NIF est obligatoire pour une entreprise.","error"); return; }
+if(!rccm){ toast("Le RCCM est obligatoire pour une entreprise.","error"); return; }
+}
+
+const payload = {
+nom, prenom, poste, service, type, statut,
+telephone, salaire_base, adresse, date_embauche,
+contact: contact || null,
+email: email || null,
+nif: nif || null,
+rccm: rccm || null
+};
+
+try {
+const btn = document.querySelector('.emp-v2-btn-save');
+if(btn){ btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; btn.disabled = true; }
+
+if(id){
+const { error } = await supa.from("employes").update(payload).eq("id", id);
+if(error) throw error;
+await jlog("Modification employé", `${nom} ${prenom}`, poste);
+} else {
+const { error } = await supa.from("employes").insert(payload);
+if(error) throw error;
+await jlog("Nouvel employé", `${nom} ${prenom}`, poste);
+}
+
+document.getElementById('modal-employe').remove();
+toast("✅ Employé enregistré !");
+await loadAllData();
+} catch(err) {
+console.error("[sauvegarderEmploye]", err);
+toast("Erreur : " + err.message, "error");
+const btn = document.querySelector('.emp-v2-btn-save');
+if(btn){ btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
+}
 }
 // ✅ La fonction s'arrête ici. Rien d'autre après.
 async function deleteEmploye(id){
