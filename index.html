@@ -3180,6 +3180,368 @@ box-shadow: 0 0 15px rgba(255,26,26,0.6);
 .emp-v2-body { padding: 20px 15px; }
 .emp-v2-footer { flex-direction: column; padding: 20px 15px; }
 }
+/* =========================================
+MODALE DÉPENSE V2
+========================================= */
+.modal-dep-v2 {
+background: #050505 !important;
+border: 2px solid #ff1a1a !important;
+border-radius: 20px !important;
+box-shadow: 0 0 30px rgba(255, 26, 26, 0.4) !important;
+padding: 0 !important;
+max-width: 850px !important;
+width: 95% !important;
+max-height: 95vh !important;
+display: flex !important;
+flex-direction: column !important;
+overflow: hidden !important;
+position: relative !important;
+margin: auto !important;
+}
+.dep-v2-header {
+background: url('https://i.postimg.cc/RZvf8z11/Garage-moderne-Speed-Garage-Pro.png') center/cover;
+padding: 20px;
+position: relative;
+border-bottom: 2px solid #ff1a1a;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+flex-shrink: 0;
+}
+.dep-v2-header::before {
+content: ''; position: absolute; inset: 0;
+background: linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 100%);
+z-index: 1;
+}
+.dep-v2-header > * { position: relative; z-index: 2; }
+.dep-v2-logo { height: 60px; filter: drop-shadow(0 0 10px rgba(0,0,0,0.8)); }
+.dep-v2-ribbon {
+background: linear-gradient(90deg, #ff1a1a, #990000);
+border: 2px solid #fff;
+border-radius: 12px;
+padding: 10px 25px;
+display: inline-flex;
+align-items: center;
+gap: 12px;
+margin-top: -30px;
+margin-left: 20px;
+box-shadow: 0 4px 15px rgba(255,26,26,0.6);
+position: relative;
+z-index: 10;
+}
+.dep-v2-ribbon h3 { margin: 0; color: #fff; font-size: 22px; font-weight: 900; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+.dep-v2-ribbon i { font-size: 24px; color: #fff; }
+.dep-v2-close {
+background: linear-gradient(135deg, #ff1a1a, #990000);
+border: 2px solid #fff;
+color: white;
+width: 45px; height: 45px;
+border-radius: 12px;
+cursor: pointer; font-size: 20px;
+display: flex; align-items: center; justify-content: center;
+box-shadow: 0 4px 10px rgba(255,26,26,0.5);
+transition: 0.2s;
+}
+.dep-v2-close:hover { transform: scale(1.05); }
+.dep-v2-body {
+padding: 30px 25px;
+overflow-y: auto;
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 20px;
+background: #050505;
+}
+.dep-v2-section {
+border: 2px solid #ff1a1a;
+border-radius: 15px;
+padding: 20px 15px 15px 15px;
+position: relative;
+background: #0a0a0a;
+box-shadow: inset 0 0 15px rgba(255,26,26,0.1);
+}
+.dep-v2-section-title {
+position: absolute;
+top: -15px; left: 15px;
+background: linear-gradient(90deg, #ff1a1a, #990000);
+border: 1px solid #fff;
+border-radius: 20px;
+padding: 5px 15px;
+color: #fff; font-size: 13px; font-weight: 800;
+display: flex; align-items: center; gap: 8px;
+text-transform: uppercase;
+}
+.dep-v2-fieldset {
+border: 2px solid #ff1a1a;
+border-radius: 15px;
+padding: 15px;
+position: relative;
+background: #0a0a0a;
+box-shadow: inset 0 0 15px rgba(255,26,26,0.1), 0 0 10px rgba(255,26,26,0.2);
+}
+.dep-v2-label {
+display: flex; align-items: center; gap: 10px;
+color: #fff; font-size: 15px; font-weight: 700;
+margin-bottom: 10px;
+}
+.dep-v2-label i {
+background: #ff1a1a;
+color: #fff;
+width: 30px; height: 30px;
+border-radius: 6px;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px;
+box-shadow: 0 0 10px rgba(255,26,26,0.5);
+}
+.dep-v2-label .req { color: #ff1a1a; margin-left: 5px; }
+.dep-v2-input {
+width: 100%;
+background: #000 !important;
+color: #fff !important;
+border: 1.5px solid #fff !important;
+border-radius: 10px !important;
+padding: 12px 15px !important;
+font-size: 14px !important;
+font-weight: 600 !important;
+font-style: italic;
+outline: none !important;
+transition: 0.2s;
+}
+.dep-v2-input:focus { border-color: #ff1a1a !important; box-shadow: 0 0 10px rgba(255,26,26,0.5); }
+.dep-v2-input::placeholder { color: #888; font-weight: 400; font-style: normal; }
+select.dep-v2-input { appearance: none; cursor: pointer; }
+.dep-v2-badge-info {
+background: rgba(255,255,255,.05);
+border: 1px solid rgba(255,255,255,.1);
+border-radius: 6px;
+padding: 8px 12px;
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 12px;
+color: #a1a1aa;
+}
+.dep-v2-badge-info i { color: #ff1a1a; }
+.dep-v2-btn-add-four {
+background: linear-gradient(180deg, #333 0%, #111 100%);
+color: #fff; border: 1px solid #555;
+border-radius: 10px; padding: 0 20px; height: 46px;
+font-size: 15px; font-weight: 800; cursor: pointer;
+display: flex; align-items: center; gap: 10px;
+transition: 0.2s;
+}
+.dep-v2-btn-add-four i { color: #ff1a1a; }
+.dep-v2-btn-add-four:hover { background: #444; border-color: #ff1a1a; }
+.dep-v2-footer {
+position: relative;
+background: #050505;
+padding: 30px 25px 25px 25px;
+display: flex; gap: 15px;
+flex-shrink: 0;
+border-top: 1px solid #222;
+overflow: hidden;
+}
+.dep-v2-footer::before {
+content: ''; position: absolute; top: -30px; left: 0; right: 0; height: 40px;
+background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,10 Q50,30 100,5 L100,20 L0,20 Z" fill="%23ff1a1a"/><path d="M0,10 Q50,30 100,5" fill="none" stroke="%23fff" stroke-width="2"/></svg>') no-repeat center bottom;
+background-size: 100% 100%; z-index: 0;
+}
+.dep-v2-btn-annuler, .dep-v2-btn-save {
+flex: 1; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800;
+cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+transition: 0.2s; position: relative; z-index: 1;
+border: 2px solid #fff;
+}
+.dep-v2-btn-annuler {
+background: linear-gradient(180deg, #333 0%, #111 100%);
+color: #fff;
+}
+.dep-v2-btn-save {
+background: linear-gradient(180deg, #ff1a1a 0%, #990000 100%);
+color: #fff;
+box-shadow: 0 0 15px rgba(255,26,26,0.6);
+}
+.dep-v2-btn-annuler:hover { background: #444; transform: translateY(-2px); }
+.dep-v2-btn-save:hover { box-shadow: 0 0 25px rgba(255,26,26,0.9); transform: translateY(-2px); }
+@media(max-width: 768px) {
+.dep-v2-header { padding: 15px; }
+.dep-v2-logo { height: 45px; }
+.dep-v2-ribbon { margin-left: 10px; padding: 8px 15px; }
+.dep-v2-ribbon h3 { font-size: 18px; }
+.dep-v2-close { width: 35px; height: 35px; }
+.dep-v2-body { padding: 20px 15px; }
+.dep-v2-footer { flex-direction: column; padding: 20px 15px; }
+}
+/* =========================================
+MODALE FOURNISSEUR V2
+========================================= */
+.modal-four-v2 {
+background: #050505 !important;
+border: 2px solid #ff1a1a !important;
+border-radius: 20px !important;
+box-shadow: 0 0 30px rgba(255, 26, 26, 0.4) !important;
+padding: 0 !important;
+max-width: 850px !important;
+width: 95% !important;
+max-height: 95vh !important;
+display: flex !important;
+flex-direction: column !important;
+overflow: hidden !important;
+position: relative !important;
+margin: auto !important;
+}
+.four-v2-header {
+background: url('https://i.postimg.cc/RZvf8z11/Garage-moderne-Speed-Garage-Pro.png') center/cover;
+padding: 20px;
+position: relative;
+border-bottom: 2px solid #ff1a1a;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+flex-shrink: 0;
+}
+.four-v2-header::before {
+content: ''; position: absolute; inset: 0;
+background: linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 100%);
+z-index: 1;
+}
+.four-v2-header > * { position: relative; z-index: 2; }
+.four-v2-logo { height: 60px; filter: drop-shadow(0 0 10px rgba(0,0,0,0.8)); }
+.four-v2-ribbon {
+background: linear-gradient(90deg, #ff1a1a, #990000);
+border: 2px solid #fff;
+border-radius: 12px;
+padding: 10px 25px;
+display: inline-flex;
+align-items: center;
+gap: 12px;
+margin-top: -30px;
+margin-left: 20px;
+box-shadow: 0 4px 15px rgba(255,26,26,0.6);
+position: relative;
+z-index: 10;
+}
+.four-v2-ribbon h3 { margin: 0; color: #fff; font-size: 22px; font-weight: 900; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+.four-v2-ribbon i { font-size: 24px; color: #fff; }
+.four-v2-close {
+background: linear-gradient(135deg, #ff1a1a, #990000);
+border: 2px solid #fff;
+color: white;
+width: 45px; height: 45px;
+border-radius: 12px;
+cursor: pointer; font-size: 20px;
+display: flex; align-items: center; justify-content: center;
+box-shadow: 0 4px 10px rgba(255,26,26,0.5);
+transition: 0.2s;
+}
+.four-v2-close:hover { transform: scale(1.05); }
+.four-v2-body {
+padding: 30px 25px;
+overflow-y: auto;
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 20px;
+background: #050505;
+}
+.four-v2-section {
+border: 2px solid #ff1a1a;
+border-radius: 15px;
+padding: 20px 15px 15px 15px;
+position: relative;
+background: #0a0a0a;
+box-shadow: inset 0 0 15px rgba(255,26,26,0.1);
+}
+.four-v2-section-title {
+position: absolute;
+top: -15px; left: 15px;
+background: linear-gradient(90deg, #ff1a1a, #990000);
+border: 1px solid #fff;
+border-radius: 20px;
+padding: 5px 15px;
+color: #fff; font-size: 13px; font-weight: 800;
+display: flex; align-items: center; gap: 8px;
+text-transform: uppercase;
+}
+.four-v2-fieldset {
+border: 2px solid #ff1a1a;
+border-radius: 15px;
+padding: 15px;
+position: relative;
+background: #0a0a0a;
+box-shadow: inset 0 0 15px rgba(255,26,26,0.1), 0 0 10px rgba(255,26,26,0.2);
+}
+.four-v2-label {
+display: flex; align-items: center; gap: 10px;
+color: #fff; font-size: 15px; font-weight: 700;
+margin-bottom: 10px;
+}
+.four-v2-label i {
+background: #ff1a1a;
+color: #fff;
+width: 30px; height: 30px;
+border-radius: 6px;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px;
+box-shadow: 0 0 10px rgba(255,26,26,0.5);
+}
+.four-v2-label .req { color: #ff1a1a; margin-left: 5px; }
+.four-v2-input {
+width: 100%;
+background: #000 !important;
+color: #fff !important;
+border: 1.5px solid #fff !important;
+border-radius: 10px !important;
+padding: 12px 15px !important;
+font-size: 14px !important;
+font-weight: 600 !important;
+font-style: italic;
+outline: none !important;
+transition: 0.2s;
+}
+.four-v2-input:focus { border-color: #ff1a1a !important; box-shadow: 0 0 10px rgba(255,26,26,0.5); }
+.four-v2-input::placeholder { color: #888; font-weight: 400; font-style: normal; }
+select.four-v2-input { appearance: none; cursor: pointer; }
+.four-v2-footer {
+position: relative;
+background: #050505;
+padding: 30px 25px 25px 25px;
+display: flex; gap: 15px;
+flex-shrink: 0;
+border-top: 1px solid #222;
+overflow: hidden;
+}
+.four-v2-footer::before {
+content: ''; position: absolute; top: -30px; left: 0; right: 0; height: 40px;
+background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,10 Q50,30 100,5 L100,20 L0,20 Z" fill="%23ff1a1a"/><path d="M0,10 Q50,30 100,5" fill="none" stroke="%23fff" stroke-width="2"/></svg>') no-repeat center bottom;
+background-size: 100% 100%; z-index: 0;
+}
+.four-v2-btn-annuler, .four-v2-btn-save {
+flex: 1; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800;
+cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+transition: 0.2s; position: relative; z-index: 1;
+border: 2px solid #fff;
+}
+.four-v2-btn-annuler {
+background: linear-gradient(180deg, #333 0%, #111 100%);
+color: #fff;
+}
+.four-v2-btn-save {
+background: linear-gradient(180deg, #ff1a1a 0%, #990000 100%);
+color: #fff;
+box-shadow: 0 0 15px rgba(255,26,26,0.6);
+}
+.four-v2-btn-annuler:hover { background: #444; transform: translateY(-2px); }
+.four-v2-btn-save:hover { box-shadow: 0 0 25px rgba(255,26,26,0.9); transform: translateY(-2px); }
+@media(max-width: 768px) {
+.four-v2-header { padding: 15px; }
+.four-v2-logo { height: 45px; }
+.four-v2-ribbon { margin-left: 10px; padding: 8px 15px; }
+.four-v2-ribbon h3 { font-size: 18px; }
+.four-v2-close { width: 35px; height: 35px; }
+.four-v2-body { padding: 20px 15px; }
+.four-v2-footer { flex-direction: column; padding: 20px 15px; }
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -5414,57 +5776,7 @@ return;
 sauvegarderRdv();
 }
 
-async function sauvegarderRdv(){
-try{
-const clientId = document.getElementById("rd_client_id").value;
-const vehiculeId = document.getElementById("rd_vehicule").value;
-const dateRdv = document.getElementById("rd_date").value;
-const heureRdv = document.getElementById("rd_heure").value;
 
-const client = data.clients.find(c => c.id === clientId);
-const vehicule = data.vehicules.find(v => v.id === vehiculeId);
-
-if(!client || !vehicule){
-toast("Client ou véhicule introuvable.", "error");
-return;
-}
-
-const motifFinal = memoRdvMotifs.join(", ");
-
-const btn = document.querySelector('.rdv-btn-enregistrer');
-if(btn){
-btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
-btn.disabled = true;
-}
-
-const payload = {
-client_id: clientId,
-client_nom: client.nom + (client.prenom ? ' ' + client.prenom : ''),
-vehicule: `${vehicule.marque} ${vehicule.modele}`,
-immat: vehicule.immat,
-date_rdv: dateRdv,
-heure_rdv: heureRdv,
-motif: motifFinal,
-created_by: session.user.id
-};
-
-const { error } = await supa.from("rdv").insert(payload);
-if(error) throw error;
-
-await jlog("Nouveau RDV", `${client.nom} - ${dateRdv}`, motifFinal);
-toast("✅ Rendez-vous enregistré !");
-document.getElementById('modal-rdv').remove();
-await loadAllData();
-} catch(err){
-console.error("Erreur sauvegarde RDV:", err);
-toast("❌ Erreur : " + err.message, "error");
-const btn = document.querySelector('.rdv-btn-enregistrer');
-if(btn){
-btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer le RDV';
-btn.disabled = false;
-}
-}
-}
 function remplirVehiculesRdv(clientId){
 const sel=document.getElementById('rd_vehicule');
 if(!sel) return;
@@ -5510,6 +5822,7 @@ ${e(m)} <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="supprimerM
 </span>`).join("");
 }
 function supprimerMotifRdv(motif){memoRdvMotifs=memoRdvMotifs.filter(m=>m!==motif);afficherTagsRdv();}
+
 async function sauvegarderRdv(){
 try{
 const clientId=$("rd_client").value;
@@ -6021,50 +6334,7 @@ return;
 sauvegarderRappelGlobal();
 }
 
-async function sauvegarderRappelGlobal() {
-try {
-const vehId = document.getElementById('rap_vehicule_id').value;
-const v = data.vehicules.find(x => x.id === vehId);
-const client = data.clients.find(c => c.id === v.client_id);
-const motifAutre = document.getElementById('rap_autre_motif')?.value?.trim();
-const typeFinal = rappelTypeSelectionne === 'Autres' ? motifAutre : rappelTypeSelectionne;
-const dateEcheance = document.getElementById('rap_date').dataset.dbDate;
-const statut = document.getElementById('rap_statut').value;
 
-const btn = document.querySelector('.rappel-btn-enregistrer');
-if(btn){
-btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
-btn.disabled = true;
-}
-
-const payload = {
-client_id: v.client_id,
-client_nom: client ? client.nom : 'Inconnu',
-vehicule: `${v.marque} ${v.modele}`,
-immat: v.immat,
-type_intervention: typeFinal,
-date_echeance: dateEcheance,
-statut: statut,
-created_by: session.user.id
-};
-
-const { error } = await supa.from("rappels").insert(payload);
-if(error) throw error;
-
-await jlog("Nouveau rappel", `${v.immat} - ${typeFinal}`, `Échéance: ${dateEcheance}`);
-toast("✅ Rappel enregistré avec succès !");
-document.getElementById('modal-rappel').remove();
-await loadAllData();
-} catch (err) {
-console.error("[sauvegarderRappel]", err);
-toast("❌ Erreur : " + err.message, "error");
-const btn = document.querySelector('.rappel-btn-enregistrer');
-if(btn){
-btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer le rappel';
-btn.disabled = false;
-}
-}
-}
 function afficherChampAutreRappel(){
 const type = $("rap_type").value;
 const divAutre = $("rap_autre_container");
@@ -6113,46 +6383,48 @@ document.getElementById('rap_adresse').value = client.adresse || 'Adresse non re
 }
 }
 }
+
 async function sauvegarderRappelGlobal() {
-if(!currentRappelClientId) {
-toast("Veuillez d'abord rechercher et sélectionner un véhicule.", "error");
-return;
-}
-let typeIntervention = document.getElementById('rap_type').value;
-const dateEcheance = document.getElementById('rap_date').value;
-if (typeIntervention === 'Autres') {
-const motifAutre = document.getElementById('rap_autre_motif').value.trim();
-if (!motifAutre) {
-toast("Veuillez préciser le motif pour 'Autres'.", "error");
-return;
-}
-typeIntervention = motifAutre;
-}
-if (!dateEcheance) {
-toast("Veuillez choisir une date d'échéance.", "error");
-return;
+try {
+const vehId = document.getElementById('rap_vehicule_id').value;
+const v = data.vehicules.find(x => x.id === vehId);
+const client = data.clients.find(c => c.id === v.client_id);
+const motifAutre = document.getElementById('rap_autre_motif')?.value?.trim();
+const typeFinal = rappelTypeSelectionne === 'Autres' ? motifAutre : rappelTypeSelectionne;
+const dateEcheance = document.getElementById('rap_date').dataset.dbDate;
+const statut = document.getElementById('rap_statut').value;
+const btn = document.querySelector('.rappel-btn-enregistrer');
+if(btn){
+btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
+btn.disabled = true;
 }
 const payload = {
-client_id: currentRappelClientId,
-client_nom: document.getElementById('rap_nom').value + ' ' + document.getElementById('rap_prenom').value,
-vehicule: document.getElementById('rap_marque').value + ' ' + document.getElementById('rap_modele').value,
-immat: document.getElementById('rap_immat').value,
-type_intervention: typeIntervention,
+client_id: v.client_id,
+client_nom: client ? client.nom : 'Inconnu',
+vehicule: `${v.marque} ${v.modele}`,
+immat: v.immat,
+type_intervention: typeFinal,
 date_echeance: dateEcheance,
-statut: 'En attente',
+statut: statut,
 created_by: session.user.id
 };
-try {
 const { error } = await supa.from("rappels").insert(payload);
-if (error) throw error;
-toast("Rappel enregistré avec succès !");
+if(error) throw error;
+await jlog("Nouveau rappel", `${v.immat} - ${typeFinal}`, `Échéance: ${dateEcheance}`);
+toast("✅ Rappel enregistré avec succès !");
 document.getElementById('modal-rappel').remove();
 await loadAllData();
 } catch (err) {
-console.error("Erreur:", err);
-toast("Erreur d'enregistrement : " + err.message, "error");
+console.error("[sauvegarderRappel]", err);
+toast("❌ Erreur : " + err.message, "error");
+const btn = document.querySelector('.rappel-btn-enregistrer');
+if(btn){
+btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer le rappel';
+btn.disabled = false;
 }
 }
+}
+
 async function supprimerRappelClient(clientId){
 if(!confirm("Annuler ce rappel ? (Le client ne sera pas supprimé)")) return;
 const{error}=await supa.from("clients").update({prochaine_date:null,type_rappel:null,prochain_km:0,vehicule_rappel:null}).eq("id",clientId);
@@ -6821,86 +7093,6 @@ document.body.appendChild(modal);
 // Initialisation : afficher/masquer les champs selon le type
 setTimeout(() => toggleChampsEntreprise(), 50);
 }
-// ========================================
-// AFFICHER/MASQUER CHAMPS ENTREPRISE
-// ========================================
-function toggleChampsEntreprise(){
-const type = document.getElementById('cli_type')?.value || 'Particulier';
-const divEntreprise = document.getElementById('champs_entreprise');
-const fieldPrenom = document.getElementById('field_prenom');
-
-if(type === 'Entreprise'){
-// Afficher les champs entreprise
-if(divEntreprise) {
-divEntreprise.style.display = 'block';
-divEntreprise.style.opacity = '0';
-divEntreprise.style.transform = 'translateY(-10px)';
-setTimeout(() => {
-divEntreprise.style.transition = 'all 0.3s ease';
-divEntreprise.style.opacity = '1';
-divEntreprise.style.transform = 'translateY(0)';
-}, 10);
-}
-// Cacher le champ prénom (inutile pour une société)
-if(fieldPrenom) fieldPrenom.style.display = 'none';
-
-// Mettre à jour le placeholder du nom
-const inputNom = document.getElementById('cli_nom');
-if(inputNom) inputNom.placeholder = 'Ex. : SARL BAH, Société XYZ...';
-
-} else {
-// Cacher les champs entreprise
-if(divEntreprise) divEntreprise.style.display = 'none';
-// Afficher le champ prénom
-if(fieldPrenom) fieldPrenom.style.display = 'block';
-
-// Réinitialiser les champs entreprise
-['cli_contact', 'cli_tel_contact', 'cli_nif', 'cli_rccm'].forEach(id => {
-const el = document.getElementById(id);
-if(el) el.value = '';
-});
-
-// Mettre à jour le placeholder du nom
-const inputNom = document.getElementById('cli_nom');
-if(inputNom) inputNom.placeholder = 'Ex. : Diallo';
-}
-}
-// ========================================
-// RECHERCHE ANTI-DOUBLON
-// ========================================
-function rechercherDoublonClient(valeur){
-    const container = document.getElementById('cli_doublon_results');
-    if(!container) return;
-
-    if(!valeur || valeur.length < 2){
-        container.innerHTML = '';
-        return;
-    }
-
-    const search = valeur.toLowerCase();
-    const matches = data.clients.filter(c => 
-        (c.nom || '').toLowerCase().includes(search) ||
-        (c.prenom || '').toLowerCase().includes(search) ||
-        (c.tel || '').includes(valeur)
-    ).slice(0, 4);
-
-    if(matches.length === 0){
-        container.innerHTML = '<div style="padding:8px;color:#10b981;font-size:11px;"><i class="fa-solid fa-circle-check"></i> Aucun doublon trouvé. Vous pouvez créer ce client.</div>';
-    } else {
-        container.innerHTML = `<div style="padding:8px;color:#f59e0b;font-size:11px;margin-bottom:8px;"><i class="fa-solid fa-triangle-exclamation"></i> ${matches.length} client(s) similaire(s) trouvé(s) :</div>` +
-        matches.map(c => `
-            <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
-                <div>
-                    <div style="font-size:12px;font-weight:700;color:#fff;">${e(c.nom)} ${e(c.prenom||'')}</div>
-                    <div style="font-size:10px;color:#a1a1aa;">📞 ${e(c.tel||'—')} · ${e(c.ref||'')}</div>
-                </div>
-                <button class="btn btn-secondary" style="padding:4px 10px;font-size:10px;" onclick="remplirDepuisClient('${c.id}')">
-                    <i class="fa-solid fa-pen"></i> Modifier
-                </button>
-            </div>
-        `).join("");
-    }
-}
 
 function remplirDepuisClient(clientId){
     const cl = data.clients.find(c => c.id === clientId);
@@ -7214,26 +7406,7 @@ previewAppel.style.pointerEvents = 'none';
 }
 }
 }
-/* =========================================
-MISE À JOUR AUTO DE LA RÉFÉRENCE CLIENT
-========================================= */
-function majRefAuto(){
-    const type = document.getElementById('cli_type')?.value || 'Particulier';
-    const prefix = type === 'Entreprise' ? 'SOC' : 'PART';
-    const rows = (data.clients || []).filter(x => (x.ref||"").startsWith(prefix+"-"));
-    const nums = rows.map(r => parseInt((r.ref||"").split("-")[1], 10) || 0);
-    const max = nums.length > 0 ? Math.max(...nums) : 0;
-    const nouvelleRef = prefix + "-" + String(max + 1).padStart(4, "0");
-    const inputRef = document.getElementById('cli_ref_auto');
-    if(inputRef) inputRef.value = nouvelleRef;
-    
-    // Met à jour l'affichage visuel
-    const affichage = inputRef?.closest('div[style*="background:rgba"]');
-    if(affichage){
-        const divRef = affichage.querySelector('div[style*="font-size:14px"]');
-        if(divRef) divRef.textContent = nouvelleRef;
-    }
-}
+
 /* =========================================
 AFFICHER/MASQUER LES CHAMPS VÉHICULE
 ========================================= */
@@ -7373,94 +7546,51 @@ toast("Erreur : " + err.message, "error");
 if (btn) { btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
 }
 }
-function ouvrirModalFournisseur(id=null){
-  let fo={nom:"",prenom:"",contact:"",telephone:"",adresse:"", justificatif:""};
-  if(id) {
-    const existing = data.fournisseurs.find(x=>x.id===id);
-    if(existing) {
-      fo = { ...existing };
-      // Découpage du nom si le prénom n'est pas séparé en base
-      if(fo.nom && fo.nom.includes(' ') && !fo.prenom) {
-        const parts = fo.nom.split(' ');
-        fo.prenom = parts.pop();
-        fo.nom = parts.join(' ');
-      }
+// ========================================
+// AFFICHER/MASQUER CHAMPS SOCIÉTÉ
+// ========================================
+function toggleChampsFournisseur(){
+    const type = document.getElementById('four_type')?.value || 'Particulier';
+    const divSociete = document.getElementById('four_champs_societe');
+    if(!divSociete) return;
+
+    if(type === 'Société'){
+        divSociete.style.display = 'block';
+        divSociete.style.opacity = '0';
+        divSociete.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+            divSociete.style.transition = 'all 0.3s ease';
+            divSociete.style.opacity = '1';
+            divSociete.style.transform = 'translateY(0)';
+        }, 10);
+    } else {
+        divSociete.style.display = 'none';
+        // Réinitialiser les champs société
+        ['four_nif', 'four_rccm'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.value = '';
+        });
     }
-  }
-  
-  const fourJustifPath = fo.justificatif || "";
-  const fourJustifNom = fourJustifPath ? fourJustifPath.split("/").pop() : "";
-
-  const modal=document.createElement('div');
-  modal.className='modal-overlay';
-  modal.id='modal-fournisseur';
-  modal.innerHTML=`
-  <div class="modal modal-four-v2" style="max-width: 750px !important;">
-    
-    <div class="four-v2-header">
-      <img src="${LOGO_URL}" alt="Logo" class="four-v2-logo" onerror="this.style.display='none'">
-      <button class="four-v2-close" onclick="document.getElementById('modal-fournisseur').remove()">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-    
-    <div style="padding: 0 20px;">
-      <div class="four-v2-ribbon">
-        <i class="fa-solid fa-industry"></i>
-        <h3>${id ? 'Modifier le fournisseur' : 'Nouveau fournisseur'}</h3>
-      </div>
-    </div>
-    
-    <div class="four-v2-body" style="padding: 30px 25px;">
-      
-      <!-- LIGNE 1 : Nom et Prénom alignés -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-        <div class="four-v2-fieldset" style="margin-bottom: 0;">
-          <label class="four-v2-label"><i class="fa-solid fa-user"></i> Nom <span class="req">*</span></label>
-          <input id="four_nom" type="text" class="four-v2-input" value="${e(fo.nom||'')}" placeholder="Nom du fournisseur">
-        </div>
-        <div class="four-v2-fieldset" style="margin-bottom: 0;">
-          <label class="four-v2-label"><i class="fa-solid fa-user"></i> Prénom <span class="req">*</span></label>
-          <input id="four_prenom" type="text" class="four-v2-input" value="${e(fo.prenom||'')}" placeholder="Prénom">
-        </div>
-      </div>
-
-      <!-- LIGNE 2 : Contact et Téléphone alignés -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
-        <div class="four-v2-fieldset" style="margin-bottom: 0;">
-          <label class="four-v2-label"><i class="fa-solid fa-address-card"></i> Contact</label>
-          <input id="four_contact" type="text" class="four-v2-input" value="${e(fo.contact||'')}" placeholder="Personne à contacter">
-        </div>
-        <div class="four-v2-fieldset" style="margin-bottom: 0;">
-          <label class="four-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
-          <input id="four_tel" type="text" class="four-v2-input" value="${e(fo.telephone||'')}" placeholder="+224 ...">
-        </div>
-      </div>
-
-      <!-- LIGNE 3 : Adresse (pleine largeur) -->
-      <div class="four-v2-fieldset" style="margin-top: 15px; margin-bottom: 0;">
-        <label class="four-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse</label>
-        <input id="four_adr" type="text" class="four-v2-input" value="${e(fo.adresse||'')}" placeholder="Adresse (ville, quartier...)">
-      </div>
-      
-      <!-- LIGNE 4 : Justificatif -->
-      <div class="four-v2-fieldset" style="margin-top: 15px; margin-bottom: 0;">
-        <div class="four-v2-label"><i class="fa-solid fa-paperclip"></i> Justificatif / Document</div>
-        ${renderJustifZone("four-justif", fourJustifPath, fourJustifNom)}
-      </div>
-
-    </div>
-    
-    <div class="four-v2-footer">
-      <button type="button" class="four-v2-btn-annuler" onclick="document.getElementById('modal-fournisseur').remove()">
-        <i class="fa-solid fa-circle-xmark"></i> Annuler
-      </button>
-      <button type="button" class="four-v2-btn-save" onclick="sauvegarderFournisseur('${id||''}')">
-        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
-      </button>
-    </div>
-  </div>`;
-  document.body.appendChild(modal);
+    majProgressionFournisseur();
+}
+// ========================================
+// SUPPRESSION FOURNISSEUR
+// ========================================
+async function deleteFournisseur(id){
+if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
+if(!confirm("Supprimer ce fournisseur ?")) return;
+const fo = data.fournisseurs.find(x => x.id === id);
+if(fo && fo.justificatif){
+try {
+await supprimerJustificatif(fo.justificatif);
+} catch(e) {
+console.warn("[deleteFournisseur] justificatif non supprimé :", e);
+}
+}
+const { error } = await supa.from("fournisseurs").delete().eq("id", id);
+if(error) { toast("Erreur : " + error.message, "error"); return; }
+toast("Fournisseur supprimé.");
+await loadAllData();
 }
 async function deleteClient(id){
 if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
@@ -15177,113 +15307,469 @@ toast("Erreur : " + err.message, "error");
 }
 }
 function ouvrirModalDepense(id=null){
-  let d={categorie:"",description:"",montant:0,date_depense:"",fournisseur_id:""};
+let d={categorie:"",description:"",montant:0,date_depense:"",fournisseur_id:"",tva_applicable:false};
 if(id) d=data.depenses.find(x=>x.id===id)||d;
 
-  let dateAffichage = "";
-  if(d.date_depense) {
-    const parts = d.date_depense.split('-');
-    dateAffichage = `${parts[2]}/${parts[1]}/${parts[0]}`;
-  } else {
-    const today = new Date();
-    dateAffichage = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
-  }
-  const modal=document.createElement('div');
-  modal.className='modal-overlay';
-  modal.id='modal-depense';
-  modal.innerHTML=`
-  <div class="modal modal-dep-v2">
-    <div class="dep-v2-header">
-      <img src="${LOGO_URL}" alt="Logo" class="dep-v2-logo" onerror="this.style.display='none'">
-      <button class="dep-v2-close" onclick="document.getElementById('modal-depense').remove()">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-    <div style="padding: 0 20px;">
-      <div class="dep-v2-ribbon">
-        <i class="fa-solid fa-money-bill-wave"></i>
-        <h3>${id ? 'Modifier la dépense' : 'Nouvelle dépense'}</h3>
-      </div>
-    </div>
-    <div class="dep-v2-body">
-      <div class="dep-v2-fieldset">
-        <label class="dep-v2-label"><i class="fa-solid fa-layer-group"></i> Catégorie <span class="req">*</span></label>
-        <select id="dep_cat" class="dep-v2-input">
-          <option value="">Choisir une catégorie...</option>
-          ${['Achat pièces','Salaires','Loyer','Électricité','Eau','Carburant','Entretien','Divers'].map(c=>`<option ${d.categorie===c?'selected':''}>${c}</option>`).join("")}
-        </select>
-      </div>
-    
-      <div class="dep-v2-fieldset">
-        <label class="dep-v2-label"><i class="fa-solid fa-file-lines"></i> Description</label>
-        <textarea id="dep_desc" rows="3" class="dep-v2-input" style="font-style:normal; resize:none;" placeholder="Détail de la dépense...">${e(d.description||'')}</textarea>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-        <div class="dep-v2-fieldset">
-          <label class="dep-v2-label"><i class="fa-solid fa-coins"></i> Montant (GNF) <span class="req">*</span></label>
-          <div style="position: relative;">
-            <input id="dep_montant" type="text" class="dep-v2-input" value="${d.montant ? Number(d.montant).toLocaleString('fr-FR').replace(/\u202f/g,' ') : ''}" placeholder="Ex. : 150 000">
-            <span style="position: absolute; right: 15px; top: 15px; color: #ff1a1a; font-weight: 900; font-size: 13px;">GNF</span>
-          </div>
-        </div>
-        <div class="dep-v2-fieldset">
-          <label class="dep-v2-label"><i class="fa-solid fa-calendar-days"></i> Date <span class="req">*</span></label>
-          <div style="position: relative;">
-            <input id="dep_date" type="text" class="dep-v2-input" value="${dateAffichage}">
-            <i class="fa-regular fa-calendar" style="position:absolute; right:15px; top:15px; color:#fff; pointer-events:none;"></i>
-          </div>
-        </div>
-      </div>
-      <div class="dep-v2-fieldset">
-        <label class="dep-v2-label"><i class="fa-solid fa-truck"></i> Fournisseur</label>
-        <select id="dep_four" class="dep-v2-input" onchange="toggleAutreFournisseur()">
-          <option value="">Choisir un fournisseur...</option>
-          <option value="AUTRE_PONCTUEL" ${d.fournisseur_id==='AUTRE_PONCTUEL'?'selected':''}>Autre / Ponctuel</option>
-          ${data.fournisseurs.map(fo=>`<option value="${fo.id}" ${fo.id===d.fournisseur_id?'selected':''}>${e(fo.nom)}</option>`).join("")}
-        </select>
-      </div>
-      <div id="dep_autre_four_container" class="dep-v2-fieldset" style="display:${d.fournisseur_id==='AUTRE_PONCTUEL'?'block':'none'};">
-        <label class="dep-v2-label"><i class="fa-solid fa-store"></i> Nom du vendeur</label>
-        <input id="dep_autre_four_nom" type="text" class="dep-v2-input" value="${d.fournisseur_id==='AUTRE_PONCTUEL' && d.description ? e(d.description.replace(/^\[Vendeur:\s*[^]]+\]\s*/, '')) : ''}" placeholder="Nom du magasin...">
-      </div>
-    </div>
-    <div class="dep-v2-footer">
-      <button type="button" class="dep-v2-btn-annuler" onclick="document.getElementById('modal-depense').remove()">
-        <i class="fa-solid fa-circle-arrow-left"></i> Retour
-      </button>
-      <button type="button" class="dep-v2-btn-save" onclick="sauvegarderDepense('${id||''}')">
-        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
-      </button>
-    </div>
-  </div>`;
-  document.body.appendChild(modal);
+// KPI dépenses en temps réel
+const totalDepenses = data.depenses.reduce((a,dep)=>a+(+dep.montant||0),0);
+const moisActuel = new Date().toISOString().slice(0,7);
+const depensesMois = data.depenses.filter(dep => dep.date_depense && dep.date_depense.startsWith(moisActuel)).reduce((a,dep)=>a+(+dep.montant||0),0);
+const nbDepensesMois = data.depenses.filter(dep => dep.date_depense && dep.date_depense.startsWith(moisActuel)).length;
 
-  const elMontant = document.getElementById('dep_montant');
-  if(elMontant) {
-    elMontant.addEventListener('input', function(e) {
-      let value = this.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-      if(value) {
-        this.value = Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
-      } else {
-        this.value = "";
-      }
-    });
-  }
+// Icônes par catégorie
+const catIcons = {
+'Achat pièces':'fa-cogs','Salaires':'fa-money-bill-wave','Loyer':'fa-building',
+'Électricité':'fa-bolt','Eau':'fa-droplet','Carburant':'fa-gas-pump',
+'Entretien':'fa-wrench','Divers':'fa-ellipsis-h'
+};
+const catColors = {
+'Achat pièces':{bg:'rgba(59,130,246,.15)',border:'rgba(59,130,246,.4)',text:'#3b82f6'},
+'Salaires':{bg:'rgba(16,185,129,.15)',border:'rgba(16,185,129,.4)',text:'#10b981'},
+'Loyer':{bg:'rgba(245,158,11,.15)',border:'rgba(245,158,11,.4)',text:'#f59e0b'},
+'Électricité':{bg:'rgba(229,9,20,.15)',border:'rgba(229,9,20,.4)',text:'#e50914'},
+'Eau':{bg:'rgba(6,182,212,.15)',border:'rgba(6,182,212,.4)',text:'#06b6d4'},
+'Carburant':{bg:'rgba(168,85,247,.15)',border:'rgba(168,85,247,.4)',text:'#a855f7'},
+'Entretien':{bg:'rgba(236,72,153,.15)',border:'rgba(236,72,153,.4)',text:'#ec4899'},
+'Divers':{bg:'rgba(161,161,170,.15)',border:'rgba(161,161,170,.4)',text:'#a1a1aa'}
+};
 
-  flatpickr("#dep_date", {
-    locale: "fr",
-    dateFormat: "d/m/Y",
-    defaultDate: dateAffichage,
-    disableMobile: true,
-    onChange: function(selectedDates, dateStr, instance) {
-      if(selectedDates.length > 0) {
-        const d = selectedDates[0];
-        instance.input.dataset.dbDate = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
-      }
-    }
-  });
+// Date par défaut
+let dateAffichage = "";
+if(d.date_depense) {
+const parts = d.date_depense.split('-');
+dateAffichage = `${parts[2]}/${parts[1]}/${parts[0]}`;
+} else {
+const today = new Date();
+dateAffichage = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
 }
 
+// Fournisseur actuel
+const fourActuel = d.fournisseur_id ? data.fournisseurs.find(f => f.id === d.fournisseur_id) : null;
+
+const modal=document.createElement('div');
+modal.className='modal-overlay';
+modal.id='modal-depense';
+modal.innerHTML=`
+<div class="modal modal-dep-v2">
+<div class="dep-v2-header">
+<img src="${LOGO_URL}" alt="Logo" class="dep-v2-logo" onerror="this.style.display='none'">
+<button class="dep-v2-close" onclick="document.getElementById('modal-depense').remove()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div style="padding: 0 20px;">
+<div class="dep-v2-ribbon">
+<i class="fa-solid fa-money-bill-wave"></i>
+<h3>${id ? 'Modifier la dépense' : 'Nouvelle dépense'}</h3>
+</div>
+</div>
+
+<!-- KPI BAR -->
+<div style="background:#0a0a0a;padding:10px 25px;display:flex;gap:15px;border-bottom:1px solid #222;">
+<div style="flex:1;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+<div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Total dépenses</div>
+<div style="font-size:18px;font-weight:900;color:#10b981;">${f(totalDepenses)}</div>
+</div>
+<div style="flex:1;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+<div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Ce mois</div>
+<div style="font-size:18px;font-weight:900;color:#3b82f6;">${f(depensesMois)}</div>
+</div>
+<div style="flex:1;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+<div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Nb ce mois</div>
+<div style="font-size:18px;font-weight:900;color:#a855f7;">${nbDepensesMois}</div>
+</div>
+</div>
+
+<!-- BARRE DE PROGRESSION -->
+<div style="padding:12px 25px 4px 25px;background:#050505;">
+<div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+<span style="font-size:11px;color:#a1a1aa;">Progression</span>
+<span id="dep_progression_pct" style="font-size:11px;color:#ff1a1a;font-weight:700;">0%</span>
+</div>
+<div style="background:#222;height:6px;border-radius:3px;overflow:hidden;">
+<div id="dep_progression_bar" style="background:linear-gradient(90deg,#ff1a1a,#ff4d6d);height:100%;width:0%;border-radius:3px;transition:width 0.3s;"></div>
+</div>
+</div>
+
+<div class="dep-v2-body">
+
+<!-- SECTION 1 : CATÉGORIE & MONTANT -->
+<div class="dep-v2-section">
+<div class="dep-v2-section-title"><i class="fa-solid fa-layer-group"></i> Catégorie & Montant</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+<div class="dep-v2-fieldset">
+<label class="dep-v2-label"><i class="fa-solid fa-tags"></i> Catégorie <span class="req">*</span></label>
+<select id="dep_cat" class="dep-v2-input" onchange="majProgressionDepense()">
+<option value="">Choisir une catégorie...</option>
+${['Achat pièces','Salaires','Loyer','Électricité','Eau','Carburant','Entretien','Divers'].map(c=>{
+const icon = catIcons[c]||'fa-tag';
+const color = catColors[c]||{text:'#a1a1aa'};
+return `<option value="${c}" ${d.categorie===c?'selected':''}>● ${c}</option>`;
+}).join("")}
+</select>
+</div>
+<div class="dep-v2-fieldset">
+<label class="dep-v2-label"><i class="fa-solid fa-coins"></i> Montant (GNF) <span class="req">*</span></label>
+<div style="position:relative;">
+<input id="dep_montant" type="text" class="dep-v2-input" value="${d.montant ? Number(d.montant).toLocaleString('fr-FR').replace(/\u202f/g,' ') : ''}" placeholder="Ex. : 150 000" oninput="formatMontantDepense(this);majProgressionDepense()">
+<span style="position:absolute;right:15px;top:14px;color:#ff1a1a;font-weight:900;font-size:13px;pointer-events:none;">GNF</span>
+</div>
+</div>
+</div>
+
+<!-- TVA -->
+<div style="margin-top:15px;display:flex;align-items:center;gap:10px;">
+<input type="checkbox" id="dep_tva" ${d.tva_applicable?'checked':''} onchange="majProgressionDepense()" style="width:18px;height:18px;accent-color:#ff1a1a;">
+<label for="dep_tva" style="color:#fff;font-size:13px;font-weight:600;cursor:pointer;">
+<i class="fa-solid fa-percent" style="color:#ff1a1a;margin-right:5px;"></i>
+Appliquer la TVA (${data.params.tva_taux||18}%)
+</label>
+</div>
+</div>
+
+<!-- SECTION 2 : DATE & DESCRIPTION -->
+<div class="dep-v2-section">
+<div class="dep-v2-section-title"><i class="fa-solid fa-calendar-days"></i> Date & Description</div>
+
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:15px;">
+<div class="dep-v2-fieldset">
+<label class="dep-v2-label"><i class="fa-solid fa-calendar"></i> Date <span class="req">*</span></label>
+<input id="dep_date" type="text" class="dep-v2-input" value="${dateAffichage}" placeholder="JJ/MM/AAAA">
+</div>
+<div class="dep-v2-fieldset">
+<label class="dep-v2-label"><i class="fa-solid fa-file-lines"></i> Description</label>
+<textarea id="dep_desc" rows="2" class="dep-v2-input" style="font-style:normal;resize:none;" placeholder="Détail de la dépense..." oninput="majProgressionDepense()">${e(d.description||'')}</textarea>
+</div>
+</div>
+</div>
+
+<!-- SECTION 3 : FOURNISSEUR -->
+<div class="dep-v2-section">
+<div class="dep-v2-section-title"><i class="fa-solid fa-industry"></i> Fournisseur</div>
+
+<!-- Recherche fournisseur avec autocomplete -->
+<div style="position:relative;margin-bottom:15px;">
+<label class="dep-v2-label"><i class="fa-solid fa-magnifying-glass"></i> Rechercher un fournisseur</label>
+<input type="text" id="dep_four_search" class="dep-v2-input" 
+value="${fourActuel ? e(fourActuel.nom) : ''}" 
+placeholder="🔍 Tapez le nom du fournisseur..." 
+oninput="rechercherFournisseurDepense(this.value)" autocomplete="off" style="padding-right:35px;">
+<i class="fa-solid fa-magnifying-glass" style="position:absolute;right:15px;top:38px;color:#a1a1aa;pointer-events:none;"></i>
+<div id="dep_four_results" style="position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid #333;border-radius:8px;max-height:200px;overflow-y:auto;z-index:100;display:none;box-shadow:0 8px 25px rgba(0,0,0,.8);"></div>
+<input type="hidden" id="dep_four_id" value="${d.fournisseur_id||''}">
+</div>
+
+<!-- Infos fournisseur sélectionné -->
+<div id="dep_four_info" style="display:${fourActuel?'grid':'none'};grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
+<div class="dep-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span id="dep_four_tel" style="color:#fff;">${e(fourActuel?.telephone||'—')}</span></div>
+<div class="dep-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span id="dep_four_adr" style="color:#fff;">${e(fourActuel?.adresse||'—')}</span></div>
+<div class="dep-v2-badge-info"><i class="fa-solid fa-user"></i> Contact : <span id="dep_four_contact" style="color:#fff;">${e(fourActuel?.contact||'—')}</span></div>
+</div>
+
+<!-- Option "Autre / Ponctuel" -->
+<div style="margin-top:15px;display:flex;align-items:center;gap:10px;">
+<input type="checkbox" id="dep_four_autre" ${d.fournisseur_id==='AUTRE_PONCTUEL'?'checked':''} onchange="toggleAutreFournisseurDepense()" style="width:18px;height:18px;accent-color:#ff1a1a;">
+<label for="dep_four_autre" style="color:#fff;font-size:13px;font-weight:600;cursor:pointer;">
+<i class="fa-solid fa-store" style="color:#ff1a1a;margin-right:5px;"></i>
+Fournisseur ponctuel (non enregistré)
+</label>
+</div>
+
+<div id="dep_four_autre_container" style="display:${d.fournisseur_id==='AUTRE_PONCTUEL'?'block':'none'};margin-top:10px;">
+<input type="text" id="dep_four_autre_nom" class="dep-v2-input" value="" placeholder="Nom du vendeur / magasin...">
+</div>
+
+<button type="button" class="dep-v2-btn-add-four" onclick="ouvrirModalFournisseur(null,false);document.getElementById('modal-depense').style.zIndex=1000;" style="margin-top:15px;width:100%;justify-content:center;background:linear-gradient(180deg,#333,#111);">
+<i class="fa-solid fa-plus"></i> Créer un nouveau fournisseur
+</button>
+</div>
+
+<!-- SECTION 4 : RÉSUMÉ -->
+<div class="dep-v2-section" style="background:rgba(255,26,26,0.05);border-color:#ff1a1a;">
+<div class="dep-v2-section-title"><i class="fa-solid fa-circle-info"></i> Résumé</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:#fff;">
+<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Catégorie</div>
+<div id="resume_cat" style="font-weight:700;margin-top:3px;">${e(d.categorie||'—')}</div>
+</div>
+<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Montant HT</div>
+<div id="resume_montant" style="font-weight:700;margin-top:3px;color:#10b981;">${d.montant?f(+d.montant):'—'}</div>
+</div>
+<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">TVA</div>
+<div id="resume_tva" style="font-weight:700;margin-top:3px;color:#f59e0b;">${d.tva_applicable?f((+d.montant||0)*(+(data.params.tva_taux||18)/100)):'0 GNF'}</div>
+</div>
+<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Fournisseur</div>
+<div id="resume_four" style="font-weight:700;margin-top:3px;">${fourActuel?e(fourActuel.nom):'—'}</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="dep-v2-footer">
+<button type="button" class="dep-v2-btn-annuler" onclick="document.getElementById('modal-depense').remove()">
+<i class="fa-solid fa-circle-xmark"></i> Annuler
+</button>
+<button type="button" class="dep-v2-btn-save" onclick="sauvegarderDepense('${id||''}')">
+<i class="fa-solid fa-floppy-disk"></i> ${id ? 'Mettre à jour' : 'Enregistrer'}
+</button>
+</div>
+</div>`;
+document.body.appendChild(modal);
+
+// Flatpickr pour la date
+if(typeof flatpickr !== 'undefined'){
+flatpickr("#dep_date", {
+locale: "fr",
+dateFormat: "d/m/Y",
+defaultDate: dateAffichage,
+disableMobile: true,
+onChange: function(selectedDates, dateStr, instance) {
+if(selectedDates.length > 0) {
+const d = selectedDates[0];
+instance.input.dataset.dbDate = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
+majProgressionDepense();
+}
+}
+});
+}
+
+// Initialisation
+majProgressionDepense();
+}
+
+// ========================================
+// RECHERCHE FOURNISSEUR DÉPENSE (AUTOCOMPLETE)
+// ========================================
+function rechercherFournisseurDepense(valeur){
+const results = document.getElementById('dep_four_results');
+if(!results) return;
+
+if(!valeur || valeur.length < 2){
+results.style.display = 'none';
+return;
+}
+
+const search = valeur.toLowerCase();
+const matches = data.fournisseurs.filter(f => 
+(f.nom || '').toLowerCase().includes(search) ||
+(f.contact || '').toLowerCase().includes(search) ||
+(f.telephone || '').includes(valeur)
+).slice(0, 6);
+
+if(matches.length === 0){
+results.innerHTML = '<div style="padding:12px;color:#a1a1aa;font-size:12px;text-align:center;"><i class="fa-solid fa-circle-xmark" style="color:#e50914;margin-right:6px;"></i>Aucun fournisseur trouvé</div>';
+} else {
+results.innerHTML = matches.map(f => `
+<div onclick="selectionnerFournisseurDepense('${f.id}')" 
+style="padding:10px 12px;border-bottom:1px solid #222;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:0.15s;" 
+onmouseover="this.style.background='rgba(229,9,20,0.15)'" 
+onmouseout="this.style.background='transparent'">
+<div style="flex:1;min-width:0;">
+<div style="font-weight:700;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${e(f.nom)}</div>
+<div style="font-size:10px;color:#a1a1aa;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;">
+<span>📞 ${e(f.telephone||'—')}</span>
+<span>👤 ${e(f.contact||'—')}</span>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right" style="color:#e50914;margin-left:10px;"></i>
+</div>
+`).join("");
+}
+results.style.display = 'block';
+}
+
+function selectionnerFournisseurDepense(fournisseurId){
+const f = data.fournisseurs.find(x => x.id === fournisseurId);
+if(!f) return;
+
+document.getElementById('dep_four_id').value = fournisseurId;
+document.getElementById('dep_four_search').value = f.nom;
+document.getElementById('dep_four_results').style.display = 'none';
+document.getElementById('dep_four_autre').checked = false;
+document.getElementById('dep_four_autre_container').style.display = 'none';
+
+const infoDiv = document.getElementById('dep_four_info');
+if(infoDiv) infoDiv.style.display = 'grid';
+
+const dispTel = document.getElementById('dep_four_tel');
+const dispAdr = document.getElementById('dep_four_adr');
+const dispContact = document.getElementById('dep_four_contact');
+if(dispTel) dispTel.textContent = f.telephone || '—';
+if(dispAdr) dispAdr.textContent = f.adresse || '—';
+if(dispContact) dispContact.textContent = f.contact || '—';
+
+majResumeDepense();
+majProgressionDepense();
+}
+
+// ========================================
+// TOGGLE AUTRE FOURNISSEUR
+// ========================================
+function toggleAutreFournisseurDepense(){
+const estAutre = document.getElementById('dep_four_autre').checked;
+const container = document.getElementById('dep_four_autre_container');
+const searchInput = document.getElementById('dep_four_search');
+const infoDiv = document.getElementById('dep_four_info');
+
+if(estAutre){
+if(container) container.style.display = 'block';
+if(searchInput) { searchInput.value = ''; searchInput.disabled = true; }
+if(infoDiv) infoDiv.style.display = 'none';
+document.getElementById('dep_four_id').value = 'AUTRE_PONCTUEL';
+} else {
+if(container) container.style.display = 'none';
+if(searchInput) searchInput.disabled = false;
+}
+majProgressionDepense();
+}
+
+// ========================================
+// FORMATAGE MONTANT
+// ========================================
+function formatMontantDepense(input){
+let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+input.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ') : "";
+majResumeDepense();
+}
+
+// ========================================
+// BARRE DE PROGRESSION
+// ========================================
+function majProgressionDepense(){
+const cat = document.getElementById('dep_cat')?.value || '';
+const montant = document.getElementById('dep_montant')?.value || '';
+const date = document.getElementById('dep_date')?.dataset.dbDate || document.getElementById('dep_date')?.value || '';
+
+let champs = 0;
+const total = 3;
+if(cat) champs++;
+if(montant.replace(/\s/g,'')) champs++;
+if(date) champs++;
+
+const pct = Math.round((champs / total) * 100);
+const bar = document.getElementById('dep_progression_bar');
+const txt = document.getElementById('dep_progression_pct');
+if(bar) bar.style.width = pct + '%';
+if(txt) txt.textContent = pct + '%';
+
+majResumeDepense();
+}
+
+// ========================================
+// RÉSUMÉ DÉPENSE
+// ========================================
+function majResumeDepense(){
+const cat = document.getElementById('dep_cat')?.value || '';
+const montant = +document.getElementById('dep_montant')?.value.replace(/\s/g,'') || 0;
+const tvaApplicable = document.getElementById('dep_tva')?.checked || false;
+const fourId = document.getElementById('dep_four_id')?.value || '';
+const four = fourId && fourId !== 'AUTRE_PONCTUEL' ? data.fournisseurs.find(f => f.id === fourId) : null;
+
+const elCat = document.getElementById('resume_cat');
+const elMontant = document.getElementById('resume_montant');
+const elTva = document.getElementById('resume_tva');
+const elFour = document.getElementById('resume_four');
+
+if(elCat) elCat.textContent = cat || '—';
+if(elMontant) elMontant.textContent = montant > 0 ? f(montant) : '—';
+if(elTva) elTva.textContent = tvaApplicable ? f(montant * (+(data.params.tva_taux||18)/100)) : '0 GNF';
+if(elFour) elFour.textContent = four ? four.nom : (fourId === 'AUTRE_PONCTUEL' ? 'Ponctuel' : '—');
+}
+
+// ========================================
+// SAUVEGARDE DÉPENSE MISE À JOUR
+// ========================================
+async function sauvegarderDepense(id){
+try {
+const categorie = document.getElementById("dep_cat").value;
+const montant = +document.getElementById("dep_montant").value.replace(/\s/g,'') || 0;
+const fourSelect = document.getElementById("dep_four");
+const fourValue = document.getElementById("dep_four_id")?.value || "";
+const tvaApplicable = document.getElementById("dep_tva")?.checked || false;
+
+let date_depense = document.getElementById("dep_date").dataset.dbDate;
+if(!date_depense) {
+const parts = document.getElementById("dep_date").value.split('/');
+if(parts.length === 3) date_depense = `${parts[2]}-${parts[1]}-${parts[0]}`;
+}
+
+let autreNom = "";
+if(fourValue === 'AUTRE_PONCTUEL') {
+const inputAutre = document.getElementById("dep_four_autre_nom");
+if(inputAutre) autreNom = inputAutre.value.trim();
+}
+
+let description = document.getElementById("dep_desc").value.trim();
+if(!description) description = autreNom ? "Achat chez " + autreNom : "Dépense diverse";
+
+if(!categorie){ toast("Veuillez choisir une catégorie.","error"); return; }
+if(!montant || montant <= 0){ toast("Veuillez saisir un montant valide.","error"); return; }
+if(!date_depense){ toast("Veuillez choisir une date.","error"); return; }
+
+let fournisseur_id_to_save = null;
+if(fourValue === 'AUTRE_PONCTUEL'){
+if(autreNom){
+description = description.replace(/^\[Vendeur:\s*[^]]+\]\s*/, '');
+description = `[Vendeur: ${autreNom}] ${description}`;
+}
+fournisseur_id_to_save = null;
+} else {
+fournisseur_id_to_save = fourValue || null;
+}
+
+const ancienPath = document.getElementById("dep-justif-old-path")?.value || "";
+let justifPath = null;
+try {
+justifPath = await traiterJustifPourSauvegarde(
+"dep-justif",
+"depenses",
+id || "new-" + Date.now(),
+ancienPath
+);
+} catch (err) {
+toast(err.message, "error");
+return;
+}
+
+const payload = {
+categorie,
+description,
+montant,
+date_depense,
+justificatif: justifPath,
+tva_applicable: tvaApplicable
+};
+if(fournisseur_id_to_save) payload.fournisseur_id = fournisseur_id_to_save;
+
+const btn = document.querySelector('.dep-v2-btn-save');
+if(btn){ btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; btn.disabled = true; }
+
+if(id){
+const { error } = await supa.from("depenses").update(payload).eq("id", id);
+if(error) throw error;
+await jlog("Modification dépense", categorie, `${f(montant)} - ${description}`);
+} else {
+payload.created_by = session.user.id;
+const { error } = await supa.from("depenses").insert(payload);
+if(error) throw error;
+await jlog("Nouvelle dépense", categorie, `${f(montant)} - ${description}`);
+}
+
+document.getElementById('modal-depense').remove();
+toast("✅ Dépense enregistrée !", "success");
+await loadAllData();
+} catch(err) {
+console.error("[sauvegarderDepense]", err);
+toast("Erreur : " + err.message, "error");
+const btn = document.querySelector('.dep-v2-btn-save');
+if(btn){ btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
+}
+}
 function toggleAutreFournisseur(){
 const sel = document.getElementById('dep_four');
 const container = document.getElementById('dep_autre_four_container');
@@ -15292,68 +15778,78 @@ container.style.display = sel.value === 'AUTRE_PONCTUEL' ? 'block' : 'none';
 }
 }
 async function sauvegarderDepense(id){
-  try {
-    const categorie = document.getElementById("dep_cat").value;
-    const montant = +document.getElementById("dep_montant").value.replace(/\s/g,'') || 0;
-    const fourSelect = document.getElementById("dep_four");
-    const fourValue = fourSelect ? fourSelect.value : "";
+try {
+const categorie = document.getElementById("dep_cat").value;
+const montant = +document.getElementById("dep_montant").value.replace(/\s/g,'') || 0;
+const fourValue = document.getElementById("dep_four_id")?.value || "";
+const tvaApplicable = document.getElementById("dep_tva")?.checked || false;
 
-    let date_depense = document.getElementById("dep_date").dataset.dbDate;
-    if(!date_depense) {
-      const parts = document.getElementById("dep_date").value.split('/');
-      if(parts.length === 3) date_depense = `${parts[2]}-${parts[1]}-${parts[0]}`;
-    }
+let date_depense = document.getElementById("dep_date").dataset.dbDate;
+if(!date_depense) {
+const parts = document.getElementById("dep_date").value.split('/');
+if(parts.length === 3) date_depense = `${parts[2]}-${parts[1]}-${parts[0]}`;
+}
 
-    let autreNom = "";
-    if(fourValue === 'AUTRE_PONCTUEL') {
-      const inputAutre = document.getElementById("dep_autre_four_nom");
-      if(inputAutre) autreNom = inputAutre.value.trim();
-    }
+let autreNom = "";
+if(fourValue === 'AUTRE_PONCTUEL') {
+const inputAutre = document.getElementById("dep_four_autre_nom");
+if(inputAutre) autreNom = inputAutre.value.trim();
+}
 
-    let description = document.getElementById("dep_desc").value.trim();
-    if(!description) description = autreNom ? "Achat chez " + autreNom : "Dépense diverse";
+let description = document.getElementById("dep_desc").value.trim();
+if(!description) description = autreNom ? "Achat chez " + autreNom : "Dépense diverse";
 
-    if(!categorie || !montant || !date_depense){
-      toast("Veuillez remplir la catégorie, le montant et la date.","error");
-      return;
-    }
+// Validations
+if(!categorie){ toast("Veuillez choisir une catégorie.","error"); return; }
+if(!montant || montant <= 0){ toast("Veuillez saisir un montant valide.","error"); return; }
+if(!date_depense){ toast("Veuillez choisir une date.","error"); return; }
 
-    let fournisseur_id_to_save = null;
-    if(fourValue === 'AUTRE_PONCTUEL'){
-      if(autreNom){
-        description = description.replace(/^\[Vendeur:\s*[^]]+\]\s*/, '');
-        description = `[Vendeur: ${autreNom}] ${description}`;
-      }
-      fournisseur_id_to_save = null;
-    } else {
-      fournisseur_id_to_save = fourValue || null;
-    }
+let fournisseur_id_to_save = null;
+if(fourValue === 'AUTRE_PONCTUEL'){
+if(autreNom){
+description = description.replace(/^\[Vendeur:\s*[^]]+\]\s*/, '');
+description = `[Vendeur: ${autreNom}] ${description}`;
+}
+fournisseur_id_to_save = null;
+} else {
+fournisseur_id_to_save = fourValue || null;
+}
 
-   // ✅ Justificatif supprimé
+// ✅ Justificatif supprimé du payload
 const payload = {
-    categorie,
-    description,
-    montant,
-    date_depense
+categorie,
+description,
+montant,
+date_depense,
+tva_applicable: tvaApplicable
 };
-    if(fournisseur_id_to_save) payload.fournisseur_id = fournisseur_id_to_save;
+if(fournisseur_id_to_save) payload.fournisseur_id = fournisseur_id_to_save;
 
-    if(id){
-      const { error } = await supa.from("depenses").update(payload).eq("id", id);
-      if(error) throw error;
-    } else {
-      const { error } = await supa.from("depenses").insert(payload);
-      if(error) throw error;
-    }
+const btn = document.querySelector('.dep-v2-btn-save');
+if(btn){ btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; btn.disabled = true; }
 
-    document.getElementById('modal-depense').remove();
-    toast("Dépense enregistrée !", "success");
-    await loadAllData();
+if(id){
+const { error } = await supa.from("depenses").update(payload).eq("id", id);
+if(error) throw error;
+await jlog("Modification dépense", categorie, `${f(montant)} - ${description}`);
+} else {
+payload.created_by = session.user.id;
+const { error } = await supa.from("depenses").insert(payload);
+if(error) throw error;
+await jlog("Nouvelle dépense", categorie, `${f(montant)} - ${description}`);
+}
 
-  } catch(err) {
-    console.error("[sauvegarderDepense]", err);
-    toast("Erreur : " + err.message, "error");
-  }
+// ✅ Ces lignes sont BIEN DEDANS le try
+document.getElementById('modal-depense').remove();
+toast("✅ Dépense enregistrée !", "success");
+await loadAllData();
+
+} catch(err) {
+console.error("[sauvegarderDepense]", err);
+toast("Erreur : " + err.message, "error");
+const btn = document.querySelector('.dep-v2-btn-save');
+if(btn){ btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
+}
 }
 async function deleteFournisseur(id){
   if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
@@ -15763,62 +16259,397 @@ a.click();
 URL.revokeObjectURL(url);
 toast(`${liste.length} dépense(s) exportée(s) !`, "success");
 }
+// ========================================
+// MODALE FOURNISSEUR V2 - COMPLÈTE
+// ========================================
+// ========================================
+// MODALE FOURNISSEUR V2 - VERSION FINALE
+// ========================================
+function ouvrirModalFournisseur(id=null){
+    let f={nom:"",type:"Particulier",contact:"",telephone:"",adresse:"",email:"",nif:"",rccm:"",justificatif:""};
+    if(id) f=data.fournisseurs.find(x=>x.id===id)||f;
+
+    // KPI en temps réel
+    const total = data.fournisseurs.length;
+    const nbSocietes = data.fournisseurs.filter(fo => fo.type === 'Société').length;
+    const nbParticuliers = data.fournisseurs.filter(fo => !fo.type || fo.type === 'Particulier').length;
+
+    const modal=document.createElement('div');
+    modal.className='modal-overlay';
+    modal.id='modal-fournisseur';
+    modal.innerHTML=`
+    <div class="modal modal-four-v2">
+        <div class="four-v2-header">
+            <img src="${LOGO_URL}" alt="Logo" class="four-v2-logo" onerror="this.style.display='none'">
+            <button class="four-v2-close" onclick="document.getElementById('modal-fournisseur').remove()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div style="padding: 0 20px;">
+            <div class="four-v2-ribbon">
+                <i class="fa-solid fa-industry"></i>
+                <h3>${id ? 'Modifier fournisseur' : 'Nouveau fournisseur'}</h3>
+            </div>
+        </div>
+
+        <!-- KPI BAR -->
+        <div style="background:#0a0a0a;padding:10px 25px;display:flex;gap:15px;border-bottom:1px solid #222;">
+            <div style="flex:1;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+                <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Total</div>
+                <div style="font-size:18px;font-weight:900;color:#10b981;">${total}</div>
+            </div>
+            <div style="flex:1;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+                <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Particuliers</div>
+                <div style="font-size:18px;font-weight:900;color:#3b82f6;">${nbParticuliers}</div>
+            </div>
+            <div style="flex:1;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;padding:8px 12px;text-align:center;">
+                <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Sociétés</div>
+                <div style="font-size:18px;font-weight:900;color:#a855f7;">${nbSocietes}</div>
+            </div>
+        </div>
+
+        <div class="four-v2-body">
+
+            <!-- SECTION 1 : TYPE & IDENTIFICATION -->
+            <div class="four-v2-section">
+                <div class="four-v2-section-title"><i class="fa-solid fa-building"></i> Identification</div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px;">
+                    <div class="four-v2-fieldset">
+                        <label class="four-v2-label"><i class="fa-solid fa-users"></i> Type <span class="req">*</span></label>
+                        <select id="four_type" class="four-v2-input" onchange="toggleChampsFournisseur()">
+                            <option value="Particulier" ${f.type==='Particulier'?'selected':''}>👤 Particulier</option>
+                            <option value="Société" ${f.type==='Société'?'selected':''}>🏢 Société</option>
+                        </select>
+                    </div>
+                    <div class="four-v2-fieldset">
+                        <label class="four-v2-label"><i class="fa-solid fa-industry"></i> Nom <span class="req">*</span></label>
+                        <input id="four_nom" type="text" class="four-v2-input" value="${e(f.nom)}" placeholder="Nom complet ou raison sociale" style="text-transform:uppercase;">
+                    </div>
+                </div>
+
+                <!-- ✅ CHAMPS SPÉCIFIQUES SOCIÉTÉ (cachés par défaut) -->
+                <div id="four_champs_societe" style="display:${f.type==='Société'?'block':'none'};margin-bottom:15px;">
+                    <div style="background:rgba(168,85,247,0.08); border:1.5px solid #a855f7; border-radius:10px; padding:15px;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                            <i class="fa-solid fa-building" style="color:#a855f7;font-size:16px;"></i>
+                            <span style="color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;">Informations de la société</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                            <div class="four-v2-fieldset">
+                                <label class="four-v2-label"><i class="fa-solid fa-id-card"></i> NIF <span class="req">*</span></label>
+                                <input id="four_nif" type="text" class="four-v2-input" value="${e(f.nif||'')}" placeholder="N° Identification Fiscale" style="text-transform:uppercase;">
+                            </div>
+                            <div class="four-v2-fieldset">
+                                <label class="four-v2-label"><i class="fa-solid fa-file-signature"></i> RCCM <span class="req">*</span></label>
+                                <input id="four_rccm" type="text" class="four-v2-input" value="${e(f.rccm||'')}" placeholder="GN.TCC.2026.B.13913" style="text-transform:uppercase;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                    <div class="four-v2-fieldset">
+                        <label class="four-v2-label"><i class="fa-solid fa-user-tie"></i> Personne à contacter <span class="req">*</span></label>
+                        <input id="four_contact" type="text" class="four-v2-input" value="${e(f.contact||'')}" placeholder="Ex. : M. Diallo">
+                    </div>
+                    <div class="four-v2-fieldset">
+                        <label class="four-v2-label"><i class="fa-solid fa-phone"></i> Téléphone <span class="req">*</span></label>
+                        <input id="four_tel" type="text" class="four-v2-input" value="${e(f.telephone||'')}" placeholder="621000000" maxlength="9">
+                    </div>
+                </div>
+
+                <div class="four-v2-fieldset" style="margin-top:15px;">
+                    <label class="four-v2-label"><i class="fa-solid fa-location-dot"></i> Adresse <span class="req">*</span></label>
+                    <input id="four_adresse" type="text" class="four-v2-input" value="${e(f.adresse||'')}" placeholder="Ex. : Kagbelen, Conakry">
+                </div>
+
+                <div class="four-v2-fieldset" style="margin-top:15px;">
+                    <label class="four-v2-label"><i class="fa-solid fa-envelope"></i> E-mail (optionnel)</label>
+                    <input id="four_email" type="email" class="four-v2-input" value="${e(f.email||'')}" placeholder="contact@societe.com">
+                </div>
+            </div>
+
+            <!-- SECTION 2 : JUSTIFICATIF -->
+            <div class="four-v2-section">
+                <div class="four-v2-section-title"><i class="fa-solid fa-paperclip"></i> Justificatif (Kbis, registre...)</div>
+                ${renderJustifZone("four-justif", f.justificatif || "", f.justificatif ? f.justificatif.split("/").pop() : "")}
+            </div>
+
+        </div>
+
+        <div class="four-v2-footer">
+            <button type="button" class="four-v2-btn-annuler" onclick="document.getElementById('modal-fournisseur').remove()">
+                <i class="fa-solid fa-circle-xmark"></i> Annuler
+            </button>
+            <button type="button" class="four-v2-btn-save" onclick="sauvegarderFournisseur('${id||''}')">
+                <i class="fa-solid fa-floppy-disk"></i> ${id ? 'Mettre à jour' : 'Enregistrer'}
+            </button>
+        </div>
+    </div>`;
+    document.body.appendChild(modal);
+
+    // Initialisation : afficher/masquer les champs société
+    setTimeout(() => toggleChampsFournisseur(), 50);
+}
+
+// ========================================
+// AFFICHER/MASQUER CHAMPS SOCIÉTÉ
+// ========================================
+function toggleChampsFournisseur(){
+    const type = document.getElementById('four_type')?.value || 'Particulier';
+    const divSociete = document.getElementById('four_champs_societe');
+    if(!divSociete) return;
+
+    if(type === 'Société'){
+        divSociete.style.display = 'block';
+        divSociete.style.opacity = '0';
+        divSociete.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+            divSociete.style.transition = 'all 0.3s ease';
+            divSociete.style.opacity = '1';
+            divSociete.style.transform = 'translateY(0)';
+        }, 10);
+    } else {
+        divSociete.style.display = 'none';
+        // Réinitialiser les champs société
+        ['four_nif', 'four_rccm'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.value = '';
+        });
+    }
+}
+
+// ========================================
+// SAUVEGARDE FOURNISSEUR - VERSION FINALE
+// ========================================
 async function sauvegarderFournisseur(id){
-  try {
+    const type = $("four_type")?.value || "Particulier";
     const nom = $("four_nom").value.trim();
-    const prenom = $("four_prenom") ? $("four_prenom").value.trim() : "";
-    
-    if(!nom){ toast("Le nom est obligatoire.","error"); return; }
-    
     const contact = $("four_contact") ? $("four_contact").value.trim() : "";
     const telephone = $("four_tel") ? $("four_tel").value.trim() : "";
-    const adresse = $("four_adr") ? $("four_adr").value.trim() : "";
-    
-    // Traitement du justificatif
+    const adresse = $("four_adresse") ? $("four_adresse").value.trim() : "";
+    const email = $("four_email") ? $("four_email").value.trim() : "";
+    const nif = $("four_nif") ? $("four_nif").value.trim().toUpperCase() : "";
+    const rccm = $("four_rccm") ? $("four_rccm").value.trim().toUpperCase() : "";
+
+    // Validations communes
+    if(!nom){ toast("Le nom est obligatoire.","error"); return; }
+    if(!contact){ toast("La personne à contacter est obligatoire.","error"); return; }
+    if(!telephone || telephone.length !== 9){ toast("Le téléphone doit contenir 9 chiffres.","error"); return; }
+    if(!adresse){ toast("L'adresse est obligatoire.","error"); return; }
+
+    // ✅ Validations spécifiques Société
+    if(type === "Société"){
+        if(!nif){ toast("Le NIF est obligatoire pour une société.","error"); return; }
+        if(!rccm){ toast("Le RCCM est obligatoire pour une société.","error"); return; }
+    }
+
+    // Traitement justificatif
     const ancienPath = document.getElementById("four-justif-old-path")?.value || "";
     let justifPath = null;
     try {
-      justifPath = await traiterJustifPourSauvegarde(
-        "four-justif", "fournisseurs", id || "new-" + Date.now(), ancienPath
-      );
-    } catch (err) { 
-      toast(err.message, "error"); 
-      return; 
+        justifPath = await traiterJustifPourSauvegarde(
+            "four-justif",
+            "fournisseurs",
+            id || "new-" + Date.now(),
+            ancienPath
+        );
+    } catch (err) {
+        toast(err.message, "error");
+        return;
     }
 
-    // On concatène le nom et le prénom
-    const nomComplet = prenom ? `${nom} ${prenom}` : nom;
-
-    // On ne met plus l'email dans le payload
-    const payload = { 
-      nom: nomComplet, 
-      contact, 
-      telephone, 
-      adresse, 
-      justificatif: justifPath 
+    const payload = {
+        type,
+        nom,
+        contact,
+        telephone,
+        adresse,
+        email: email || null,
+        nif: type === 'Société' ? nif : null,
+        rccm: type === 'Société' ? rccm : null,
+        justificatif: justifPath
     };
 
-    let error;
-    if(id){
-      ({ error } = await supa.from("fournisseurs").update(payload).eq("id", id));
-      if(error) throw error;
-      await jlog("Modification fournisseur", nomComplet, "");
-    } else {
-      ({ error } = await supa.from("fournisseurs").insert(payload));
-      if(error) throw error;
-      await jlog("Nouveau fournisseur", nomComplet, "");
+    try {
+        const btn = document.querySelector('.four-v2-btn-save');
+        if(btn){ btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; btn.disabled = true; }
+
+        if(id){
+            const { error } = await supa.from("fournisseurs").update(payload).eq("id", id);
+            if(error) throw error;
+            await jlog("Modification fournisseur", nom, `Type: ${type}`);
+        } else {
+            const { error } = await supa.from("fournisseurs").insert(payload);
+            if(error) throw error;
+            await jlog("Nouveau fournisseur", nom, `Type: ${type}`);
+        }
+
+        document.getElementById('modal-fournisseur').remove();
+        toast("✅ Fournisseur enregistré !");
+        await loadAllData();
+    } catch(err) {
+        console.error("[sauvegarderFournisseur]", err);
+        toast("Erreur : " + err.message, "error");
+        const btn = document.querySelector('.four-v2-btn-save');
+        if(btn){ btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
+    }
+}
+// ========================================
+// RECHERCHE ANTI-DOUBLON FOURNISSEUR
+// ========================================
+function rechercherDoublonFournisseur(valeur){
+    const container = document.getElementById('four_doublon_results');
+    if(!container) return;
+
+    if(!valeur || valeur.length < 2){
+        container.innerHTML = '';
+        return;
     }
 
-    const modal = document.getElementById('modal-fournisseur');
-    if(modal) modal.remove();
-    toast("Fournisseur enregistré !");
-    await loadAllData();
+    const search = valeur.toLowerCase();
+    const matches = data.fournisseurs.filter(f =>
+        (f.nom || '').toLowerCase().includes(search) ||
+        (f.contact || '').toLowerCase().includes(search) ||
+        (f.telephone || '').includes(valeur)
+    ).slice(0, 4);
 
-  } catch(err) {
-    console.error("[sauvegarderFournisseur]", err);
-    toast("Erreur : " + err.message, "error");
-  }
+    if(matches.length === 0){
+        container.innerHTML = '<div style="padding:8px;color:#10b981;font-size:11px;"><i class="fa-solid fa-circle-check"></i> Aucun doublon trouvé. Vous pouvez créer ce fournisseur.</div>';
+    } else {
+        container.innerHTML = `<div style="padding:8px;color:#f59e0b;font-size:11px;margin-bottom:8px;"><i class="fa-solid fa-triangle-exclamation"></i> ${matches.length} fournisseur(s) similaire(s) :</div>` +
+        matches.map(f => `
+            <div style="background:#111;border:1px solid #333;border-radius:6px;padding:8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#fff;">${e(f.nom)}</div>
+                    <div style="font-size:10px;color:#a1a1aa;">📞 ${e(f.telephone||'—')} · 👤 ${e(f.contact||'—')}</div>
+                </div>
+                <button class="btn btn-secondary" style="padding:4px 10px;font-size:10px;" onclick="remplirDepuisFournisseur('${f.id}')">
+                    <i class="fa-solid fa-pen"></i> Modifier
+                </button>
+            </div>
+        `).join("");
+    }
 }
+
+function remplirDepuisFournisseur(fournisseurId){
+    const f = data.fournisseurs.find(x => x.id === fournisseurId);
+    if(!f) return;
+    document.getElementById('four_type').value = f.type || 'Particulier';
+    document.getElementById('four_nom').value = f.nom || '';
+    document.getElementById('four_contact').value = f.contact || '';
+    document.getElementById('four_tel').value = f.telephone || '';
+    document.getElementById('four_adresse').value = f.adresse || '';
+    document.getElementById('four_email').value = f.email || '';
+    document.getElementById('four_nif').value = f.nif || '';
+    document.getElementById('four_rccm').value = f.rccm || '';
+    toggleChampsFournisseur();
+    majProgressionFournisseur();
+    majPreviewFournisseur();
+    toast("Fournisseur chargé pour modification.","info");
+}
+
+// ========================================
+// VALIDATION TÉLÉPHONE
+// ========================================
+function validerTelephoneFour(input){
+    const feedback = document.getElementById('four_tel_feedback');
+    if(!feedback) return;
+    const val = input.value.replace(/\D/g,'');
+    input.value = val;
+    if(val.length === 0){ feedback.innerHTML = ''; input.style.borderColor = '#fff'; }
+    else if(val.length < 9){ feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore '+(9-val.length)+' chiffre(s)</span>'; input.style.borderColor = '#f59e0b'; }
+    else if(val.length === 9){ feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>'; input.style.borderColor = '#10b981'; }
+    else { feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>'; input.style.borderColor = '#e50914'; }
+}
+
+// ========================================
+// BARRE DE PROGRESSION
+// ========================================
+function majProgressionFournisseur(){
+    const type = document.getElementById('four_type')?.value || 'Particulier';
+    const nom = document.getElementById('four_nom')?.value || '';
+    const contact = document.getElementById('four_contact')?.value || '';
+    const tel = document.getElementById('four_tel')?.value || '';
+    const adresse = document.getElementById('four_adresse')?.value || '';
+    const nif = document.getElementById('four_nif')?.value || '';
+    const rccm = document.getElementById('four_rccm')?.value || '';
+
+    let champs = 0;
+    let total = type === 'Société' ? 6 : 4;
+    if(nom.trim()) champs++;
+    if(contact.trim()) champs++;
+    if(tel.trim() && tel.length === 9) champs++;
+    if(adresse.trim()) champs++;
+    if(type === 'Société'){
+        if(nif.trim()) champs++;
+        if(rccm.trim()) champs++;
+    }
+
+    const pct = Math.round((champs / total) * 100);
+    const bar = document.getElementById('four_progression_bar');
+    const txt = document.getElementById('four_progression_pct');
+    if(bar) bar.style.width = pct + '%';
+    if(txt) txt.textContent = pct + '%';
+
+    majPreviewFournisseur();
+}
+
+// ========================================
+// PRÉVISUALISATION CARTE
+// ========================================
+function majPreviewFournisseur(){
+    const nom = document.getElementById('four_nom')?.value || '';
+    const contact = document.getElementById('four_contact')?.value || '';
+    const tel = document.getElementById('four_tel')?.value || '';
+    const adresse = document.getElementById('four_adresse')?.value || '';
+    const type = document.getElementById('four_type')?.value || 'Particulier';
+    const ville = adresse ? adresse.split(",")[0].trim() : '';
+
+    const avatar = document.getElementById('four_preview_avatar');
+    const previewNom = document.getElementById('four_preview_nom');
+    const previewContact = document.getElementById('four_preview_contact');
+    const previewTel = document.getElementById('four_preview_tel');
+    const previewVille = document.getElementById('four_preview_ville');
+    const previewWhatsapp = document.getElementById('four_preview_whatsapp');
+    const previewAppel = document.getElementById('four_preview_appel');
+
+    if(avatar){
+        avatar.innerHTML = type === 'Société' ? '<i class="fa-solid fa-building"></i>' : '<i class="fa-solid fa-user"></i>';
+        avatar.style.background = type === 'Société'
+            ? 'linear-gradient(135deg,#6366f1,#4f46e5)'
+            : 'linear-gradient(135deg,#ff1a1a,#990000)';
+    }
+    if(previewNom) previewNom.textContent = nom || 'Nom du fournisseur';
+    if(previewContact) previewContact.textContent = contact ? '👤 ' + contact : 'Contact';
+    if(previewTel) previewTel.textContent = '📞 ' + (tel || '—');
+    if(previewVille) previewVille.textContent = '📍 ' + (ville || '—');
+
+    if(previewWhatsapp){
+        if(tel && tel.length === 9){
+            previewWhatsapp.href = 'https://wa.me/224' + tel;
+            previewWhatsapp.style.opacity = '1';
+            previewWhatsapp.style.pointerEvents = 'auto';
+        } else {
+            previewWhatsapp.href = '#';
+            previewWhatsapp.style.opacity = '0.4';
+            previewWhatsapp.style.pointerEvents = 'none';
+        }
+    }
+    if(previewAppel){
+        if(tel && tel.length === 9){
+            previewAppel.href = 'tel:+224' + tel;
+            previewAppel.style.opacity = '1';
+            previewAppel.style.pointerEvents = 'auto';
+        } else {
+            previewAppel.href = '#';
+            previewAppel.style.opacity = '0.4';
+            previewAppel.style.pointerEvents = 'none';
+        }
+    }
+}
+
 /* =========================================
    GESTION DES JUSTIFICATIFS (Storage Supabase)
    ========================================= */
