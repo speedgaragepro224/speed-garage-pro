@@ -4955,11 +4955,6 @@ else if(type==='impayees') window.filtreImpayees=true;
 else if(type==='mois') window.filtreMoisActuel=true;
 renderFactures(document.getElementById('app'));
 }
-function reinitialiserFiltresFactures(){
-window.filtreImpayees=false; window.filtreMoisActuel=false;
-f_filtreStatut=""; f_page=1;
-renderFactures(document.getElementById('app'));
-}
 function renderPlanning(A){
 // Vue par défaut : jour ou mois
 if(!window.planningVue) window.planningVue = 'jour';
@@ -5656,7 +5651,6 @@ if(checkboxes.length === 0){
 toast("Veuillez cocher au moins un motif.", "error");
 return;
 }
-
 let ajout = false;
 checkboxes.forEach(cb => {
 if(!memoRdvMotifs.includes(cb.value)){
@@ -5665,37 +5659,13 @@ ajout = true;
 }
 cb.checked = false;
 });
-
 if(ajout){
-afficherTagsRdv();
+afficherTagsRdv();  // ← appelle majResumeRdv() à l'intérieur ✅
 toast(`${checkboxes.length} motif(s) ajouté(s) !`, "success");
 } else {
 toast("Ces motifs sont déjà ajoutés.", "info");
 }
-}
-
-function afficherTagsRdv(){
-const container = document.getElementById("rd_motifs_selectionnes");
-const countEl = document.getElementById("rd_motifs_count");
-if(!container) return;
-
-if(countEl) countEl.textContent = memoRdvMotifs.length;
-
-if(memoRdvMotifs.length === 0){
-container.innerHTML = `
-<div class="rdv-motifs-empty">
-<i class="fa-solid fa-wrench"></i>
-Aucun motif sélectionné.
-</div>`;
-} else {
-container.innerHTML = memoRdvMotifs.map(m => `
-<span class="rdv-tag">
-${e(m)} <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="supprimerMotifRdv('${e(m).replace(/'/g,"\\'")}')"></i>
-</span>`).join("");
-}
-
-majResumeRdv();
-}
+}  // ← la fonction se termine PROPREMENT ici ✅
 
 function supprimerMotifRdv(motif){
 memoRdvMotifs = memoRdvMotifs.filter(m => m !== motif);
@@ -5784,27 +5754,6 @@ if(!clientId){sel.innerHTML='<option value="">Sélectionnez d\'abord un client</
 const mes=data.vehicules.filter(v=>v.client_id===clientId);
 sel.innerHTML=mes.length===0?'<option value="">Aucun véhicule</option>':mes.map(v=>`<option value="${v.immat}">${e(v.marque)} ${e(v.modele)} (${e(v.immat)})</option>`).join("");
 }
-function changerMotifRdv(){
-const cat=document.getElementById("rd_cat_motif").value;
-const container=document.getElementById("rd_motifs_container");
-if(!cat){container.innerHTML='<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:12px;font-style:italic;">Sélectionnez une catégorie.</div>';return;}
-const motifs=MOTIFS_RDV[cat]||[];
-container.innerHTML=motifs.map(m=>`
-<label class="rdv-checkbox-item">
-<input type="checkbox" class="rd-temp-cb" value="${e(m)}">
-<span>${e(m)}</span>
-</label>`).join("");
-}
-function ajouterMotifsCochesRdv(){
-const checkboxes=document.querySelectorAll('.rd-temp-cb:checked');
-if(checkboxes.length===0){toast("Veuillez cocher au moins un motif.","error");return;}
-let ajout=false;
-checkboxes.forEach(cb=>{
-if(!memoRdvMotifs.includes(cb.value)){memoRdvMotifs.push(cb.value);ajout=true;}
-cb.checked=false;
-});
-if(ajout) afficherTagsRdv(); else toast("Ces motifs sont déjà ajoutés.","info");
-}
 function afficherTagsRdv(){
 const container=document.getElementById("rd_motifs_selectionnes");
 if(!container) return;
@@ -5821,8 +5770,6 @@ container.innerHTML=memoRdvMotifs.map(m=>`
 ${e(m)} <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="supprimerMotifRdv('${e(m).replace(/'/g,"\\'")}')"></i>
 </span>`).join("");
 }
-function supprimerMotifRdv(motif){memoRdvMotifs=memoRdvMotifs.filter(m=>m!==motif);afficherTagsRdv();}
-
 async function sauvegarderRdv(){
 try{
 const clientId=$("rd_client").value;
@@ -7093,27 +7040,6 @@ document.body.appendChild(modal);
 // Initialisation : afficher/masquer les champs selon le type
 setTimeout(() => toggleChampsEntreprise(), 50);
 }
-
-function remplirDepuisClient(clientId){
-    const cl = data.clients.find(c => c.id === clientId);
-    if(!cl) return;
-    document.getElementById('cli_nom').value = cl.nom || '';
-    document.getElementById('cli_prenom').value = cl.prenom || '';
-    document.getElementById('cli_tel').value = cl.tel || '';
-    document.getElementById('cli_adr').value = cl.adr || '';
-    document.getElementById('cli_type').value = cl.type || 'Particulier';
-    document.getElementById('cli_email').value = cl.email || '';
-    document.getElementById('cli_note').value = cl.note || '';
-    document.getElementById('cli_contact').value = cl.contact || '';
-    document.getElementById('cli_nif').value = cl.nif || '';
-    document.getElementById('cli_rccm').value = cl.rccm || '';
-    majRefAuto();
-    toggleChampsEntreprise();
-    majProgression();
-    majPreviewClient();
-    toast("Client chargé pour modification.", "info");
-}
-
 // ========================================
 // AFFICHER/MASQUER CHAMPS ENTREPRISE
 // ========================================
@@ -7140,123 +7066,6 @@ function toggleChampsEntreprise(){
         });
     }
     majProgression();
-}
-
-// ========================================
-// VALIDATION TÉLÉPHONE EN DIRECT
-// ========================================
-function validerTelephone(input){
-    const feedback = document.getElementById('tel_feedback');
-    if(!feedback) return;
-    const val = input.value.replace(/\D/g,'');
-    input.value = val;
-    if(val.length === 0){
-        feedback.innerHTML = '';
-        input.style.borderColor = '#fff';
-    } else if(val.length < 9){
-        feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore ' + (9 - val.length) + ' chiffre(s)</span>';
-        input.style.borderColor = '#f59e0b';
-    } else if(val.length === 9){
-        feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>';
-        input.style.borderColor = '#10b981';
-    } else {
-        feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>';
-        input.style.borderColor = '#e50914';
-    }
-}
-
-// ========================================
-// BARRE DE PROGRESSION
-// ========================================
-function majProgression(){
-    const nom = document.getElementById('cli_nom')?.value || '';
-    const tel = document.getElementById('cli_tel')?.value || '';
-    const adr = document.getElementById('cli_adr')?.value || '';
-    const type = document.getElementById('cli_type')?.value || '';
-    const email = document.getElementById('cli_email')?.value || '';
-
-    let champs = 0;
-    let total = 4;
-    if(nom.trim()) champs++;
-    if(tel.trim() && tel.length === 9) champs++;
-    if(adr.trim()) champs++;
-    if(type) champs++;
-    
-    // Pour Entreprise, email est obligatoire
-    if(type === 'Entreprise'){
-        total = 5;
-        if(email.trim()) champs++;
-    }
-
-    const pct = Math.round((champs / total) * 100);
-    const bar = document.getElementById('progression_bar');
-    const txt = document.getElementById('progression_pct');
-    if(bar) bar.style.width = pct + '%';
-    if(txt) txt.textContent = pct + '%';
-
-    majPreviewClient();
-}
-
-// ========================================
-// PRÉVISUALISATION CARTE CLIENT
-// ========================================
-function majPreviewClient(){
-    const nom = document.getElementById('cli_nom')?.value || '';
-    const prenom = document.getElementById('cli_prenom')?.value || '';
-    const tel = document.getElementById('cli_tel')?.value || '';
-    const type = document.getElementById('cli_type')?.value || 'Particulier';
-    const ref = document.getElementById('cli_ref_auto')?.value || '—';
-    const email = document.getElementById('cli_email')?.value || '';
-    const contact = document.getElementById('cli_contact')?.value || '';
-
-    const avatar = document.getElementById('preview_avatar');
-    const previewNom = document.getElementById('preview_nom');
-    const previewRef = document.getElementById('preview_ref');
-    const previewTel = document.getElementById('preview_tel');
-    const previewType = document.getElementById('preview_type');
-    const previewWhatsapp = document.getElementById('preview_whatsapp');
-    const previewAppel = document.getElementById('preview_appel');
-
-    if(avatar){
-        avatar.textContent = nom ? nom.substring(0,2).toUpperCase() : '?';
-        avatar.style.background = type === 'Entreprise' 
-            ? 'linear-gradient(135deg,#6366f1,#4f46e5)' 
-            : 'linear-gradient(135deg,#ff1a1a,#990000)';
-    }
-    if(previewNom){
-        let nomAffiche = (nom + ' ' + prenom).trim() || 'Nom du client';
-        if(type === 'Entreprise' && contact) nomAffiche += ` · ${contact}`;
-        previewNom.textContent = nomAffiche;
-    }
-    if(previewRef) previewRef.textContent = 'Réf: ' + ref;
-    if(previewTel) previewTel.textContent = '📞 ' + (tel || '—');
-    if(previewType){
-        const icone = type === 'Entreprise' ? '🏢' : '👤';
-        previewType.textContent = icone + ' ' + type;
-    }
-
-    if(previewWhatsapp){
-        if(tel && tel.length === 9){
-            previewWhatsapp.href = 'https://wa.me/224' + tel;
-            previewWhatsapp.style.opacity = '1';
-            previewWhatsapp.style.pointerEvents = 'auto';
-        } else {
-            previewWhatsapp.href = '#';
-            previewWhatsapp.style.opacity = '0.4';
-            previewWhatsapp.style.pointerEvents = 'none';
-        }
-    }
-    if(previewAppel){
-        if(tel && tel.length === 9){
-            previewAppel.href = 'tel:+224' + tel;
-            previewAppel.style.opacity = '1';
-            previewAppel.style.pointerEvents = 'auto';
-        } else {
-            previewAppel.href = '#';
-            previewAppel.style.opacity = '0.4';
-            previewAppel.style.pointerEvents = 'none';
-        }
-    }
 }
 // ========================================
 // RECHERCHE ANTI-DOUBLON
@@ -7572,25 +7381,6 @@ function toggleChampsFournisseur(){
         });
     }
     majProgressionFournisseur();
-}
-// ========================================
-// SUPPRESSION FOURNISSEUR
-// ========================================
-async function deleteFournisseur(id){
-if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
-if(!confirm("Supprimer ce fournisseur ?")) return;
-const fo = data.fournisseurs.find(x => x.id === id);
-if(fo && fo.justificatif){
-try {
-await supprimerJustificatif(fo.justificatif);
-} catch(e) {
-console.warn("[deleteFournisseur] justificatif non supprimé :", e);
-}
-}
-const { error } = await supa.from("fournisseurs").delete().eq("id", id);
-if(error) { toast("Erreur : " + error.message, "error"); return; }
-toast("Fournisseur supprimé.");
-await loadAllData();
 }
 async function deleteClient(id){
 if(!ROLES[profil.role].can.deleteAny){toast("Non autorisé.","error");return;}
@@ -10620,127 +10410,189 @@ function sauverMainOeuvreAvantRenderFacture() {
         fLignesMO[0].p = +clean || 0;
     }
 }
-async function sauvegarderFactureDepuisModal(isBrouillon=false){
-    // 1. Vérification des champs obligatoires (Client & Véhicule)
-    const cid = document.getElementById("fc_client")?.value;
-    if(!cid){ toast("Veuillez choisir un client.", "error"); return; }
-    
-    const immat = fMemo.immat;
-    if(!immat && !isBrouillon){ toast("Veuillez choisir un véhicule.", "error"); return; }
-
-    const paiement = document.getElementById("fc_paiement")?.value;
-    if(!paiement && !isBrouillon){ toast("Veuillez choisir un mode de paiement.", "error"); return; }
-
-    // 2. Récupération des données
-    const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
-    const acompte = +(document.getElementById("fc_acompte")?.value.replace(/\s/g,'') || 0);
-    const notes = document.getElementById("fc_notes")?.value || "";
-    
-    // On filtre les lignes vides
-    const lignes = fLignes.filter(l => l.d && l.d.trim() !== "");
-    
-    // Récupération de la main d'œuvre
-    const valMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
-    const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO }] : [];
-    
-    const toutesLesLignes = [
-        ...lignes.map(l => ({ ...l, t: "Pièce" })), 
-        ...lignesMO.map(l => ({ ...l, t: "Main d'œuvre" }))
-    ];
-
-    // Calculs
-    const htPieces = lignes.reduce((a, x) => a + (+x.q || 0) * (+x.p || 0), 0);
-    const ht = htPieces + valMO;
-    const tv = +(data.params.tva_taux || 18);
-    const tva = ht * tv / 100;
-    const ttc = ht + tva;
-
-    // Gestion technicien
-    let techIdToSave = null;
-    if(fMemo.technicien_id && typeof fMemo.technicien_id === 'string'){
-        const ids = fMemo.technicien_id.split(',').filter(id => id.trim() !== '');
-        if(ids.length > 0) techIdToSave = ids[0].trim();
-    } else {
-        techIdToSave = fMemo.technicien_id || null;
-    }
-
-    // Dates
-    const date_emission = document.getElementById('fc_date_emission')?.value.split('/').reverse().join('-') || new Date().toISOString().slice(0,10);
-    const dataToSave = {
-        client_id: cid,
-        client_nom: clientNom,
-        vehicule: fMemo.veh,
-        immat: fMemo.immat,
-        lignes: toutesLesLignes,
-        total_ht: ht,
-        tva: tva,
-        total_ttc: ttc,
-        acompte: acompte,
-        paiement: paiement,
-        technicien: fMemo.technicien || "",
-        technicien_id: techIdToSave,
-        motif: fMemo.motifs ? fMemo.motifs.join(", ") : "",
-        motifs: fMemo.motifs || [],
-        notes: notes,
-        date_emission: date_emission
-};
-
+async function sauvegarderFactureDepuisModal(isBrouillon = false) {
     try {
-        if(editFactureId){
-            const { error } = await supa.from("factures").update(dataToSave).eq("id", editFactureId);
-            if(error) throw error;
-            await jlog("Modification facture", "ID: " + editFactureId, "Montant: " + f(ttc));
-            toast("Facture modifiée !");
+        // ==========================================
+        // 1. RÉCUPÉRATION ET VALIDATION DES DONNÉES
+        // ==========================================
+        
+        // ✅ CORRECTION : On priorise fMemo.client, avec un fallback sur le select caché
+        const cid = fMemo.client || document.getElementById("fc_client")?.value;
+        if (!cid) {
+            toast("❌ Veuillez choisir un client.", "error");
+            return;
+        }
+
+        const immat = fMemo.immat;
+        if (!immat && !isBrouillon) {
+            toast("❌ Veuillez choisir un véhicule.", "error");
+            return;
+        }
+
+        // ✅ CORRECTION MAJEURE : On lit le mode de paiement depuis fMemo.paiement 
+        // (mis à jour par les cartes cliquables dans l'UI), avec un fallback sécurisé.
+        const paiement = fMemo.paiement || document.getElementById("fc_paiement")?.value || "";
+        if (!paiement && !isBrouillon) {
+            toast("❌ Veuillez choisir un mode de paiement.", "error");
+            return;
+        }
+
+        // Récupération des autres champs
+        const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
+        const acompteVal = document.getElementById("fc_acompte")?.value;
+        const acompte = +(acompteVal ? acompteVal.replace(/\s/g, '') : 0) || 0;
+        const notes = document.getElementById("fc_notes")?.value || "";
+        
+        // Conversion de la date JJ/MM/AAAA en AAAA-MM-JJ pour Supabase
+        const dateEmissionInput = document.getElementById("fc_date_emission")?.value;
+        const date_emission = dateEmissionInput ? dateEmissionInput.split('/').reverse().join('-') : new Date().toISOString().slice(0, 10);
+
+        // ==========================================
+        // 2. TRAITEMENT DES LIGNES (PIÈCES & MO)
+        // ==========================================
+        
+        // On filtre les lignes vides pour éviter d'enregistrer des lignes inutiles
+        const lignes = fLignes.filter(l => l.d && l.d.trim() !== "");
+
+        // ✅ CORRECTION : On s'assure de récupérer la dernière valeur saisie dans l'input MO 
+        // au cas où l'utilisateur n'aurait pas déclenché de re-render avant de cliquer sur "Enregistrer"
+        const inputMO = document.getElementById('fc_mo_unique');
+        if (inputMO) {
+            const cleanMO = String(inputMO.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
+            if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
+            fLignesMO[0].p = +cleanMO || 0;
+        }
+        
+        const valMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
+        const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO, t: "Main d'œuvre" }] : [];
+
+        // Assemblage final des lignes avec leur type
+        const toutesLesLignes = [
+            ...lignes.map(l => ({ ...l, t: "Pièce" })),
+            ...lignesMO
+        ];
+
+        // ==========================================
+        // 3. CALCULS DES TOTAUX
+        // ==========================================
+        const htPieces = lignes.reduce((a, x) => a + (+x.q || 0) * (+x.p || 0), 0);
+        const ht = htPieces + valMO;
+        const tv = +(data.params.tva_taux || 18);
+        const tva = ht * tv / 100;
+        const ttc = ht + tva;
+
+        // Gestion des techniciens (peut être une liste séparée par des virgules)
+        let techIdToSave = null;
+        if (fMemo.technicien_id && typeof fMemo.technicien_id === 'string') {
+            const ids = fMemo.technicien_id.split(',').filter(id => id.trim() !== '');
+            if (ids.length > 0) techIdToSave = ids[0].trim(); 
         } else {
-            // Génération du numéro de facture
+            techIdToSave = fMemo.technicien_id || null;
+        }
+
+        // ==========================================
+        // 4. PRÉPARATION DU PAYLOAD SUPABASE
+        // ==========================================
+        const dataToSave = {
+            client_id: cid,
+            client_nom: clientNom,
+            vehicule: fMemo.veh,
+            immat: fMemo.immat,
+            lignes: toutesLesLignes,
+            total_ht: ht,
+            tva: tva,
+            total_ttc: ttc,
+            acompte: acompte,
+            paiement: paiement, // ✅ Utilise maintenant la variable corrigée
+            technicien: fMemo.technicien || "",
+            technicien_id: techIdToSave,
+            motif: fMemo.motifs && fMemo.motifs.length > 0 ? fMemo.motifs.join(", ") : "",
+            motifs: fMemo.motifs || [],
+            notes: notes,
+            date_emission: date_emission
+        };
+
+        // ==========================================
+        // 5. EXÉCUTION DE LA REQUÊTE
+        // ==========================================
+        if (editFactureId) {
+            // --- MODIFICATION D'UNE FACTURE EXISTANTE ---
+            const { error } = await supa.from("factures").update(dataToSave).eq("id", editFactureId);
+            if (error) throw error;
+            await jlog("Modification facture", "ID: " + editFactureId, "Montant: " + f(ttc));
+            toast("✅ Facture modifiée avec succès !");
+            
+        } else {
+            // --- CRÉATION D'UNE NOUVELLE FACTURE ---
+            // Génération automatique du numéro de facture
             const { data: toutes } = await supa.from("factures").select("numero").order("numero", { ascending: false }).limit(1);
             let num = 1;
-            if(toutes && toutes.length > 0){
+            if (toutes && toutes.length > 0) {
                 const p = toutes[0].numero.split("-");
-                if(p.length === 3) num = parseInt(p[2]) + 1;
+                if (p.length === 3) num = parseInt(p[2]) + 1;
             }
             const numero = "FAC-" + new Date().getFullYear() + "-" + String(num).padStart(4, "0");
-            
+
             dataToSave.numero = numero;
             dataToSave.statut = isBrouillon ? "Brouillon" : "En attente";
             dataToSave.created_by = session.user.id;
 
             const { data: newFact, error } = await supa.from("factures").insert(dataToSave).select().single();
-            if(error) throw error;
+            if (error) throw error;
 
-            if(!isBrouillon){
-                // Gestion paiements et stocks...
-                if(acompte > 0){
+            // Gestion automatique des paiements et du stock si ce n'est pas un brouillon
+            if (!isBrouillon) {
+                // a) Enregistrement de l'acompte comme premier paiement si > 0
+                if (acompte > 0) {
                     await supa.from("paiements").insert({
-                        facture_id: newFact.id, 
-                        montant: acompte, 
-                        date_paiement: new Date().toISOString().slice(0,10), 
-                        mode: paiement, 
+                        facture_id: newFact.id,
+                        montant: acompte,
+                        date_paiement: new Date().toISOString().slice(0, 10),
+                        mode: paiement,
                         created_by: session.user.id
                     });
-                    if(acompte >= ttc) await supa.from("factures").update({statut:"Payé"}).eq("id", newFact.id);
-                    else await supa.from("factures").update({statut:"En cours"}).eq("id", newFact.id);
+                    
+                    // Mise à jour du statut si l'acompte couvre le total
+                    if (acompte >= ttc) {
+                        await supa.from("factures").update({ statut: "Payé" }).eq("id", newFact.id);
+                    } else {
+                        await supa.from("factures").update({ statut: "En cours" }).eq("id", newFact.id);
+                    }
                 }
-                for(const ligne of lignes){
-                    if(ligne.stock_id){
+
+                // b) Décrémentation du stock pour les pièces vendues
+                for (const ligne of lignes) {
+                    if (ligne.stock_id) {
                         const art = data.stock.find(s => s.id === ligne.stock_id);
-                        if(art) await supa.from("stock").update({qte: (+art.qte || 0) - (+ligne.q || 0)}).eq("id", art.id);
+                        if (art) {
+                            const nouvelleQte = (+art.qte || 0) - (+ligne.q || 0);
+                            await supa.from("stock").update({ qte: nouvelleQte }).eq("id", art.id);
+                        }
                     }
                 }
             }
+
             await jlog("Création facture", numero, "Montant: " + f(ttc));
-            toast(isBrouillon ? "Brouillon enregistré !" : "Facture créée !");
+            toast(isBrouillon ? "✅ Brouillon enregistré !" : "✅ Facture créée avec succès !");
         }
-        
-        document.getElementById('modal-facture-create').remove();
+
+        // ==========================================
+        // 6. NETTOYAGE ET RAFRAÎCHISSEMENT
+        // ==========================================
+        document.getElementById('modal-facture-create')?.remove();
         editFactureId = null;
-        fLignes = [{d:"",q:1,p:0}]; fLignesMO = [{d:"Main d'œuvre",q:1,p:0}];
-        fMemo = { client:"", veh:"", immat:"", acompte:"", paiement:"", technicien:"", technicien_id:"", motifs:[], notes:"" };
+        fLignes = [{ d: "", q: 1, p: 0 }];
+        fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
+        fMemo = { 
+            client: "", veh: "", immat: "", acompte: "", paiement: "", 
+            technicien: "", technicien_id: "", motifs: [], notes: "", date_emission: "" 
+        };
+
         await loadAllData();
 
-    } catch(err) {
+    } catch (err) {
         console.error("Erreur sauvegarde facture:", err);
-        toast("Erreur : " + err.message, "error");
+        toast("❌ Erreur : " + err.message, "error");
     }
 }
 function editFacture(id){
@@ -13187,20 +13039,6 @@ if(el) el.value = '';
 }
 
 // ========================================
-// VALIDATION TÉLÉPHONE
-// ========================================
-function validerTelephoneEmp(input){
-const feedback = document.getElementById('emp_tel_feedback');
-if(!feedback) return;
-const val = input.value.replace(/\D/g,'');
-input.value = val;
-if(val.length === 0){ feedback.innerHTML = ''; input.style.borderColor = '#fff'; }
-else if(val.length < 9){ feedback.innerHTML = '<span style="color:#f59e0b;">⚠️ Encore '+(9-val.length)+' chiffre(s)</span>'; input.style.borderColor = '#f59e0b'; }
-else if(val.length === 9){ feedback.innerHTML = '<span style="color:#10b981;">✅ Numéro valide</span>'; input.style.borderColor = '#10b981'; }
-else { feedback.innerHTML = '<span style="color:#e50914;">❌ Trop de chiffres (9 max)</span>'; input.style.borderColor = '#e50914'; }
-}
-
-// ========================================
 // BOUTONS SALAIRE +/-
 // ========================================
 function changeSalaire(delta){
@@ -13213,27 +13051,6 @@ if(num < 0) num = 0;
 input.value = Number(num).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 }
 
-function formatSalaireEmploye(input){
-let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-input.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ') : "0";
-}
-// ========================================
-// BOUTONS SALAIRE +/-
-// ========================================
-function changeSalaire(delta){
-const input = document.getElementById('emp_salaire');
-if(!input) return;
-let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-let num = parseInt(value) || 0;
-num += delta;
-if(num < 0) num = 0;
-input.value = Number(num).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
-}
-
-function formatSalaireEmploye(input){
-let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-input.value = value ? Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ') : "0";
-}
 // ========================================
 // RECHERCHE ANTI-DOUBLON EMPLOYÉ
 // ========================================
@@ -15681,102 +15498,6 @@ if(elTva) elTva.textContent = tvaApplicable ? f(montant * (+(data.params.tva_tau
 if(elFour) elFour.textContent = four ? four.nom : (fourId === 'AUTRE_PONCTUEL' ? 'Ponctuel' : '—');
 }
 
-// ========================================
-// SAUVEGARDE DÉPENSE MISE À JOUR
-// ========================================
-async function sauvegarderDepense(id){
-try {
-const categorie = document.getElementById("dep_cat").value;
-const montant = +document.getElementById("dep_montant").value.replace(/\s/g,'') || 0;
-const fourSelect = document.getElementById("dep_four");
-const fourValue = document.getElementById("dep_four_id")?.value || "";
-const tvaApplicable = document.getElementById("dep_tva")?.checked || false;
-
-let date_depense = document.getElementById("dep_date").dataset.dbDate;
-if(!date_depense) {
-const parts = document.getElementById("dep_date").value.split('/');
-if(parts.length === 3) date_depense = `${parts[2]}-${parts[1]}-${parts[0]}`;
-}
-
-let autreNom = "";
-if(fourValue === 'AUTRE_PONCTUEL') {
-const inputAutre = document.getElementById("dep_four_autre_nom");
-if(inputAutre) autreNom = inputAutre.value.trim();
-}
-
-let description = document.getElementById("dep_desc").value.trim();
-if(!description) description = autreNom ? "Achat chez " + autreNom : "Dépense diverse";
-
-if(!categorie){ toast("Veuillez choisir une catégorie.","error"); return; }
-if(!montant || montant <= 0){ toast("Veuillez saisir un montant valide.","error"); return; }
-if(!date_depense){ toast("Veuillez choisir une date.","error"); return; }
-
-let fournisseur_id_to_save = null;
-if(fourValue === 'AUTRE_PONCTUEL'){
-if(autreNom){
-description = description.replace(/^\[Vendeur:\s*[^]]+\]\s*/, '');
-description = `[Vendeur: ${autreNom}] ${description}`;
-}
-fournisseur_id_to_save = null;
-} else {
-fournisseur_id_to_save = fourValue || null;
-}
-
-const ancienPath = document.getElementById("dep-justif-old-path")?.value || "";
-let justifPath = null;
-try {
-justifPath = await traiterJustifPourSauvegarde(
-"dep-justif",
-"depenses",
-id || "new-" + Date.now(),
-ancienPath
-);
-} catch (err) {
-toast(err.message, "error");
-return;
-}
-
-const payload = {
-categorie,
-description,
-montant,
-date_depense,
-justificatif: justifPath,
-tva_applicable: tvaApplicable
-};
-if(fournisseur_id_to_save) payload.fournisseur_id = fournisseur_id_to_save;
-
-const btn = document.querySelector('.dep-v2-btn-save');
-if(btn){ btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; btn.disabled = true; }
-
-if(id){
-const { error } = await supa.from("depenses").update(payload).eq("id", id);
-if(error) throw error;
-await jlog("Modification dépense", categorie, `${f(montant)} - ${description}`);
-} else {
-payload.created_by = session.user.id;
-const { error } = await supa.from("depenses").insert(payload);
-if(error) throw error;
-await jlog("Nouvelle dépense", categorie, `${f(montant)} - ${description}`);
-}
-
-document.getElementById('modal-depense').remove();
-toast("✅ Dépense enregistrée !", "success");
-await loadAllData();
-} catch(err) {
-console.error("[sauvegarderDepense]", err);
-toast("Erreur : " + err.message, "error");
-const btn = document.querySelector('.dep-v2-btn-save');
-if(btn){ btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer'; btn.disabled = false; }
-}
-}
-function toggleAutreFournisseur(){
-const sel = document.getElementById('dep_four');
-const container = document.getElementById('dep_autre_four_container');
-if(sel && container) {
-container.style.display = sel.value === 'AUTRE_PONCTUEL' ? 'block' : 'none';
-}
-}
 async function sauvegarderDepense(id){
 try {
 const categorie = document.getElementById("dep_cat").value;
@@ -18226,8 +17947,8 @@ if(d) printDoc("DEVIS", d.numero, d);
 function printFacture(id){
     const fa = data.factures.find(x => x.id === id);
     if(!fa) return;
-    currentFactureIdForPDF = id;
     
+    currentFactureIdForPDF = id;
     const container = document.getElementById('facture-print');
     const cl = data.clients.find(c => c.id === fa.client_id) || {};
     const v = data.vehicules.find(x => x.immat === fa.immat) || {};
@@ -18248,7 +17969,7 @@ function printFacture(id){
         <div class="fac-info-line"><div class="label">Kilométrage</div><div class="value">: ${v.kilometrage ? v.kilometrage.toLocaleString('fr-FR') + ' km' : '—'}</div></div>
     `;
     
-    // 3. Tableau
+    // 3. Tableau des lignes
     let tbody = container.querySelector('.fac-table tbody');
     tbody.innerHTML = (fa.lignes || []).map((l, i) => `
         <tr>
@@ -18262,15 +17983,39 @@ function printFacture(id){
     
     // 4. Totaux
     const totaux = container.querySelectorAll('.fac-totaux-row');
-    totaux[0].innerHTML = `<span>Sous-total HT</span><span>${(+fa.total_ht).toLocaleString('fr-FR')}</span>`;
-    totaux[1].innerHTML = `<span>TVA</span><span>${(+fa.tva).toLocaleString('fr-FR')}</span>`;
-    totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${(+fa.total_ttc).toLocaleString('fr-FR')}</span>`;
+    if(totaux[0]) totaux[0].innerHTML = `<span>Sous-total HT</span><span>${(+fa.total_ht || 0).toLocaleString('fr-FR')}</span>`;
+    if(totaux[1]) totaux[1].innerHTML = `<span>TVA</span><span>${(+fa.tva || 0).toLocaleString('fr-FR')}</span>`;
+    if(totaux[2]) totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${(+fa.total_ttc || 0).toLocaleString('fr-FR')}</span>`;
     
-    // 5. Motif
-    const motifLines = container.querySelectorAll('.fac-motif-line span:last-child');
-    if(motifLines[0]) motifLines[0].textContent = fa.motif || "";
-    if(motifLines[1]) motifLines[1].textContent = fa.notes || "";
+    // ✅ 5. CORRECTION : Motifs et Observations
+    // On gère le cas où les motifs sont un tableau (stockage moderne) ou une chaîne (ancien stockage)
+    const motifsText = (Array.isArray(fa.motifs) && fa.motifs.length > 0) 
+        ? fa.motifs.join(', ') 
+        : (fa.motif || '—');
+        
+    const observationsText = fa.notes || '—';
+
+    // On parcourt chaque ligne du bloc motif pour remplir la bonne valeur en fonction du libellé
+    const motifLines = container.querySelectorAll('.fac-motif-line');
+    motifLines.forEach(line => {
+        const labelSpan = line.querySelector('span:first-child');
+        const valueSpan = line.querySelector('span:last-child');
+        
+        if(!labelSpan || !valueSpan) return;
+
+        const label = labelSpan.textContent.trim();
+        
+        // Si c'est le motif, le constat ou les travaux, on affiche la liste des motifs
+        if (label.includes('Motif') || label.includes('Constat') || label.includes('Travaux')) {
+            valueSpan.textContent = motifsText;
+        } 
+        // Si c'est les observations, on affiche les notes
+        else if (label.includes('Observations')) {
+            valueSpan.textContent = observationsText;
+        }
+    });
     
+    // Affichage de la modale d'aperçu
     document.getElementById('modal-facture').style.display = 'flex';
 }
 async function imprimerRecuDepot(clientId){
