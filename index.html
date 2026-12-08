@@ -3542,6 +3542,90 @@ box-shadow: 0 0 15px rgba(255,26,26,0.6);
 .four-v2-body { padding: 20px 15px; }
 .four-v2-footer { flex-direction: column; padding: 20px 15px; }
 }
+/* ===== RECHERCHE RAPIDE MOTIFS — MODALE DEVIS ===== */
+.dv-motif-search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: #000; border: 1.5px solid #e50914; border-radius: 10px;
+  padding: 8px 14px; margin-bottom: 10px;
+  box-shadow: 0 0 10px rgba(229,9,20,.25);
+  transition: box-shadow .2s, border-color .2s;
+}
+.dv-motif-search-bar:focus-within {
+  box-shadow: 0 0 18px rgba(229,9,20,.55); border-color: #ff2d3b;
+}
+.dv-motif-search-bar > i { color: #e50914; font-size: 15px; flex-shrink: 0; }
+.dv-motif-search-input {
+  flex: 1; background: transparent !important; border: none !important;
+  color: #fff !important; font-size: 13px !important; font-weight: 500 !important;
+  padding: 6px 4px !important; margin: 0 !important;
+  outline: none !important; box-shadow: none !important; width: 100%;
+}
+.dv-motif-search-input::placeholder { color: #888; }
+.dv-motif-search-count {
+  font-size: 10px; font-weight: 700; color: #10b981;
+  background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.4);
+  padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
+}
+.dv-motif-search-count.no-result {
+  color: #f59e0b; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.4);
+}
+.dv-motif-search-clear {
+  background: rgba(229,9,20,.15); border: 1px solid #e50914; color: #e50914;
+  width: 26px; height: 26px; border-radius: 6px; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; transition: .2s;
+}
+.dv-motif-search-clear.visible { display: flex; }
+.dv-motif-search-clear:hover { background: #e50914; color: #fff; }
+.dv-motif-hidden { display: none !important; }
+.dv-motif-empty {
+  grid-column: span 2; text-align: center; padding: 15px;
+  color: #a1a1aa; font-size: 12px; font-style: italic;
+  border: 1px dashed rgba(229,9,20,.4); border-radius: 8px;
+}
+.dv-motif-empty i { font-size: 20px; color: #e50914; display: block; margin-bottom: 6px; opacity: .7; }
+/* ===== RECHERCHE RAPIDE MOTIFS — MODALES DEVIS & FACTURE ===== */
+.dv-motif-search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: #000; border: 1.5px solid #e50914; border-radius: 10px;
+  padding: 8px 14px; margin-bottom: 10px;
+  box-shadow: 0 0 10px rgba(229,9,20,.25);
+  transition: box-shadow .2s, border-color .2s;
+}
+.dv-motif-search-bar:focus-within {
+  box-shadow: 0 0 18px rgba(229,9,20,.55); border-color: #ff2d3b;
+}
+.dv-motif-search-bar > i { color: #e50914; font-size: 15px; flex-shrink: 0; }
+.dv-motif-search-input {
+  flex: 1; background: transparent !important; border: none !important;
+  color: #fff !important; font-size: 13px !important; font-weight: 500 !important;
+  padding: 6px 4px !important; margin: 0 !important;
+  outline: none !important; box-shadow: none !important; width: 100%;
+}
+.dv-motif-search-input::placeholder { color: #888; }
+.dv-motif-search-count {
+  font-size: 10px; font-weight: 700; color: #10b981;
+  background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.4);
+  padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
+}
+.dv-motif-search-count.no-result {
+  color: #f59e0b; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.4);
+}
+.dv-motif-search-clear {
+  background: rgba(229,9,20,.15); border: 1px solid #e50914; color: #e50914;
+  width: 26px; height: 26px; border-radius: 6px; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; transition: .2s;
+}
+.dv-motif-search-clear.visible { display: flex; }
+.dv-motif-search-clear:hover { background: #e50914; color: #fff; }
+.dv-motif-hidden { display: none !important; }
+.dv-motif-empty {
+  grid-column: span 2; text-align: center; padding: 15px;
+  color: #a1a1aa; font-size: 12px; font-style: italic;
+  border: 1px dashed rgba(229,9,20,.4); border-radius: 8px;
+}
+.dv-motif-empty i { font-size: 20px; color: #e50914; display: block; margin-bottom: 6px; opacity: .7; }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -3557,58 +3641,7 @@ e.target.value = Number(value).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 }
 }
 });
-/* =========================================
-NETTOYAGE DES JUSTIFICATIFS ORPHELINS
-========================================= */
-var JUSTIF_BUCKET = "justificatifs";
-const JUSTIF_MAX_SIZE = 10 * 1024 * 1024; // ← AJOUTER CETTE LIGNE (10 Mo)
-/**
-* Liste tous les fichiers du bucket (pagination gérée).
-*/
-async function listerFichiersBucket(prefixe = "") {
-const tous = [];
-let offset = 0;
-const limit = 100;
-while (true) {
-const { data, error } = await supa.storage
-.from(JUSTIF_BUCKET)
-.list(prefixe, { limit, offset, sortBy: { column: "name", order: "asc" } });
-if (error) throw new Error("Liste storage : " + error.message);
-if (!data || data.length === 0) break;
-// list() ne renvoie que le 1er niveau : on descend récursivement dans les dossiers
-for (const item of data) {
-if (item.id === null) {
-// c'est un "dossier" (pas de metadata) → récursion
-const chemin = prefixe ? prefixe + "/" + item.name : item.name;
-const sous = await listerFichiersBucket(chemin);
-tous.push(...sous);
-} else {
-tous.push({
-path: prefixe ? prefixe + "/" + item.name : item.name,
-name: item.name,
-size: item.metadata?.size || 0,
-updated_at: item.updated_at,
-mimetype: item.metadata?.mimetype || "",
-});
-}
-}
-if (data.length < limit) break;
-offset += limit;
-}
-return tous;
-}
-/**
-* Renvoie la liste des chemins encore référencés en base.
-*/
-function cheminsReferences() {
-const refs = new Set();
-(data.depenses || []).forEach(d => { if (d.justificatif) refs.add(d.justificatif); });
-(data.fournisseurs || []).forEach(f => { if (f.justificatif) refs.add(f.justificatif); });
-return refs;
-}
-/**
-* Calcule les orphelins (fichiers du bucket non référencés).
-*/
+
 async function trouverOrphelins() {
 const fichiers = await listerFichiersBucket();
 const refs = cheminsReferences();
@@ -3617,17 +3650,6 @@ return fichiers.filter(f => !refs.has(f.path));
 /**
 * Supprime un lot de chemins (max 100 par appel API).
 */
-async function supprimerLot(chemins) {
-if (!chemins.length) return { ok: 0, ko: 0 };
-let ok = 0, ko = 0;
-for (let i = 0; i < chemins.length; i += 100) {
-const lot = chemins.slice(i, i + 100);
-const { error } = await supa.storage.from(JUSTIF_BUCKET).remove(lot);
-if (error) ko += lot.length;
-else ok += lot.length;
-}
-return { ok, ko };
-}
 async function ouvrirNettoyageJustificatifs() {
 // Vérification rôle : réservé au PDG (ou adaptez)
 if (profil.role !== "PDG") {
@@ -4087,34 +4109,1389 @@ const ROLES = {
   MARKETING:{label:"Marketing",cls:"mkt",pages:["Tableau de bord","Clients","Véhicules","Fournisseurs","Paramètres","Se déconnecter"],can:{editClients:false,editDevis:false,editFactures:false,editStock:false,deleteAny:false,viewAudit:false,exportData:true}},
 };
 
+
 const MOTIFS_VEHICULE = {
-  "Entretien périodique":["Vidange moteur","Remplacement du filtre à huile","Remplacement du filtre à air","Remplacement du filtre à carburant","Remplacement du filtre habitacle","Entretien complet","Révision constructeur","Contrôle des niveaux","Remplacement du liquide de refroidissement","Remplacement du liquide de frein","Remplacement de l'huile de boîte de vitesses","Remplacement de l'huile de pont","Contrôle général du véhicule","Préparation à la visite technique"],
-  "Moteur":["Moteur ne démarre pas","Difficulté de démarrage","Perte de puissance","Moteur qui cale","Ralenti instable","Surchauffe moteur","Fumée blanche","Fumée noire","Fumée bleue","Consommation excessive d'huile","Consommation excessive de carburant","Fuite d'huile moteur","Bruit moteur anormal","Vibrations moteur","Claquement moteur","Moteur tourne sur trois cylindres","Voyant moteur allumé","Problème de compression","Problème de distribution","Joint de culasse défectueux"],
-  "Embrayage et boîte de vitesses":["Embrayage qui patine","Pédale d'embrayage dure","Pédale d'embrayage molle","Difficulté à passer les vitesses","Vitesse qui saute","Boîte de vitesses bruyante","Boîte automatique défectueuse","À-coups de transmission","Fuite d'huile de boîte","Remplacement de l'embrayage","Problème de volant moteur","Problème de cardan"],
-  "Freinage":["Freins inefficaces","Pédale de frein dure","Pédale de frein molle","Bruit au freinage","Vibrations au freinage","Véhicule tire d'un côté au freinage","Fuite de liquide de frein","Remplacement des plaquettes","Remplacement des disques","Remplacement des étriers","Problème de frein à main","Voyant ABS allumé","Défaut système ESP","Purge du circuit de freinage"],
-  "Suspension et direction":["Amortisseurs défectueux","Bruit de suspension","Silentblocs usés","Rotules défectueuses","Biellettes de direction usées","Direction dure","Direction assistée en panne","Volant qui tremble","Véhicule tire à droite","Véhicule tire à gauche","Jeu dans la direction","Géométrie incorrecte","Parallélisme à effectuer","Fuite de liquide de direction assistée"],
-  "Pneumatiques et roues":["Pneu crevé","Pneu usé","Remplacement des pneus","Équilibrage des roues","Permutation des pneus","Pression des pneus incorrecte","Jante endommagée","Vibration à haute vitesse","Capteur TPMS défectueux","Réparation de pneumatique"],
-  "Électricité et électronique":["Batterie déchargée","Batterie à remplacer","Alternateur défectueux","Démarreur défectueux","Problème de faisceau électrique","Fusible grillé","Relais défectueux","Éclairage défectueux","Vitres électriques en panne","Verrouillage centralisé en panne","Problème de calculateur ECU","Défaut électronique","Voyant tableau de bord allumé","Problème de capteur","Problème de masse électrique"],
-  "Diagnostic électronique":["Diagnostic moteur","Diagnostic ABS","Diagnostic ESP","Diagnostic airbag","Diagnostic boîte automatique","Diagnostic climatisation","Diagnostic injection","Diagnostic antidémarrage","Lecture des codes défauts","Effacement des codes défauts","Programmation calculateur","Codage injecteurs","Programmation de clés","Réinitialisation des calculateurs","Recherche de panne électronique"],
-  "Climatisation et refroidissement":["Climatisation ne refroidit plus","Climatisation ne fonctionne pas","Recharge de gaz","Fuite de gaz","Compresseur défectueux","Condenseur défectueux","Ventilateur habitacle en panne","Problème de chauffage","Radiateur défectueux","Thermostat défectueux","Ventilateur moteur en panne","Fuite de liquide de refroidissement"],
-  "Injection et alimentation carburant":["Injecteur défectueux","Pompe à injection défectueuse","Pompe de gavage en panne","Filtre à carburant bouché","Problème de pression carburant","Fuite de carburant","Véhicule consomme trop","Présence d'eau dans le carburant","Carburant contaminé","Problème de rampe commune","Nettoyage du système d'injection"],
-  "Échappement et antipollution":["Fuite d'échappement","Silencieux endommagé","Catalyseur défectueux","Filtre à particules bouché (FAP)","Vanne EGR défectueuse","Sonde lambda défectueuse","Problème AdBlue","Défaut antipollution","Régénération FAP","Fumée excessive"],
-  "Carrosserie et vitrage":["Accident / collision","Déformation carrosserie","Rayure carrosserie","Peinture à refaire","Pare-chocs endommagé","Rétroviseur cassé","Pare-brise fissuré","Vitre cassée","Remplacement de phare","Réparation de porte","Remplacement de serrure","Infiltration d'eau"],
-  "Transmission et 4 roues motrices":["Cardan défectueux","Soufflet de cardan déchiré","Roulement de roue défectueux","Pont arrière bruyant","Différentiel défectueux","Problème de transmission 4WD","Problème de transmission 2WD","Voyant AWD allumé","Boîte de transfert défectueuse"],
-  "Services complémentaires":["Nettoyage moteur","Nettoyage intérieur","Lavage extérieur","Nettoyage des injecteurs","Décalaminage moteur","Rénovation des phares","Contrôle avant achat","Préparation à la vente","Contrôle avant long trajet","Dépannage","Remorquage","Montage d'accessoires","Pose d'autoradio","Installation caméra de recul","Décodage de clés","Reprogrammation moteur"]
+
+  "Entretien périodique": [
+    "Vidange moteur",
+    "Remplacement du filtre à huile",
+    "Remplacement du filtre à air",
+    "Remplacement du filtre à carburant",
+    "Remplacement du filtre habitacle",
+    "Entretien complet",
+    "Révision constructeur",
+    "Contrôle des niveaux",
+    "Remplacement du liquide de refroidissement",
+    "Remplacement du liquide de frein",
+    "Vidange boîte manuelle",
+    "Vidange boîte automatique",
+    "Vidange pont avant",
+    "Vidange pont arrière",
+    "Vidange boîte de transfert",
+    "Remplacement des bougies d'allumage",
+    "Remplacement des bougies de préchauffage",
+    "Graissage des articulations",
+    "Remise à zéro de l'entretien",
+    "Contrôle général du véhicule",
+    "Préparation à la visite technique"
+  ],
+
+  "Moteur": [
+    "Moteur ne démarre pas",
+    "Difficulté de démarrage à froid",
+    "Difficulté de démarrage à chaud",
+    "Perte de puissance",
+    "Moteur qui cale",
+    "Moteur s'arrête en roulant",
+    "Ralenti instable",
+    "Surchauffe moteur",
+    "Fumée blanche",
+    "Fumée noire",
+    "Fumée bleue",
+    "Consommation excessive d'huile",
+    "Consommation excessive de carburant",
+    "Fuite d'huile moteur",
+    "Bruit moteur anormal",
+    "Vibrations moteur",
+    "Claquement moteur",
+    "Ratés d'allumage",
+    "Moteur tourne sur trois cylindres",
+    "Voyant moteur allumé",
+    "Moteur en mode dégradé",
+    "Moteur ne monte pas en régime",
+    "Moteur bloqué",
+    "Moteur serré",
+    "Moteur cassé",
+    "Moteur noyé",
+    "Pression d'huile insuffisante",
+    "Voyant pression d'huile allumé",
+    "Problème de compression",
+    "Joint de culasse défectueux",
+    "Culasse endommagée",
+    "Coussinets de bielle défectueux",
+    "Coussinets de vilebrequin défectueux",
+    "Vilebrequin endommagé",
+    "Arbre à cames défectueux",
+    "Pistons endommagés",
+    "Segmentation usée",
+    "Soupapes défectueuses",
+    "Poussoirs hydrauliques défectueux",
+    "Pompe à huile défectueuse",
+    "Carter d'huile endommagé",
+    "Support moteur défectueux",
+    "Fuite au joint de cache-culbuteurs",
+    "Fuite au joint spi moteur",
+    "Présence d'eau dans l'huile moteur",
+    "Présence d'huile dans le liquide de refroidissement",
+    "Présence de limaille dans l'huile",
+    "Remplacement du moteur",
+    "Réfection complète du moteur"
+  ],
+
+  "Distribution et accessoires": [
+    "Problème de distribution",
+    "Remplacement du kit distribution",
+    "Courroie de distribution usée",
+    "Courroie de distribution cassée",
+    "Chaîne de distribution détendue",
+    "Chaîne de distribution cassée",
+    "Bruit de chaîne de distribution",
+    "Décalage de distribution",
+    "Tendeur de distribution défectueux",
+    "Galet tendeur défectueux",
+    "Courroie d'accessoires usée",
+    "Courroie d'accessoires cassée",
+    "Courroie d'accessoires bruyante",
+    "Poulie damper défectueuse",
+    "Poulie d'alternateur défectueuse",
+    "Pompe à eau défectueuse"
+  ],
+
+  "Turbo et admission d'air": [
+    "Turbo défectueux",
+    "Turbo bruyant",
+    "Sifflement anormal du turbo",
+    "Pression turbo insuffisante",
+    "Surpression turbo",
+    "Fuite d'huile au turbo",
+    "Durite turbo percée",
+    "Intercooler endommagé",
+    "Débitmètre d'air défectueux",
+    "Capteur de pression turbo défectueux",
+    "Collecteur d'admission encrassé",
+    "Collecteur d'admission fissuré",
+    "Boîtier papillon défectueux",
+    "Prise d'air à l'admission",
+    "Électrovanne de turbo défectueuse",
+    "Actuateur de turbo défectueux",
+    "Géométrie variable du turbo bloquée",
+    "Volets d'admission défectueux"
+  ],
+
+  "Injection et alimentation carburant": [
+    "Injecteur défectueux",
+    "Injecteur bouché",
+    "Injecteur qui fuit",
+    "Injecteur grippé",
+    "Joint d'injecteur défectueux",
+    "Injecteur mal codé",
+    "Pompe à injection défectueuse",
+    "Pompe haute pression défectueuse",
+    "Pompe de gavage en panne",
+    "Filtre à carburant bouché",
+    "Pression carburant insuffisante",
+    "Pression carburant excessive",
+    "Régulateur de pression défectueux",
+    "Capteur de pression carburant défectueux",
+    "Fuite de carburant",
+    "Prise d'air dans le circuit carburant",
+    "Circuit carburant désamorcé",
+    "Présence d'eau dans le carburant",
+    "Carburant contaminé",
+    "Erreur de carburant",
+    "Essence dans un véhicule diesel",
+    "Diesel dans un véhicule essence",
+    "Réservoir de carburant endommagé",
+    "Réservoir de carburant encrassé",
+    "Jauge de carburant défectueuse",
+    "Problème de rampe commune",
+    "Nettoyage des injecteurs",
+    "Nettoyage du circuit de carburant",
+    "Test des injecteurs sur banc"
+  ],
+
+  "Embrayage et boîte de vitesses": [
+    "Embrayage qui patine",
+    "Embrayage qui broute",
+    "Embrayage bloqué",
+    "Pédale d'embrayage dure",
+    "Pédale d'embrayage molle",
+    "Pédale d'embrayage reste enfoncée",
+    "Butée d'embrayage bruyante",
+    "Émetteur d'embrayage défectueux",
+    "Récepteur d'embrayage défectueux",
+    "Câble d'embrayage cassé",
+    "Difficulté à passer les vitesses",
+    "Impossible de passer une vitesse",
+    "Vitesse qui saute",
+    "Marche arrière impossible",
+    "Boîte de vitesses bruyante",
+    "Boîte automatique défectueuse",
+    "Boîte automatique en mode dégradé",
+    "Boîte automatique qui patine",
+    "À-coups au passage des vitesses",
+    "Retard au passage des vitesses",
+    "Fuite d'huile de boîte",
+    "Voyant boîte de vitesses allumé",
+    "Convertisseur de couple défectueux",
+    "Mécatronique de boîte défectueuse",
+    "Sélecteur de vitesses bloqué",
+    "Support de boîte défectueux",
+    "Volant moteur défectueux",
+    "Remplacement de l'embrayage",
+    "Remplacement de la boîte de vitesses"
+  ],
+
+  "Transmission et 4 roues motrices": [
+    "Cardan défectueux",
+    "Soufflet de cardan déchiré",
+    "Roulement de roue défectueux",
+    "Moyeu de roue défectueux",
+    "Arbre de transmission défectueux",
+    "Croisillon de transmission usé",
+    "Palier de transmission défectueux",
+    "Flector de transmission défectueux",
+    "Pont avant bruyant",
+    "Pont arrière bruyant",
+    "Fuite d'huile de pont",
+    "Différentiel défectueux",
+    "Blocage de différentiel défectueux",
+    "Problème de transmission 4WD",
+    "Problème de transmission 2WD",
+    "Voyant AWD allumé",
+    "Mode 4x4 indisponible",
+    "Boîte de transfert défectueuse",
+    "Fuite de boîte de transfert",
+    "Vibration de transmission"
+  ],
+
+  "Freinage": [
+    "Freins inefficaces",
+    "Freins bloqués",
+    "Freins qui chauffent",
+    "Pédale de frein dure",
+    "Pédale de frein molle",
+    "Pédale de frein qui s'enfonce",
+    "Bruit au freinage",
+    "Vibrations au freinage",
+    "Véhicule tire d'un côté au freinage",
+    "Fuite de liquide de frein",
+    "Plaquettes de frein usées",
+    "Disques de frein usés",
+    "Disques de frein voilés",
+    "Étrier de frein bloqué",
+    "Tambours de frein usés",
+    "Mâchoires de frein usées",
+    "Cylindre de roue défectueux",
+    "Maître-cylindre défectueux",
+    "Servo-frein défectueux",
+    "Pompe à vide défectueuse",
+    "Flexible de frein endommagé",
+    "Problème de frein à main",
+    "Frein de stationnement électrique en panne",
+    "Voyant ABS allumé",
+    "Voyant ESP allumé",
+    "Voyant de frein allumé",
+    "Capteur ABS défectueux",
+    "Bloc ABS défectueux",
+    "Usure irrégulière des plaquettes",
+    "Purge du circuit de freinage"
+  ],
+
+  "Suspension et direction": [
+    "Amortisseurs défectueux",
+    "Bruit de suspension",
+    "Silentblocs usés",
+    "Rotules de suspension défectueuses",
+    "Rotules de direction défectueuses",
+    "Biellettes de direction usées",
+    "Biellettes de suspension usées",
+    "Triangle de suspension défectueux",
+    "Coupelle d'amortisseur défectueuse",
+    "Ressort de suspension cassé",
+    "Barre stabilisatrice défectueuse",
+    "Suspension pneumatique défectueuse",
+    "Véhicule affaissé",
+    "Train avant instable",
+    "Train arrière instable",
+    "Berceau moteur endommagé",
+    "Direction dure",
+    "Direction assistée en panne",
+    "Crémaillère de direction défectueuse",
+    "Pompe de direction assistée défectueuse",
+    "Colonne de direction défectueuse",
+    "Volant qui tremble",
+    "Volant mal centré",
+    "Volant ne revient pas correctement",
+    "Bruit en tournant le volant",
+    "Bruit sur route dégradée",
+    "Véhicule tire à droite",
+    "Véhicule tire à gauche",
+    "Jeu dans la direction",
+    "Géométrie incorrecte",
+    "Parallélisme à effectuer",
+    "Fuite de liquide de direction assistée"
+  ],
+
+  "Pneumatiques et roues": [
+    "Pneu crevé",
+    "Pneu usé",
+    "Pneu déformé",
+    "Pneu éclaté",
+    "Hernie sur pneu",
+    "Usure irrégulière des pneus",
+    "Remplacement des pneus",
+    "Équilibrage des roues",
+    "Permutation des pneus",
+    "Pression des pneus incorrecte",
+    "Perte lente de pression",
+    "Jante endommagée",
+    "Jante voilée",
+    "Vibration à haute vitesse",
+    "Capteur TPMS défectueux",
+    "Voyant pression des pneus allumé",
+    "Valve de pneu défectueuse",
+    "Goujon de roue cassé",
+    "Écrou antivol bloqué",
+    "Roue bloquée",
+    "Réparation de pneumatique"
+  ],
+
+  "Électricité et électronique": [
+    "Batterie déchargée",
+    "Batterie à remplacer",
+    "Batterie se décharge rapidement",
+    "Alternateur défectueux",
+    "Démarreur défectueux",
+    "Défaut de charge batterie",
+    "Voyant batterie allumé",
+    "Consommation électrique parasite",
+    "Court-circuit électrique",
+    "Faisceau électrique endommagé",
+    "Fusible grillé",
+    "Relais défectueux",
+    "Boîtier fusibles défectueux",
+    "Problème de masse électrique",
+    "Calculateur moteur ECU défectueux",
+    "Boîtier BSI défectueux",
+    "Boîtier BCM défectueux",
+    "Défaut réseau CAN",
+    "Absence de communication avec calculateur",
+    "Tableau de bord en panne",
+    "Compteur kilométrique défectueux",
+    "Voyant tableau de bord allumé",
+    "Éclairage défectueux",
+    "Phares qui s'éteignent seuls",
+    "Feux stop en panne",
+    "Clignotants en panne",
+    "Feux de recul en panne",
+    "Antibrouillards en panne",
+    "Klaxon en panne",
+    "Essuie-glaces en panne",
+    "Lave-glace en panne",
+    "Vitres électriques en panne",
+    "Verrouillage centralisé en panne",
+    "Rétroviseurs électriques en panne",
+    "Capteur PMH défectueux",
+    "Capteur arbre à cames défectueux",
+    "Capteur température défectueux",
+    "Capteur pression d'huile défectueux",
+    "Bobine d'allumage défectueuse",
+    "Bougies d'allumage défectueuses",
+    "Bougies de préchauffage défectueuses",
+    "Boîtier de préchauffage défectueux",
+    "Autoradio en panne",
+    "Caméra de recul en panne",
+    "Radar de stationnement en panne",
+    "Prise allume-cigare en panne"
+  ],
+
+  "Diagnostic électronique": [
+    "Diagnostic électronique complet",
+    "Diagnostic moteur",
+    "Diagnostic ABS",
+    "Diagnostic ESP",
+    "Diagnostic airbag",
+    "Diagnostic boîte automatique",
+    "Diagnostic climatisation",
+    "Diagnostic injection",
+    "Diagnostic antidémarrage",
+    "Diagnostic turbo",
+    "Diagnostic FAP",
+    "Diagnostic EGR",
+    "Diagnostic AdBlue",
+    "Diagnostic réseau CAN",
+    "Diagnostic système de charge",
+    "Diagnostic système de démarrage",
+    "Diagnostic direction assistée",
+    "Diagnostic transmission intégrale",
+    "Lecture des codes défauts",
+    "Effacement des codes défauts après réparation",
+    "Contrôle des paramètres en temps réel",
+    "Test des actionneurs",
+    "Recherche de panne électronique",
+    "Recherche de défaut intermittent"
+  ],
+
+  "Programmation et codage": [
+    "Programmation calculateur moteur",
+    "Programmation calculateur de boîte",
+    "Programmation calculateur ABS",
+    "Programmation calculateur airbag",
+    "Programmation boîtier BSI",
+    "Programmation boîtier BCM",
+    "Clonage calculateur",
+    "Codage injecteurs",
+    "Apprentissage injecteurs",
+    "Adaptation des calculateurs",
+    "Adaptation boîte automatique",
+    "Adaptation boîtier papillon",
+    "Réinitialisation des calculateurs",
+    "Synchronisation antidémarrage",
+    "Mise à jour logiciel calculateur",
+    "Calibration des capteurs"
+  ],
+
+  "Clés et antidémarrage": [
+    "Clé perdue",
+    "Toutes les clés perdues",
+    "Clé cassée",
+    "Clé non reconnue",
+    "Télécommande de clé en panne",
+    "Pile de clé déchargée",
+    "Transpondeur défectueux",
+    "Antidémarrage bloqué",
+    "Neiman bloqué",
+    "Bouton Start/Stop défectueux",
+    "Système Keyless défectueux",
+    "Demande de double de clé",
+    "Programmation de clé",
+    "Décodage de clé",
+    "Réparation de clé automobile"
+  ],
+
+  "Climatisation et chauffage": [
+    "Climatisation ne refroidit plus",
+    "Climatisation ne fonctionne pas",
+    "Climatisation refroidit par intermittence",
+    "Climatisation bruyante",
+    "Mauvaise odeur de climatisation",
+    "Recharge de gaz",
+    "Fuite de gaz",
+    "Compresseur défectueux",
+    "Condenseur défectueux",
+    "Évaporateur défectueux",
+    "Détendeur défectueux",
+    "Filtre déshydrateur défectueux",
+    "Embrayage de compresseur défectueux",
+    "Pressostat de climatisation défectueux",
+    "Durite de climatisation endommagée",
+    "Ventilateur habitacle en panne",
+    "Résistance de ventilation défectueuse",
+    "Chauffage ne fonctionne pas",
+    "Volet de ventilation bloqué",
+    "Commande de climatisation défectueuse"
+  ],
+
+  "Refroidissement moteur": [
+    "Radiateur défectueux",
+    "Radiateur bouché",
+    "Thermostat défectueux",
+    "Ventilateur moteur en panne",
+    "Fuite de liquide de refroidissement",
+    "Vase d'expansion fissuré",
+    "Bouchon de radiateur défectueux",
+    "Durite de refroidissement percée",
+    "Liquide de refroidissement contaminé",
+    "Consommation excessive de liquide de refroidissement",
+    "Échangeur huile-eau défectueux",
+    "Température moteur anormale",
+    "Sonde de température défectueuse",
+    "Circuit de refroidissement bouché",
+    "Présence d'air dans le circuit de refroidissement"
+  ],
+
+  "Échappement et antipollution": [
+    "Fuite d'échappement",
+    "Échappement bruyant",
+    "Silencieux endommagé",
+    "Collecteur d'échappement fissuré",
+    "Flexible d'échappement endommagé",
+    "Catalyseur défectueux",
+    "Filtre à particules bouché (FAP)",
+    "Vanne EGR défectueuse",
+    "Vanne EGR bloquée",
+    "Refroidisseur EGR défectueux",
+    "Sonde lambda défectueuse",
+    "Capteur de pression différentielle FAP défectueux",
+    "Capteur de température d'échappement défectueux",
+    "Capteur NOx défectueux",
+    "Problème AdBlue",
+    "Injecteur AdBlue défectueux",
+    "Pompe AdBlue défectueuse",
+    "Cristallisation AdBlue",
+    "Système SCR défectueux",
+    "Défaut antipollution",
+    "Voyant FAP allumé",
+    "Voyant AdBlue allumé",
+    "Régénération FAP",
+    "Fumée excessive",
+    "Odeur de gaz d'échappement dans l'habitacle"
+  ],
+
+  "Sécurité et aides à la conduite": [
+    "Voyant airbag allumé",
+    "Airbag défectueux",
+    "Prétensionneur de ceinture défectueux",
+    "Ceinture de sécurité bloquée",
+    "Capteur de choc défectueux",
+    "Régulateur de vitesse en panne",
+    "Limiteur de vitesse en panne",
+    "Système Start/Stop indisponible",
+    "Caméra ADAS défectueuse",
+    "Radar anticollision défectueux",
+    "Alerte de franchissement de ligne défectueuse",
+    "Détection d'angle mort défectueuse",
+    "Freinage automatique d'urgence indisponible"
+  ],
+
+  "Carrosserie et vitrage": [
+    "Accident / collision",
+    "Déformation carrosserie",
+    "Rayure carrosserie",
+    "Peinture à refaire",
+    "Pare-chocs endommagé",
+    "Aile endommagée",
+    "Capot endommagé",
+    "Rétroviseur cassé",
+    "Pare-brise fissuré",
+    "Vitre cassée",
+    "Lunette arrière cassée",
+    "Phare cassé",
+    "Optique de phare ternie",
+    "Porte bloquée",
+    "Capot bloqué",
+    "Coffre bloqué",
+    "Toit ouvrant en panne",
+    "Lève-vitre défectueux",
+    "Joint de porte endommagé",
+    "Poignée de porte cassée",
+    "Serrure défectueuse",
+    "Infiltration d'eau",
+    "Corrosion de carrosserie",
+    "Châssis endommagé",
+    "Véhicule inondé"
+  ],
+
+  "Véhicules hybrides et électriques": [
+    "Voyant système hybride allumé",
+    "Batterie haute tension défectueuse",
+    "Batterie de traction déchargée",
+    "Autonomie anormalement réduite",
+    "Véhicule électrique ne charge pas",
+    "Prise de recharge défectueuse",
+    "Chargeur embarqué défectueux",
+    "Convertisseur DC/DC défectueux",
+    "Onduleur défectueux",
+    "Moteur électrique défectueux",
+    "Défaut d'isolation haute tension",
+    "Refroidissement batterie défectueux",
+    "Freinage régénératif défectueux"
+  ],
+
+  "Nettoyage et esthétique automobile": [
+    "Nettoyage moteur",
+    "Nettoyage intérieur",
+    "Lavage extérieur",
+    "Nettoyage des sièges",
+    "Nettoyage des moquettes",
+    "Nettoyage des jantes",
+    "Désinfection habitacle",
+    "Décalaminage moteur",
+    "Nettoyage collecteur d'admission",
+    "Nettoyage boîtier papillon",
+    "Rénovation des phares",
+    "Polissage carrosserie"
+  ],
+
+  "Contrôles et inspections": [
+    "Contrôle avant achat",
+    "Contrôle avant vente",
+    "Contrôle avant long trajet",
+    "Contrôle après accident",
+    "Contrôle après immobilisation prolongée",
+    "Contrôle avant importation",
+    "Contrôle après importation",
+    "Contrôle de sécurité",
+    "Expertise mécanique",
+    "Recherche de bruit anormal",
+    "Recherche de fuite",
+    "Essai routier",
+    "Inspection véhicule d'occasion"
+  ],
+
+  "Accessoires et équipements": [
+    "Montage d'accessoires",
+    "Pose d'autoradio",
+    "Installation caméra de recul",
+    "Installation radar de recul",
+    "Installation GPS",
+    "Installation alarme automobile",
+    "Installation traceur GPS",
+    "Installation attelage",
+    "Installation antibrouillards",
+    "Installation éclairage supplémentaire"
+  ],
+
+  "Maintenance de flotte automobile": [
+    "Entretien flotte entreprise",
+    "Entretien préventif",
+    "Maintenance corrective",
+    "Entretien forfait Basic",
+    "Entretien forfait Pro",
+    "Entretien forfait Premium",
+    "Inspection périodique de flotte",
+    "Contrôle avant mission",
+    "Contrôle après mission",
+    "Rapport technique véhicule"
+  ],
+
+  "Dépannage et assistance": [
+    "Véhicule en panne",
+    "Dépannage sur place",
+    "Remorquage",
+    "Assistance démarrage",
+    "Assistance batterie",
+    "Assistance crevaison",
+    "Assistance erreur de carburant",
+    "Récupération du véhicule"
+  ],
+
+  "Suivi et service après-vente": [
+    "Retour atelier",
+    "Réclamation client",
+    "Panne persistante après réparation",
+    "Nouvelle panne après intervention",
+    "Intervention sous garantie",
+    "Contrôle après réparation",
+    "Contrôle de réparation précédente",
+    "Montage de pièce fournie par le client",
+    "Demande de devis",
+    "Demande de conseil technique"
+  ],
+
+  "Autres motifs": [
+    "Dépôt du véhicule",
+    "Recherche de pièces détachées",
+    "Commande de pièces détachées",
+    "Attente de diagnostic",
+    "Motif non identifié",
+    "Autre motif à préciser"
+  ]
+
 };
 
+
+
 const MOTIFS_RDV = {
-  "Entretien et révision":["Vidange moteur","Remplacement filtre à huile","Remplacement filtre à air","Remplacement filtre à carburant","Remplacement filtre habitacle","Révision générale","Entretien périodique","Contrôle des niveaux","Remplacement liquide de refroidissement","Remplacement liquide de frein","Remplacement courroie d'accessoires","Remplacement courroie de distribution","Remplacement chaîne de distribution","Remplacement bougies d'allumage","Remplacement bougies de préchauffage"],
-  "Diagnostic et recherche de panne":["Diagnostic électronique (valise)","Lecture et effacement des codes défaut","Voyant moteur allumé","Voyant ABS / ESP","Voyant airbag","Perte de puissance","Démarrage difficile","Véhicule ne démarre pas","Moteur qui cale","Consommation excessive","Fumée anormale","Bruit moteur suspect","Vibrations anormales","Surchauffe moteur","Fuite d'huile","Fuite de liquide de refroidissement","Recherche de panne électrique","Diagnostic complet avant réparation"],
-  "Freinage et sécurité":["Remplacement plaquettes de frein","Remplacement disques de frein","Remplacement étriers","Remplacement mâchoires de frein","Réglage frein à main","Purge circuit de freinage","Diagnostic système ABS","Contrôle complet du freinage"],
-  "Pneumatiques et suspension":["Montage pneus","Démontage pneus","Équilibrage roues","Réparation crevaison","Contrôle pression pneus","Permutation pneus","Géométrie / parallélisme","Remplacement amortisseurs","Remplacement rotules","Remplacement triangles de suspension","Remplacement roulements de roue","Diagnostic vibrations volant"],
-  "Climatisation et refroidissement":["Diagnostic climatisation","Recharge climatisation","Recherche fuite climatisation","Réparation compresseur de climatisation","Remplacement condenseur","Remplacement ventilateur","Nettoyage circuit climatisation","Remplacement radiateur","Remplacement thermostat","Réparation circuit de refroidissement"],
-  "Électricité et électronique":["Diagnostic batterie","Remplacement batterie","Diagnostic alternateur","Réparation démarreur","Réparation éclairage","Diagnostic phares","Réparation faisceau électrique","Recherche consommation électrique parasite","Réparation vitres électriques","Diagnostic calculateurs","Programmation ECU","Codage calculateurs","Réinitialisation entretien","Programmation clés","Double de clé automobile","Décodage de clés","Réparation centralisation"],
-  "Moteur et transmission":["Réparation moteur","Remplacement joint de culasse","Remplacement injecteurs","Nettoyage injecteurs","Réparation turbo","Nettoyage vanne EGR","Nettoyage filtre à particules (FAP)","Remplacement embrayage","Réparation boîte de vitesses","Vidange boîte automatique","Réparation transmission","Remplacement cardan","Diagnostic transmission 4x4 / AWD"],
-  "Carrosserie et accessoires":["Diagnostic carrosserie","Réparation carrosserie","Peinture automobile","Remplacement pare-brise","Réparation lève-vitre","Installation caméra de recul","Installation autoradio","Installation GPS","Installation accessoires","Réparation rétroviseurs"],
-  "Contrôles et prestations diverses":["Contrôle technique préalable","Préparation visite technique","Contrôle véhicule avant achat","Inspection véhicule d'occasion","Contrôle avant long voyage","Contrôle après accident","Contrôle sécurité","Entretien flotte automobile","Assistance panne","Dépannage véhicule","Remorquage","Réclamation après réparation","Contrôle après intervention","Récupération du véhicule","Dépôt du véhicule","Demande de devis","Consultation technique","Autre motif"]
+
+  "Entretien et révision": [
+    "Vidange moteur",
+    "Remplacement filtre à huile",
+    "Remplacement filtre à air",
+    "Remplacement filtre à carburant",
+    "Remplacement filtre habitacle",
+    "Révision générale",
+    "Révision constructeur",
+    "Entretien périodique",
+    "Entretien complet",
+    "Entretien véhicule essence",
+    "Entretien véhicule diesel",
+    "Entretien véhicule utilitaire",
+    "Entretien véhicule 4x4",
+    "Contrôle des niveaux",
+    "Remplacement liquide de refroidissement",
+    "Remplacement liquide de frein",
+    "Remplacement huile de direction assistée",
+    "Vidange boîte manuelle",
+    "Vidange boîte automatique",
+    "Vidange boîte de transfert",
+    "Vidange pont avant",
+    "Vidange pont arrière",
+    "Remplacement bougies d'allumage",
+    "Remplacement bougies de préchauffage",
+    "Remplacement balais essuie-glaces",
+    "Graissage des articulations",
+    "Réinitialisation entretien"
+  ],
+
+  "Diagnostic et recherche de panne": [
+    "Diagnostic électronique (valise)",
+    "Diagnostic mécanique complet",
+    "Diagnostic électronique multimarque",
+    "Lecture des codes défauts",
+    "Effacement des codes défauts après réparation",
+    "Voyant moteur allumé",
+    "Voyant ABS / ESP",
+    "Voyant airbag",
+    "Voyant batterie",
+    "Voyant pression d'huile",
+    "Voyant boîte de vitesses",
+    "Voyant température moteur",
+    "Voyant FAP",
+    "Voyant AdBlue",
+    "Voyant pression des pneus",
+    "Voyant 4x4 / AWD",
+    "Perte de puissance",
+    "Démarrage difficile à froid",
+    "Démarrage difficile à chaud",
+    "Véhicule ne démarre pas",
+    "Moteur qui cale",
+    "Moteur s'arrête en roulant",
+    "Moteur en mode dégradé",
+    "Moteur ne monte pas en régime",
+    "Ralenti instable",
+    "Consommation excessive de carburant",
+    "Consommation excessive d'huile",
+    "Fumée blanche",
+    "Fumée noire",
+    "Fumée bleue",
+    "Bruit moteur suspect",
+    "Claquement moteur",
+    "Vibrations anormales",
+    "Surchauffe moteur",
+    "Fuite d'huile",
+    "Fuite de liquide de refroidissement",
+    "Fuite de carburant",
+    "Recherche de panne électrique",
+    "Recherche de panne mécanique",
+    "Recherche de panne intermittente",
+    "Recherche de court-circuit",
+    "Recherche de bruit anormal",
+    "Diagnostic réseau CAN",
+    "Diagnostic système de démarrage",
+    "Diagnostic système de charge",
+    "Diagnostic moteur essence",
+    "Diagnostic moteur diesel",
+    "Diagnostic turbo",
+    "Diagnostic injection",
+    "Diagnostic boîte manuelle",
+    "Diagnostic boîte automatique",
+    "Diagnostic direction assistée",
+    "Diagnostic suspension",
+    "Test de compression moteur",
+    "Test d'étanchéité des cylindres",
+    "Contrôle pression d'huile",
+    "Contrôle pression carburant",
+    "Contrôle pression turbo",
+    "Test des actionneurs",
+    "Analyse des paramètres en temps réel",
+    "Diagnostic complet avant réparation",
+    "Essai routier de diagnostic"
+  ],
+
+  "Moteur et transmission": [
+    "Réparation moteur",
+    "Remplacement moteur complet",
+    "Dépose et repose moteur",
+    "Réfection complète du moteur",
+    "Démontage moteur",
+    "Remontage moteur",
+    "Remplacement joint de culasse",
+    "Remplacement culasse",
+    "Rectification culasse",
+    "Épreuve de culasse",
+    "Remplacement coussinets de bielle",
+    "Remplacement coussinets de vilebrequin",
+    "Remplacement vilebrequin",
+    "Rectification vilebrequin",
+    "Remplacement arbre à cames",
+    "Remplacement pistons",
+    "Remplacement segments de piston",
+    "Remplacement bielles",
+    "Remplacement chemises de cylindre",
+    "Remplacement soupapes",
+    "Remplacement guides de soupapes",
+    "Remplacement joints de queue de soupape",
+    "Remplacement poussoirs hydrauliques",
+    "Remplacement pompe à huile",
+    "Remplacement crépine d'huile",
+    "Remplacement carter d'huile",
+    "Remplacement joint de carter",
+    "Remplacement joint cache-culbuteurs",
+    "Remplacement joint spi moteur",
+    "Remplacement supports moteur",
+    "Remplacement échangeur huile-eau",
+    "Réglage du jeu aux soupapes",
+    "Réparation fuite d'huile moteur",
+    "Réparation transmission",
+    "Remplacement cardan",
+    "Remplacement soufflet de cardan",
+    "Remplacement arbre de transmission",
+    "Remplacement croisillon de transmission",
+    "Remplacement palier de transmission",
+    "Remplacement flector de transmission"
+  ],
+
+  "Distribution et accessoires moteur": [
+    "Contrôle distribution",
+    "Calage distribution",
+    "Remplacement courroie de distribution",
+    "Remplacement kit distribution complet",
+    "Remplacement chaîne de distribution",
+    "Remplacement kit chaîne de distribution",
+    "Remplacement tendeur de chaîne",
+    "Remplacement guides de chaîne",
+    "Remplacement pompe à eau",
+    "Remplacement courroie d'accessoires",
+    "Remplacement kit accessoires",
+    "Remplacement galet tendeur",
+    "Remplacement galet enrouleur",
+    "Remplacement poulie damper",
+    "Remplacement poulie alternateur",
+    "Contrôle tension des courroies",
+    "Recherche bruit de distribution",
+    "Réparation après rupture de distribution"
+  ],
+
+  "Injection et alimentation carburant": [
+    "Contrôle système d'injection",
+    "Test des injecteurs",
+    "Test des injecteurs sur banc",
+    "Contrôle retour des injecteurs",
+    "Nettoyage injecteurs",
+    "Nettoyage injecteurs aux ultrasons",
+    "Réparation injecteurs",
+    "Remplacement injecteurs",
+    "Remplacement nez d'injecteur",
+    "Remplacement joints d'injecteurs",
+    "Extraction injecteur grippé",
+    "Codage injecteurs",
+    "Apprentissage injecteurs",
+    "Réparation pompe à injection",
+    "Remplacement pompe à injection",
+    "Remplacement pompe haute pression",
+    "Remplacement pompe de gavage",
+    "Remplacement régulateur pression carburant",
+    "Remplacement capteur pression carburant",
+    "Remplacement rampe commune",
+    "Remplacement durites de carburant",
+    "Purge circuit carburant",
+    "Nettoyage circuit carburant",
+    "Nettoyage réservoir carburant",
+    "Vidange réservoir carburant",
+    "Remplacement réservoir carburant",
+    "Remplacement jauge carburant",
+    "Erreur de carburant",
+    "Essence dans un véhicule diesel",
+    "Diesel dans un véhicule essence",
+    "Présence d'eau dans le carburant",
+    "Carburant contaminé",
+    "Réparation fuite de carburant"
+  ],
+
+  "Turbo et admission d'air": [
+    "Contrôle fonctionnement turbo",
+    "Réparation turbo",
+    "Remplacement turbo",
+    "Nettoyage turbo",
+    "Nettoyage géométrie variable turbo",
+    "Contrôle étanchéité circuit turbo",
+    "Remplacement durite turbo",
+    "Remplacement intercooler",
+    "Remplacement débitmètre d'air",
+    "Remplacement capteur pression turbo",
+    "Remplacement électrovanne turbo",
+    "Remplacement actuateur turbo",
+    "Remplacement conduite d'huile turbo",
+    "Nettoyage collecteur d'admission",
+    "Remplacement collecteur d'admission",
+    "Nettoyage boîtier papillon",
+    "Remplacement boîtier papillon",
+    "Adaptation boîtier papillon",
+    "Réparation volets d'admission",
+    "Recherche prise d'air",
+    "Recherche fuite de suralimentation"
+  ],
+
+  "Embrayage et boîte de vitesses": [
+    "Embrayage qui patine",
+    "Embrayage qui broute",
+    "Pédale d'embrayage dure",
+    "Pédale d'embrayage molle",
+    "Difficulté à passer les vitesses",
+    "Vitesse qui saute",
+    "Boîte de vitesses bruyante",
+    "Boîte automatique en mode dégradé",
+    "À-coups au passage des vitesses",
+    "Marche arrière impossible",
+    "Remplacement embrayage",
+    "Remplacement kit embrayage",
+    "Remplacement disque d'embrayage",
+    "Remplacement mécanisme d'embrayage",
+    "Remplacement volant moteur",
+    "Remplacement butée d'embrayage",
+    "Remplacement émetteur d'embrayage",
+    "Remplacement récepteur d'embrayage",
+    "Remplacement câble d'embrayage",
+    "Purge circuit d'embrayage",
+    "Dépose et repose boîte de vitesses",
+    "Réparation boîte manuelle",
+    "Réparation boîte automatique",
+    "Remplacement boîte manuelle",
+    "Remplacement boîte automatique",
+    "Réfection boîte manuelle",
+    "Réfection boîte automatique",
+    "Remplacement filtre de boîte automatique",
+    "Remplacement convertisseur de couple",
+    "Réparation mécatronique de boîte",
+    "Remplacement électrovannes de boîte",
+    "Remplacement support de boîte",
+    "Réparation sélecteur de vitesses",
+    "Réparation tringlerie de boîte",
+    "Réparation fuite d'huile de boîte"
+  ],
+
+  "Transmission intégrale et 4x4": [
+    "Diagnostic transmission 4x4 / AWD",
+    "Contrôle transmission intégrale",
+    "Réparation système 4 roues motrices",
+    "Réparation pont avant",
+    "Réparation pont arrière",
+    "Remplacement pont avant",
+    "Remplacement pont arrière",
+    "Réparation différentiel",
+    "Remplacement différentiel",
+    "Réparation boîte de transfert",
+    "Remplacement boîte de transfert",
+    "Réparation blocage de différentiel",
+    "Remplacement actionneur 4x4",
+    "Recherche bruit de pont",
+    "Réparation fuite d'huile de pont",
+    "Réparation fuite de boîte de transfert"
+  ],
+
+  "Freinage et sécurité": [
+    "Contrôle complet du freinage",
+    "Freinage inefficace",
+    "Bruit au freinage",
+    "Vibrations au freinage",
+    "Pédale de frein dure",
+    "Pédale de frein molle",
+    "Freins bloqués",
+    "Remplacement plaquettes de frein avant",
+    "Remplacement plaquettes de frein arrière",
+    "Remplacement disques de frein avant",
+    "Remplacement disques de frein arrière",
+    "Remplacement étriers",
+    "Remplacement mâchoires de frein",
+    "Remplacement tambours de frein",
+    "Remplacement cylindres de roue",
+    "Remplacement maître-cylindre",
+    "Remplacement servo-frein",
+    "Remplacement pompe à vide",
+    "Remplacement flexibles de frein",
+    "Remplacement conduites de frein",
+    "Remplacement capteur ABS",
+    "Remplacement bloc ABS",
+    "Diagnostic système ABS",
+    "Diagnostic système ESP",
+    "Réglage frein à main",
+    "Remplacement câble de frein à main",
+    "Réparation frein de stationnement électrique",
+    "Purge circuit de freinage",
+    "Purge électronique bloc ABS",
+    "Nettoyage système de freinage",
+    "Déblocage étrier de frein",
+    "Réparation fuite de liquide de frein",
+    "Contrôle usure des freins",
+    "Contrôle efficacité du freinage"
+  ],
+
+  "Pneumatiques et suspension": [
+    "Montage pneus",
+    "Démontage pneus",
+    "Remplacement pneus",
+    "Équilibrage roues",
+    "Réparation crevaison",
+    "Réparation pneu tubeless",
+    "Contrôle pression pneus",
+    "Gonflage des pneus",
+    "Permutation pneus",
+    "Contrôle usure des pneus",
+    "Remplacement valves de pneus",
+    "Remplacement capteurs TPMS",
+    "Programmation capteurs TPMS",
+    "Réinitialisation pression pneus",
+    "Réparation jante",
+    "Remplacement jante",
+    "Extraction écrou antivol",
+    "Remplacement goujons de roue",
+    "Remplacement roulements de roue",
+    "Remplacement moyeux de roue",
+    "Remplacement amortisseurs avant",
+    "Remplacement amortisseurs arrière",
+    "Remplacement ressorts de suspension",
+    "Remplacement coupelles d'amortisseurs",
+    "Remplacement rotules de suspension",
+    "Remplacement triangles de suspension",
+    "Remplacement silentblocs",
+    "Remplacement biellettes de suspension",
+    "Remplacement barre stabilisatrice",
+    "Remplacement bras de suspension",
+    "Remplacement berceau moteur",
+    "Réparation suspension pneumatique",
+    "Remplacement boudins pneumatiques",
+    "Remplacement compresseur de suspension",
+    "Contrôle train avant",
+    "Contrôle train arrière",
+    "Diagnostic vibrations volant",
+    "Recherche bruit de suspension",
+    "Contrôle serrage des roues"
+  ],
+
+  "Direction et géométrie": [
+    "Géométrie complète",
+    "Parallélisme avant",
+    "Parallélisme arrière",
+    "Centrage du volant",
+    "Contrôle jeu dans la direction",
+    "Direction dure",
+    "Volant qui tremble",
+    "Véhicule tire à droite",
+    "Véhicule tire à gauche",
+    "Remplacement crémaillère de direction",
+    "Réparation crémaillère de direction",
+    "Remplacement pompe de direction assistée",
+    "Remplacement colonne de direction",
+    "Remplacement rotules de direction",
+    "Remplacement biellettes de direction",
+    "Remplacement soufflets de direction",
+    "Remplacement durites de direction assistée",
+    "Purge direction assistée",
+    "Calibration angle de volant",
+    "Réparation direction assistée électrique",
+    "Réparation fuite de direction assistée"
+  ],
+
+  "Climatisation et refroidissement": [
+    "Diagnostic climatisation",
+    "Climatisation ne refroidit plus",
+    "Climatisation ne fonctionne pas",
+    "Climatisation bruyante",
+    "Mauvaise odeur de climatisation",
+    "Recharge climatisation",
+    "Recherche fuite climatisation",
+    "Contrôle étanchéité climatisation",
+    "Récupération du fluide frigorigène",
+    "Tirage au vide du circuit climatisation",
+    "Réparation compresseur de climatisation",
+    "Remplacement compresseur de climatisation",
+    "Remplacement embrayage de compresseur",
+    "Remplacement condenseur",
+    "Remplacement évaporateur",
+    "Remplacement détendeur",
+    "Remplacement filtre déshydrateur",
+    "Remplacement pressostat",
+    "Remplacement durites de climatisation",
+    "Remplacement joints de climatisation",
+    "Nettoyage circuit climatisation",
+    "Désinfection climatisation",
+    "Remplacement pulseur habitacle",
+    "Remplacement résistance de ventilation",
+    "Réparation commande de climatisation",
+    "Réparation volets de ventilation",
+    "Contrôle température de soufflage",
+    "Diagnostic circuit de refroidissement",
+    "Remplacement radiateur moteur",
+    "Remplacement radiateur de chauffage",
+    "Remplacement thermostat",
+    "Remplacement ventilateur moteur",
+    "Remplacement sonde de température",
+    "Remplacement vase d'expansion",
+    "Remplacement bouchon de radiateur",
+    "Remplacement durites de refroidissement",
+    "Nettoyage radiateur",
+    "Rinçage circuit de refroidissement",
+    "Purge circuit de refroidissement",
+    "Réparation circuit de refroidissement",
+    "Contrôle étanchéité circuit de refroidissement",
+    "Contrôle pression circuit de refroidissement"
+  ],
+
+  "Électricité et électronique": [
+    "Diagnostic batterie",
+    "Test de batterie",
+    "Recharge batterie",
+    "Remplacement batterie",
+    "Enregistrement batterie neuve",
+    "Diagnostic alternateur",
+    "Réparation alternateur",
+    "Remplacement alternateur",
+    "Diagnostic démarreur",
+    "Réparation démarreur",
+    "Remplacement démarreur",
+    "Recherche consommation électrique parasite",
+    "Réparation court-circuit",
+    "Réparation défaut de masse",
+    "Réparation faisceau électrique",
+    "Réparation faisceau moteur",
+    "Remplacement fusibles",
+    "Remplacement relais",
+    "Remplacement boîtier fusibles",
+    "Remplacement capteur PMH",
+    "Remplacement capteur arbre à cames",
+    "Remplacement capteur pression d'huile",
+    "Remplacement bobines d'allumage",
+    "Remplacement boîtier de préchauffage",
+    "Réparation tableau de bord",
+    "Réparation compteur",
+    "Réparation klaxon",
+    "Réparation essuie-glaces",
+    "Remplacement moteur essuie-glaces",
+    "Réparation lave-glace",
+    "Réparation éclairage",
+    "Diagnostic phares",
+    "Remplacement ampoules",
+    "Remplacement optiques de phares",
+    "Réglage hauteur des phares",
+    "Réparation feux stop",
+    "Réparation clignotants",
+    "Réparation feux de recul",
+    "Réparation antibrouillards",
+    "Réparation vitres électriques",
+    "Réparation centralisation",
+    "Réparation rétroviseurs électriques",
+    "Réparation radar de stationnement",
+    "Réparation caméra de recul",
+    "Réparation système Start/Stop",
+    "Réparation prise allume-cigare",
+    "Réparation autoradio",
+    "Réparation écran multimédia"
+  ],
+
+  "Programmation et codage calculateurs": [
+    "Diagnostic calculateurs",
+    "Programmation ECU",
+    "Programmation calculateur de boîte TCU",
+    "Programmation calculateur ABS",
+    "Programmation calculateur ESP",
+    "Programmation calculateur airbag",
+    "Programmation boîtier BSI",
+    "Programmation boîtier BCM",
+    "Codage calculateurs",
+    "Clonage calculateur moteur",
+    "Clonage calculateur de boîte",
+    "Réparation calculateur",
+    "Remplacement et adaptation calculateur",
+    "Sauvegarde données calculateur",
+    "Restauration données calculateur",
+    "Mise à jour logiciel calculateur",
+    "Synchronisation calculateur et antidémarrage",
+    "Adaptation boîte automatique",
+    "Apprentissage embrayage robotisé",
+    "Réinitialisation valeurs adaptatives",
+    "Calibration capteurs électroniques",
+    "Configuration des options du véhicule",
+    "Reprogrammation moteur conforme"
+  ],
+
+  "Clés et antidémarrage": [
+    "Diagnostic antidémarrage",
+    "Diagnostic clé non reconnue",
+    "Programmation clés",
+    "Double de clé automobile",
+    "Décodage de clés",
+    "Programmation clé intelligente",
+    "Programmation télécommande",
+    "Programmation transpondeur",
+    "Programmation après perte totale des clés",
+    "Remplacement pile de clé",
+    "Remplacement coque de clé",
+    "Remplacement transpondeur",
+    "Réparation clé automobile",
+    "Réparation système antidémarrage",
+    "Remplacement neiman",
+    "Réparation neiman",
+    "Réparation bouton Start/Stop",
+    "Réparation système Keyless",
+    "Suppression des clés perdues après vérification de propriété"
+  ],
+
+  "Échappement et antipollution": [
+    "Diagnostic système antipollution",
+    "Diagnostic système d'échappement",
+    "Diagnostic FAP",
+    "Diagnostic vanne EGR",
+    "Diagnostic AdBlue",
+    "Remplacement silencieux",
+    "Remplacement flexible d'échappement",
+    "Remplacement collecteur d'échappement",
+    "Remplacement joints d'échappement",
+    "Réparation fuite d'échappement",
+    "Remplacement catalyseur",
+    "Remplacement filtre à particules (FAP)",
+    "Nettoyage filtre à particules (FAP)",
+    "Régénération forcée FAP",
+    "Nettoyage vanne EGR",
+    "Remplacement vanne EGR",
+    "Remplacement refroidisseur EGR",
+    "Remplacement sonde lambda",
+    "Remplacement capteur NOx",
+    "Remplacement capteur pression différentielle",
+    "Remplacement capteur température échappement",
+    "Nettoyage circuit AdBlue",
+    "Remplacement injecteur AdBlue",
+    "Remplacement pompe AdBlue",
+    "Remplacement réservoir AdBlue",
+    "Réparation système SCR",
+    "Contrôle émissions polluantes"
+  ],
+
+  "Airbag et aides à la conduite": [
+    "Diagnostic système airbag",
+    "Remplacement airbag",
+    "Remplacement calculateur airbag",
+    "Remplacement capteur de choc",
+    "Remplacement prétensionneur de ceinture",
+    "Remplacement ceinture de sécurité",
+    "Remplacement contacteur tournant",
+    "Diagnostic régulateur de vitesse",
+    "Réparation régulateur de vitesse",
+    "Réparation limiteur de vitesse",
+    "Diagnostic système ADAS",
+    "Calibration caméra frontale",
+    "Calibration radar anticollision",
+    "Diagnostic détection d'angle mort",
+    "Diagnostic aide au maintien dans la voie",
+    "Diagnostic freinage automatique d'urgence",
+    "Contrôle des équipements de sécurité"
+  ],
+
+  "Carrosserie et accessoires": [
+    "Diagnostic carrosserie",
+    "Réparation carrosserie",
+    "Réparation après accident",
+    "Peinture automobile complète",
+    "Peinture partielle",
+    "Retouche peinture",
+    "Débosselage carrosserie",
+    "Redressage carrosserie",
+    "Réparation pare-chocs",
+    "Remplacement pare-chocs",
+    "Remplacement aile",
+    "Remplacement capot",
+    "Remplacement porte",
+    "Remplacement poignée de porte",
+    "Remplacement serrure de porte",
+    "Réparation fermeture de coffre",
+    "Réparation fermeture de capot",
+    "Réparation toit ouvrant",
+    "Réparation châssis",
+    "Traitement anticorrosion",
+    "Recherche infiltration d'eau",
+    "Remplacement pare-brise",
+    "Réparation impact pare-brise",
+    "Remplacement vitre latérale",
+    "Remplacement lunette arrière",
+    "Remplacement joint de vitrage",
+    "Réparation lève-vitre",
+    "Remplacement mécanisme lève-vitre",
+    "Remplacement moteur lève-vitre",
+    "Réparation rétroviseurs",
+    "Remplacement rétroviseur",
+    "Remplacement glace de rétroviseur",
+    "Installation caméra de recul",
+    "Installation autoradio",
+    "Installation écran multimédia",
+    "Installation GPS",
+    "Installation traceur GPS",
+    "Installation alarme automobile",
+    "Installation radar de recul",
+    "Installation haut-parleurs",
+    "Installation antibrouillards",
+    "Installation éclairage supplémentaire",
+    "Installation attelage",
+    "Installation prise USB",
+    "Installation accessoires"
+  ],
+
+  "Nettoyage et esthétique automobile": [
+    "Lavage extérieur simple",
+    "Lavage extérieur complet",
+    "Nettoyage intérieur",
+    "Nettoyage intérieur complet",
+    "Nettoyage moteur",
+    "Nettoyage sièges",
+    "Nettoyage moquettes",
+    "Nettoyage tableau de bord",
+    "Nettoyage coffre",
+    "Nettoyage jantes",
+    "Désinfection habitacle",
+    "Traitement mauvaises odeurs",
+    "Décalaminage moteur",
+    "Rénovation des phares",
+    "Polissage carrosserie",
+    "Lustrage carrosserie",
+    "Rénovation esthétique automobile"
+  ],
+
+  "Véhicules hybrides et électriques": [
+    "Diagnostic véhicule hybride",
+    "Diagnostic véhicule électrique",
+    "Diagnostic système haute tension",
+    "Diagnostic batterie de traction",
+    "Contrôle état de santé batterie de traction",
+    "Diagnostic système de recharge",
+    "Diagnostic prise de recharge",
+    "Diagnostic chargeur embarqué",
+    "Diagnostic convertisseur DC/DC",
+    "Diagnostic onduleur",
+    "Diagnostic moteur électrique",
+    "Contrôle refroidissement batterie",
+    "Contrôle isolation électrique",
+    "Diagnostic freinage régénératif",
+    "Contrôle batterie auxiliaire 12 V",
+    "Entretien véhicule hybride",
+    "Entretien véhicule électrique"
+  ],
+
+  "Maintenance de flotte automobile": [
+    "Entretien flotte automobile",
+    "Entretien flotte entreprise",
+    "Entretien forfait Basic",
+    "Entretien forfait Pro",
+    "Entretien forfait Premium",
+    "Inspection périodique de flotte",
+    "Maintenance préventive de flotte",
+    "Maintenance corrective de flotte",
+    "Contrôle mensuel des véhicules",
+    "Suivi kilométrique des véhicules",
+    "Contrôle avant mission",
+    "Contrôle après mission",
+    "Rapport technique véhicule",
+    "Bilan mensuel de maintenance",
+    "Planification entretien de flotte",
+    "Contrôle véhicule professionnel",
+    "Renouvellement contrat de maintenance"
+  ],
+
+  "Dépannage et assistance": [
+    "Assistance panne",
+    "Dépannage véhicule",
+    "Dépannage sur place",
+    "Remorquage",
+    "Assistance démarrage",
+    "Assistance batterie",
+    "Assistance crevaison",
+    "Assistance erreur de carburant",
+    "Assistance surchauffe moteur",
+    "Assistance véhicule immobilisé",
+    "Récupération véhicule en panne",
+    "Transport véhicule vers le garage"
+  ],
+
+  "Suivi et service après-vente": [
+    "Retour atelier",
+    "Réclamation après réparation",
+    "Panne persistante après réparation",
+    "Nouvelle panne après intervention",
+    "Intervention sous garantie",
+    "Contrôle après intervention",
+    "Contrôle après réparation moteur",
+    "Contrôle après réparation électrique",
+    "Contrôle après remplacement de pièces",
+    "Contrôle après entretien",
+    "Reprise de réparation",
+    "Suivi de panne persistante",
+    "Suivi satisfaction client",
+    "Rendez-vous de restitution véhicule"
+  ],
+
+  "Contrôles et prestations diverses": [
+    "Contrôle technique préalable",
+    "Préparation visite technique",
+    "Contrôle véhicule avant achat",
+    "Inspection véhicule d'occasion",
+    "Contrôle avant vente",
+    "Contrôle avant long voyage",
+    "Contrôle après accident",
+    "Contrôle sécurité",
+    "Contrôle avant importation",
+    "Contrôle après importation",
+    "Contrôle après immobilisation prolongée",
+    "Contrôle après inondation",
+    "Expertise mécanique",
+    "Contrôle général du véhicule",
+    "Contrôle des voyants tableau de bord",
+    "Contrôle des fuites",
+    "Contrôle avant restitution",
+    "Essai routier après réparation",
+    "Montage pièce fournie par le client",
+    "Recherche de pièces détachées",
+    "Commande de pièces détachées",
+    "Commande et montage de pièces",
+    "Demande de devis",
+    "Présentation de devis",
+    "Validation de devis",
+    "Consultation technique",
+    "Récupération du véhicule",
+    "Dépôt du véhicule",
+    "Autre motif à préciser"
+  ]
+
 };
+
 
 /* =========================================
    VARIABLES GLOBALES
@@ -5644,7 +7021,149 @@ return `<label class="rdv-checkbox-item" style="background:${dejaSelectionne?'rg
 }).join("")}
 `;
 }
+/* =========================================================
+   RECHERCHE GLOBALE DES MOTIFS (DEVIS & FACTURE)
+   ========================================================= */
+const MOTIF_ICON_MAP_2 = {
+  "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
+  "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
+  "Injection et alimentation carburant": "fa-gas-pump",
+  "Embrayage et boîte de vitesses": "fa-gears",
+  "Transmission et 4 roues motrices": "fa-link",
+  "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down",
+  "Pneumatiques et roues": "fa-circle", "Électricité et électronique": "fa-bolt",
+  "Diagnostic électronique": "fa-laptop-code", "Programmation et codage": "fa-code",
+  "Clés et antidémarrage": "fa-key", "Climatisation et chauffage": "fa-snowflake",
+  "Refroidissement moteur": "fa-temperature-low",
+  "Échappement et antipollution": "fa-smog",
+  "Sécurité et aides à la conduite": "fa-shield-halved",
+  "Carrosserie et vitrage": "fa-car-side",
+  "Véhicules hybrides et électriques": "fa-charging-station",
+  "Nettoyage et esthétique automobile": "fa-spray-can-sparkles",
+  "Contrôles et inspections": "fa-clipboard-check",
+  "Accessoires et équipements": "fa-plug",
+  "Maintenance de flotte automobile": "fa-truck",
+  "Dépannage et assistance": "fa-truck-pickup",
+  "Suivi et service après-vente": "fa-headset",
+  "Autres motifs": "fa-wrench"
+};
 
+function _rechercherMotifsGlobaux(terme) {
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const t = norm((terme || '').trim());
+  if (!t) return [];
+  const resultats = [];
+  Object.keys(MOTIFS_VEHICULE).forEach(cat => {
+    (MOTIFS_VEHICULE[cat] || []).forEach(m => {
+      if (norm(m).includes(t)) {
+        resultats.push({ cat, motif: m, icon: MOTIF_ICON_MAP_2[cat] || 'fa-wrench' });
+      }
+    });
+  });
+  return resultats;
+}
+
+// Fonction universelle (gère le Devis 'dv' et la Facture 'fc')
+function filtrerMotifs(type, terme) {
+  const container = document.getElementById(type + '_motifs_checkboxes');
+  const countEl   = document.getElementById(type + '_motif_search_count');
+  const clearBtn  = document.getElementById(type + '_motif_search_clear');
+  
+  if (!container) return;
+
+  const t = (terme || '').trim();
+
+  // Champ vide → retour à la catégorie en cours
+  if (!t) {
+    if (type === 'dv' && typeof changerCategorieMotif === 'function') changerCategorieMotif();
+    if (type === 'fc' && typeof changerCategorieMotifFacture === 'function') changerCategorieMotifFacture();
+    if (clearBtn) clearBtn.classList.remove('visible');
+    return;
+  }
+
+  // Recherche globale
+  const resultats = _rechercherMotifsGlobaux(t);
+  const memo = type === 'dv' ? dMemo : fMemo;
+  const cbClass = type === 'dv' ? 'dv-motif-cb' : 'fc-temp-cb';
+
+  if (resultats.length === 0) {
+    container.innerHTML = `<div class="dv-motif-empty" style="display:block;">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      Aucun motif ne correspond à « ${terme.replace(/</g,'&lt;')} »<br>
+      <span style="font-size:11px;opacity:.7;">Essayez un autre mot-clé.</span>
+    </div>`;
+  } else {
+    const parCat = {};
+    resultats.forEach(r => { (parCat[r.cat] = parCat[r.cat] || []).push(r); });
+
+    container.innerHTML = Object.keys(parCat).map(cat => {
+      const items = parCat[cat];
+      return `
+        <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin:6px 0 4px 0;">
+          <i class="fa-solid ${items[0].icon}" style="color:#ff1a1a;"></i>
+          <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
+          <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${items.length} résultat(s)</span>
+        </div>
+        ${items.map(r => {
+          const sel = memo.motifs && memo.motifs.includes(r.motif);
+          return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${sel?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${sel?'#ff1a1a':'#333'};">
+            <input type="checkbox" class="${cbClass}" value="${e(r.motif)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${sel?'checked':''}>
+            <span style="${sel?'color:#ff1a1a;font-weight:700;':''}">${e(r.motif)}</span>
+          </label>`;
+        }).join("")}
+      `;
+    }).join("");
+  }
+
+  if (countEl) {
+    countEl.textContent = resultats.length;
+    countEl.classList.toggle('no-result', resultats.length === 0);
+  }
+  if (clearBtn) clearBtn.classList.add('visible');
+}
+
+// Ponts pour faire le lien avec vos champs de recherche HTML
+function filtrerMotifsDevis(terme) { filtrerMotifs('dv', terme); }
+function filtrerMotifsFacture(terme) { filtrerMotifs('fc', terme); }
+
+// Fonction d'ajout des motifs (pour le Devis)
+function ajouterMotifDevis(){
+  const checkboxes=document.querySelectorAll('.dv-motif-cb:checked');
+  if(checkboxes.length===0){toast("Veuillez cocher au moins un motif.","error");return;}
+  if(!dMemo.motifs) dMemo.motifs=[];
+  let ajout=false;
+  checkboxes.forEach(cb=>{
+    if(!dMemo.motifs.includes(cb.value)){
+      dMemo.motifs.push(cb.value);
+      ajout=true;
+    }
+    cb.checked=false;
+  });
+  if(ajout){
+    renderFormulaireDevis(document.getElementById('contenu-devis'));
+    toast(`${checkboxes.length} motif(s) ajouté(s) !`,"success");
+  }else{
+    toast("Ces motifs sont déjà dans la liste.","info");
+  }
+}
+
+// Fonction d'ajout des motifs (pour la Facture)
+function ajouterMotifFacture(){
+  const checkboxes = document.querySelectorAll('.fc-temp-cb:checked');
+  if(checkboxes.length === 0){ toast("Veuillez cocher au moins un motif.", "error"); return; }
+  if(!fMemo.motifs) fMemo.motifs = [];
+  let ajout = false;
+  checkboxes.forEach(cb => {
+    if(!fMemo.motifs.includes(cb.value)){ fMemo.motifs.push(cb.value); ajout = true; }
+    cb.checked = false;
+  });
+  if(ajout){
+    renderFormulaireFacture(document.getElementById('contenu-facture'));
+    toast(`${checkboxes.length} motif(s) ajouté(s) !`, "success");
+  } else {
+    toast("Ces motifs sont déjà dans la liste.", "info");
+  }
+}
 function ajouterMotifsCochesRdv(){
 const checkboxes = document.querySelectorAll('.rd-temp-cb:checked');
 if(checkboxes.length === 0){
@@ -8706,47 +10225,170 @@ updateDevisTotals();
 }
 }
 function changerCategorieMotif(){
-const cat=document.getElementById("dv_cat_motif").value;
-const container=document.getElementById("dv_motifs_checkboxes");
-if(!cat){
-container.innerHTML='<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
-return;
-}
+  const cat = document.getElementById("dv_cat_motif").value;
+  const container = document.getElementById("dv_motifs_checkboxes");
+  if(!cat){
+    container.innerHTML='<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
+    const si = document.getElementById('dv_motif_search');
+    if (si) si.value = '';
+    const c = document.getElementById('dv_motif_search_count');
+    if (c) { c.textContent = '0'; c.classList.remove('no-result'); }
+    const b = document.getElementById('dv_motif_search_clear');
+    if (b) b.classList.remove('visible');
+    return;
+  }
 
-const motifs=MOTIFS_VEHICULE[cat]||[];
-const iconMap = {
-"Entretien périodique": "fa-oil-can",
-"Moteur": "fa-engine",
-"Embrayage et boîte de vitesses": "fa-gears",
-"Freinage": "fa-circle-stop",
-"Suspension et direction": "fa-arrows-up-down",
-"Pneumatiques et roues": "fa-circle",
-"Électricité et électronique": "fa-bolt",
-"Diagnostic électronique": "fa-laptop-code",
-"Climatisation et refroidissement": "fa-snowflake",
-"Injection et alimentation carburant": "fa-gas-pump",
-"Échappement et antipollution": "fa-smog",
-"Carrosserie et vitrage": "fa-car-side",
-"Transmission et 4 roues motrices": "fa-link",
-"Services complémentaires": "fa-star"
+  const motifs = MOTIFS_VEHICULE[cat] || [];
+  const iconMap = {
+    "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
+    "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
+    "Injection et alimentation carburant": "fa-gas-pump",
+    "Embrayage et boîte de vitesses": "fa-gears",
+    "Transmission et 4 roues motrices": "fa-link",
+    "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down",
+    "Pneumatiques et roues": "fa-circle", "Électricité et électronique": "fa-bolt",
+    "Diagnostic électronique": "fa-laptop-code", "Programmation et codage": "fa-code",
+    "Clés et antidémarrage": "fa-key", "Climatisation et chauffage": "fa-snowflake",
+    "Refroidissement moteur": "fa-temperature-low",
+    "Échappement et antipollution": "fa-smog",
+    "Sécurité et aides à la conduite": "fa-shield-halved",
+    "Carrosserie et vitrage": "fa-car-side",
+    "Véhicules hybrides et électriques": "fa-charging-station",
+    "Nettoyage et esthétique automobile": "fa-spray-can-sparkles",
+    "Contrôles et inspections": "fa-clipboard-check",
+    "Accessoires et équipements": "fa-plug",
+    "Maintenance de flotte automobile": "fa-truck",
+    "Dépannage et assistance": "fa-truck-pickup",
+    "Suivi et service après-vente": "fa-headset",
+    "Autres motifs": "fa-wrench"
+  };
+  const icon = iconMap[cat] || "fa-wrench";
+
+  container.innerHTML = `
+  <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin-bottom:5px;">
+    <i class="fa-solid ${icon}" style="color:#ff1a1a;"></i>
+    <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
+    <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${motifs.length} motifs disponibles</span>
+  </div>
+  ${motifs.map(m=>{
+    const dejaSelectionne = dMemo.motifs && dMemo.motifs.includes(m);
+    return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${dejaSelectionne?'#ff1a1a':'#333'};" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'}'">
+      <input type="checkbox" class="dv-motif-cb" value="${e(m)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${dejaSelectionne?'checked':''}>
+      <span style="${dejaSelectionne?'color:#ff1a1a;font-weight:700;':''}">${e(m)}</span>
+    </label>`;
+  }).join("")}
+  `;
+
+  // Reset recherche
+  const si = document.getElementById('dv_motif_search');
+  if (si) si.value = '';
+  const c = document.getElementById('dv_motif_search_count');
+  if (c) { c.textContent = motifs.length; c.classList.remove('no-result'); }
+  const b = document.getElementById('dv_motif_search_clear');
+  if (b) b.classList.remove('visible');
+}
+/* =========================================================
+   FILTRE GLOBAL DES MOTIFS — MODALE DEVIS (Version B)
+   Recherche dans TOUTES les catégories de MOTIFS_VEHICULE
+   ========================================================= */
+const MOTIF_ICON_MAP = {
+  "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
+  "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
+  "Injection et alimentation carburant": "fa-gas-pump",
+  "Embrayage et boîte de vitesses": "fa-gears",
+  "Transmission et 4 roues motrices": "fa-link",
+  "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down",
+  "Pneumatiques et roues": "fa-circle", "Électricité et électronique": "fa-bolt",
+  "Diagnostic électronique": "fa-laptop-code", "Programmation et codage": "fa-code",
+  "Clés et antidémarrage": "fa-key", "Climatisation et chauffage": "fa-snowflake",
+  "Refroidissement moteur": "fa-temperature-low",
+  "Échappement et antipollution": "fa-smog",
+  "Sécurité et aides à la conduite": "fa-shield-halved",
+  "Carrosserie et vitrage": "fa-car-side",
+  "Véhicules hybrides et électriques": "fa-charging-station",
+  "Nettoyage et esthétique automobile": "fa-spray-can-sparkles",
+  "Contrôles et inspections": "fa-clipboard-check",
+  "Accessoires et équipements": "fa-plug",
+  "Maintenance de flotte automobile": "fa-truck",
+  "Dépannage et assistance": "fa-truck-pickup",
+  "Suivi et service après-vente": "fa-headset",
+  "Autres motifs": "fa-wrench"
 };
-const icon = iconMap[cat] || "fa-wrench";
 
-container.innerHTML=`
-<div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin-bottom:5px;">
-<i class="fa-solid ${icon}" style="color:#ff1a1a;"></i>
-<span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
-<span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${motifs.length} motifs disponibles</span>
-</div>
-${motifs.map(m=>{
-const dejaSelectionne = dMemo.motifs && dMemo.motifs.includes(m);
-return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${dejaSelectionne?'#ff1a1a':'#333'};" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'}'">
-<input type="checkbox" class="dv-motif-cb" value="${e(m)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${dejaSelectionne?'checked':''}>
-<span style="${dejaSelectionne?'color:#ff1a1a;font-weight:700;':''}">${e(m)}</span>
-</label>`;
-}).join("")}
-`;
+function _rechercherMotifsGlobaux(terme) {
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const t = norm((terme || '').trim());
+  if (!t) return [];
+  const resultats = [];
+  Object.keys(MOTIFS_VEHICULE).forEach(cat => {
+    (MOTIFS_VEHICULE[cat] || []).forEach(m => {
+      if (norm(m).includes(t)) {
+        resultats.push({ cat, motif: m, icon: MOTIF_ICON_MAP[cat] || 'fa-wrench' });
+      }
+    });
+  });
+  return resultats;
 }
+
+function filtrerMotifsDevis(terme) {
+  const container = document.getElementById('dv_motifs_checkboxes');
+  const countEl   = document.getElementById('dv_motif_search_count');
+  const clearBtn  = document.getElementById('dv_motif_search_clear');
+  if (!container) return;
+
+  const t = (terme || '').trim();
+
+  // Champ vide → retour à la catégorie en cours
+  if (!t) {
+    const cat = document.getElementById('dv_cat_motif');
+    if (cat && cat.value) {
+      changerCategorieMotif();
+    } else {
+      container.innerHTML = '<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
+    }
+    if (clearBtn) clearBtn.classList.remove('visible');
+    return;
+  }
+
+  // Recherche globale
+  const resultats = _rechercherMotifsGlobaux(t);
+
+  if (resultats.length === 0) {
+    container.innerHTML = `<div class="dv-motif-empty" style="display:block;">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      Aucun motif ne correspond à « ${terme.replace(/</g,'&lt;')} »<br>
+      <span style="font-size:11px;opacity:.7;">Essayez un autre mot-clé.</span>
+    </div>`;
+  } else {
+    const parCat = {};
+    resultats.forEach(r => { (parCat[r.cat] = parCat[r.cat] || []).push(r); });
+
+    container.innerHTML = Object.keys(parCat).map(cat => {
+      const items = parCat[cat];
+      return `
+        <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin:6px 0 4px 0;">
+          <i class="fa-solid ${items[0].icon}" style="color:#ff1a1a;"></i>
+          <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
+          <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${items.length} résultat(s)</span>
+        </div>
+        ${items.map(r => {
+          const sel = dMemo.motifs && dMemo.motifs.includes(r.motif);
+          return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${sel?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${sel?'#ff1a1a':'#333'};">
+            <input type="checkbox" class="dv-motif-cb" value="${e(r.motif)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${sel?'checked':''}>
+            <span style="${sel?'color:#ff1a1a;font-weight:700;':''}">${e(r.motif)}</span>
+          </label>`;
+        }).join("")}
+      `;
+    }).join("");
+  }
+
+  if (countEl) {
+    countEl.textContent = resultats.length;
+    countEl.classList.toggle('no-result', resultats.length === 0);
+  }
+  if (clearBtn) clearBtn.classList.add('visible');
+}
+
 function ajouterMotifDevis(){
 const checkboxes=document.querySelectorAll('.dv-motif-cb:checked');
 if(checkboxes.length===0){toast("Veuillez cocher au moins un motif.","error");return;}
@@ -8890,7 +10532,7 @@ html += `<div class="devis-v2-row-2">`;
 html += `<div class="devis-v2-section">
 <div class="devis-v2-section-title"><i class="fa-solid fa-user"></i> Client</div>
 <div style="position:relative;">
-<input type="text" id="dv_client_search" class="devis-v2-input" placeholder="🔍 Rechercher un client (nom, tél, ref)..." 
+<input type="text" id="dv_client_search" class="devis-v2-input" placeholder="🔍 Rechercher un client (nom, tél, ref)..."
 value="${cl.nom || ''}" oninput="rechercherClientDevis(this.value)" autocomplete="off" style="padding-right:35px;">
 <i class="fa-solid fa-magnifying-glass" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a1a1aa;pointer-events:none;"></i>
 <div id="dv_client_results" style="position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid #333;border-radius:8px;max-height:250px;overflow-y:auto;z-index:100;display:none;box-shadow:0 8px 25px rgba(0,0,0,.8);"></div>
@@ -8926,7 +10568,7 @@ ${data.vehicules.filter(vv=>vv.client_id===dMemo.client).map(vv=>`<option value=
 
 html += `</div>`; // Fin Ligne 1
 
-// ================= LIGNE 2 : MOTIFS VÉHICULE AMÉLIORÉS =================
+// ================= LIGNE 2 : MOTIFS VÉHICULE AMÉLIORÉS (CORRIGÉ) =================
 html += `<div class="devis-v2-section" style="margin-top:5px;">
 <div class="devis-v2-section-title"><i class="fa-solid fa-wrench"></i> Motifs de l'intervention</div>
 
@@ -8941,7 +10583,24 @@ ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}"><i class="fa-soli
 </button>
 </div>
 
-<!-- Liste des motifs par catégorie (checkboxes) -->
+<!-- ✅ BARRRE DE RECHERCHE RAPIDE (CORRIGÉE - ÉTAIT MANQUANTE) -->
+<div class="dv-motif-search-bar">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input type="text"
+id="dv_motif_search"
+class="dv-motif-search-input"
+placeholder="Rechercher dans TOUS les motifs (vidange, frein, injecteur...)..."
+oninput="filtrerMotifsDevis(this.value)"
+autocomplete="off">
+<span class="dv-motif-search-count" id="dv_motif_search_count">0</span>
+<button type="button" class="dv-motif-search-clear" id="dv_motif_search_clear"
+onclick="document.getElementById('dv_motif_search').value='';changerCategorieMotif()"
+title="Effacer">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+
+<!-- ✅ CONTENEUR POUR LES RÉSULTATS DE RECHERCHE (CORRIGÉ - ÉTAIT MANQUANT) -->
 <div id="dv_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:15px; border:1px solid #333;">
 <div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
 <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
@@ -9095,7 +10754,6 @@ return `<label style="display:flex;align-items:center;gap:6px;background:#111;pa
 </div>`;
 
 html += `</div>`; // Fin Ligne 4
-
 html += `</div>`; // Fin Body
 
 // FOOTER avec validation
@@ -9107,8 +10765,15 @@ html += `<div class="devis-v2-footer">
 
 container.innerHTML = html;
 switchTabDevis('pieces');
-}
 
+// ✅ Initialisation : si une catégorie est déjà sélectionnée (après re-render), on l'affiche
+setTimeout(() => {
+const catSelect = document.getElementById('dv_cat_motif');
+if (catSelect && catSelect.value) {
+changerCategorieMotif();
+}
+}, 50);
+}
 // ========================================
 // RECHERCHE CLIENT DEVIS (AUTOCOMPLETE)
 // ========================================
@@ -9373,55 +11038,7 @@ const v = data.vehicules.find(x => x.immat === d.immat && x.client_id === d.clie
 if(v) dMemo.vehicule_id = v.id;
 render();
 }
-// Variable globale pour stocker l'ID de la facture en cours de modification
 
-function editFacture(id) {
-    // 1. On cherche la facture dans vos données
-    const f = data.factures.find(x => x.id === id);
-    if (!f) return;
-
-    // 2. On stocke l'ID pour savoir qu'on modifie
-    editFactureId = id;
-
-    // 3. On prépare les données (comme pour le devis)
-    dMemo = {
-        client: f.client_id || "",
-        veh: f.vehicule || "",
-        immat: f.immat || "",
-        km: f.kilometrage || "",
-        motif: f.motif || "",
-        delai: f.delai || "",
-        paiement: f.paiement || "",
-        garantie: f.garantie || "",
-        acompte: f.acompte || "",
-        vehicule_id: "",
-        motifs: f.motifs || (f.motif ? f.motif.split(',').map(m => m.trim()).filter(m => m) : []),
-        technicien: f.technicien || "",
-        technicien_id: f.technicien_id || "",
-        notes: f.notes || ""
-    };
-
-    // 4. On remplit les lignes de la facture
-    dLignes = []; dLignesMO = [];
-    if (f.lignes && f.lignes.length) {
-        f.lignes.forEach(l => {
-            if (l.t === "Main d'œuvre") dLignesMO.push({ d: l.d || "Main d'œuvre", q: 1, p: parseFloat(l.p) || 0 });
-            else dLignes.push({ d: l.d || "", q: l.q || 1, p: parseFloat(l.p) || 0, stock_id: l.stock_id || null });
-        });
-    }
-    
-    if (dLignes.length === 0)   dLignes   = [{d:"", q:1, p:0}];
-    if (dLignesMO.length === 0) dLignesMO = [{d:"Main d'œuvre", q:1, p:0}];
-
-    // 5. On ouvre le modal (en supposant que "ouvrirModalFacture" est votre fonction d'ouverture)
-    // Si votre fonction s'appelle autrement (ex: ouvrirModalDevis), remplacez le nom ici.
-    if(typeof ouvrirModalFacture === 'function') {
-        ouvrirModalFacture();
-    } else {
-        // Si vous utilisez le même modal que pour les devis :
-        renderFormulaireFacture(document.getElementById('contenu-facture'));
-    }
-}
 function renderDevis(A){
 const R=ROLES[profil.role],peutEditer=R.can.editDevis;
 const now=new Date();
@@ -9939,37 +11556,169 @@ document.getElementById('btn-tab-fc-pieces').classList.toggle('active',t==='piec
 document.getElementById('btn-tab-fc-mo').classList.toggle('active',t==='mo');
 }
 function changerCategorieMotifFacture(){
-    const cat = $("fc_cat_motif").value;
-    const container = $("fc_motifs_checkboxes");
-    if(!cat){
-        container.innerHTML='<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
-        return;
-    }
-    const motifs = MOTIFS_VEHICULE[cat] || [];
-    const iconMap = {
-        "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine", "Embrayage et boîte de vitesses": "fa-gears",
-        "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down", "Pneumatiques et roues": "fa-circle",
-        "Électricité et électronique": "fa-bolt", "Diagnostic électronique": "fa-laptop-code",
-        "Climatisation et refroidissement": "fa-snowflake", "Injection et alimentation carburant": "fa-gas-pump",
-        "Échappement et antipollution": "fa-smog", "Carrosserie et vitrage": "fa-car-side",
-        "Transmission et 4 roues motrices": "fa-link", "Services complémentaires": "fa-star"
-    };
-    const icon = iconMap[cat] || "fa-wrench";
+  const cat = document.getElementById("fc_cat_motif").value;
+  const container = document.getElementById("fc_motifs_checkboxes");
+  if(!cat){
+    container.innerHTML='<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
+    const si = document.getElementById('fc_motif_search');
+    if (si) si.value = '';
+    const c = document.getElementById('fc_motif_search_count');
+    if (c) { c.textContent = '0'; c.classList.remove('no-result'); }
+    const b = document.getElementById('fc_motif_search_clear');
+    if (b) b.classList.remove('visible');
+    return;
+  }
+/* =========================================================
+   FILTRE GLOBAL DES MOTIFS — MODALE DEVIS (Version B)
+   Recherche dans TOUTES les catégories de MOTIFS_VEHICULE
+   ========================================================= */
+const MOTIF_ICON_MAP_DEVIS = {
+  "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
+  "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
+  "Injection et alimentation carburant": "fa-gas-pump",
+  "Embrayage et boîte de vitesses": "fa-gears",
+  "Transmission et 4 roues motrices": "fa-link",
+  "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down",
+  "Pneumatiques et roues": "fa-circle", "Électricité et électronique": "fa-bolt",
+  "Diagnostic électronique": "fa-laptop-code", "Programmation et codage": "fa-code",
+  "Clés et antidémarrage": "fa-key", "Climatisation et chauffage": "fa-snowflake",
+  "Refroidissement moteur": "fa-temperature-low",
+  "Échappement et antipollution": "fa-smog",
+  "Sécurité et aides à la conduite": "fa-shield-halved",
+  "Carrosserie et vitrage": "fa-car-side",
+  "Véhicules hybrides et électriques": "fa-charging-station",
+  "Nettoyage et esthétique automobile": "fa-spray-can-sparkles",
+  "Contrôles et inspections": "fa-clipboard-check",
+  "Accessoires et équipements": "fa-plug",
+  "Maintenance de flotte automobile": "fa-truck",
+  "Dépannage et assistance": "fa-truck-pickup",
+  "Suivi et service après-vente": "fa-headset",
+  "Autres motifs": "fa-wrench"
+};
 
-    container.innerHTML = `
-    <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin-bottom:5px;">
-        <i class="fa-solid ${icon}" style="color:#ff1a1a;"></i>
-        <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
-        <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${motifs.length} motifs disponibles</span>
-    </div>
-    ${motifs.map(m=>{
-        const dejaSelectionne = fMemo.motifs && fMemo.motifs.includes(m);
-        return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${dejaSelectionne?'#ff1a1a':'#333'};" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'}'">
-            <input type="checkbox" class="fc-temp-cb" value="${e(m)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${dejaSelectionne?'checked':''}>
-            <span style="${dejaSelectionne?'color:#ff1a1a;font-weight:700;':''}">${e(m)}</span>
-        </label>`;
-    }).join("")}
-    `;
+function _rechercherMotifsGlobauxDevis(terme) {
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const t = norm((terme || '').trim());
+  if (!t) return [];
+  const resultats = [];
+  Object.keys(MOTIFS_VEHICULE).forEach(cat => {
+    (MOTIFS_VEHICULE[cat] || []).forEach(m => {
+      if (norm(m).includes(t)) {
+        resultats.push({ cat, motif: m, icon: MOTIF_ICON_MAP_DEVIS[cat] || 'fa-wrench' });
+      }
+    });
+  });
+  return resultats;
+}
+
+function filtrerMotifsDevis(terme) {
+  const container = document.getElementById('dv_motifs_checkboxes');
+  const countEl   = document.getElementById('dv_motif_search_count');
+  const clearBtn  = document.getElementById('dv_motif_search_clear');
+  if (!container) return;
+
+  const t = (terme || '').trim();
+
+  // Champ vide → on revient à l'affichage de la catégorie en cours
+  if (!t) {
+    const cat = document.getElementById('dv_cat_motif');
+    if (cat && cat.value) {
+      changerCategorieMotif();
+    } else {
+      container.innerHTML = '<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
+    }
+    if (clearBtn) clearBtn.classList.remove('visible');
+    return;
+  }
+
+  // Recherche globale
+  const resultats = _rechercherMotifsGlobauxDevis(t);
+
+  if (resultats.length === 0) {
+    container.innerHTML = `<div class="dv-motif-empty" style="display:block;">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      Aucun motif ne correspond à « ${terme.replace(/</g,'&lt;')} »<br>
+      <span style="font-size:11px;opacity:.7;">Essayez un autre mot-clé.</span>
+    </div>`;
+  } else {
+    // Regroupement par catégorie
+    const parCat = {};
+    resultats.forEach(r => { (parCat[r.cat] = parCat[r.cat] || []).push(r); });
+
+    container.innerHTML = Object.keys(parCat).map(cat => {
+      const items = parCat[cat];
+      return `
+        <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin:6px 0 4px 0;">
+          <i class="fa-solid ${items[0].icon}" style="color:#ff1a1a;"></i>
+          <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
+          <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${items.length} résultat(s)</span>
+        </div>
+        ${items.map(r => {
+          const sel = dMemo.motifs && dMemo.motifs.includes(r.motif);
+          return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${sel?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${sel?'#ff1a1a':'#333'};">
+            <input type="checkbox" class="dv-motif-cb" value="${e(r.motif)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${sel?'checked':''}>
+            <span style="${sel?'color:#ff1a1a;font-weight:700;':''}">${e(r.motif)}</span>
+          </label>`;
+        }).join("")}
+      `;
+    }).join("");
+  }
+
+  // Compteur + bouton effacer
+  if (countEl) {
+    countEl.textContent = resultats.length;
+    countEl.classList.toggle('no-result', resultats.length === 0);
+  }
+  if (clearBtn) clearBtn.classList.add('visible');
+}
+  const motifs = MOTIFS_VEHICULE[cat] || [];
+  const iconMap = {
+    "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
+    "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
+    "Injection et alimentation carburant": "fa-gas-pump",
+    "Embrayage et boîte de vitesses": "fa-gears",
+    "Transmission et 4 roues motrices": "fa-link",
+    "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down",
+    "Pneumatiques et roues": "fa-circle", "Électricité et électronique": "fa-bolt",
+    "Diagnostic électronique": "fa-laptop-code", "Programmation et codage": "fa-code",
+    "Clés et antidémarrage": "fa-key", "Climatisation et chauffage": "fa-snowflake",
+    "Refroidissement moteur": "fa-temperature-low",
+    "Échappement et antipollution": "fa-smog",
+    "Sécurité et aides à la conduite": "fa-shield-halved",
+    "Carrosserie et vitrage": "fa-car-side",
+    "Véhicules hybrides et électriques": "fa-charging-station",
+    "Nettoyage et esthétique automobile": "fa-spray-can-sparkles",
+    "Contrôles et inspections": "fa-clipboard-check",
+    "Accessoires et équipements": "fa-plug",
+    "Maintenance de flotte automobile": "fa-truck",
+    "Dépannage et assistance": "fa-truck-pickup",
+    "Suivi et service après-vente": "fa-headset",
+    "Autres motifs": "fa-wrench"
+  };
+  const icon = iconMap[cat] || "fa-wrench";
+
+  container.innerHTML = `
+  <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin-bottom:5px;">
+    <i class="fa-solid ${icon}" style="color:#ff1a1a;"></i>
+    <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
+    <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${motifs.length} motifs disponibles</span>
+  </div>
+  ${motifs.map(m=>{
+    const dejaSelectionne = fMemo.motifs && fMemo.motifs.includes(m);
+    return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${dejaSelectionne?'#ff1a1a':'#333'};" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'}'">
+      <input type="checkbox" class="fc-temp-cb" value="${e(m)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${dejaSelectionne?'checked':''}>
+      <span style="${dejaSelectionne?'color:#ff1a1a;font-weight:700;':''}">${e(m)}</span>
+    </label>`;
+  }).join("")}
+  `;
+
+  // Reset recherche
+  const si = document.getElementById('fc_motif_search');
+  if (si) si.value = '';
+  const c = document.getElementById('fc_motif_search_count');
+  if (c) { c.textContent = motifs.length; c.classList.remove('no-result'); }
+  const b = document.getElementById('fc_motif_search_clear');
+  if (b) b.classList.remove('visible');
 }
 function ajouterMotifFacture(){
     const checkboxes = document.querySelectorAll('.fc-temp-cb:checked');
@@ -10171,6 +11920,23 @@ ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}"><i class="fa-soli
 </button>
 </div>
 
+<!-- Barre de recherche rapide motifs (globale) -->
+<div class="dv-motif-search-bar">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="text"
+         id="fc_motif_search"
+         class="dv-motif-search-input"
+         placeholder="Rechercher dans TOUS les motifs (vidange, frein, injecteur...)..."
+         oninput="filtrerMotifsFacture(this.value)"
+         autocomplete="off">
+  <span class="dv-motif-search-count" id="fc_motif_search_count">0</span>
+  <button type="button" class="dv-motif-search-clear" id="fc_motif_search_clear"
+          onclick="document.getElementById('fc_motif_search').value='';changerCategorieMotifFacture()"
+          title="Effacer">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+</div>
+
 <!-- Liste des motifs par catégorie (checkboxes) -->
 <div id="fc_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:15px; border:1px solid #333;">
 <div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
@@ -10342,7 +12108,6 @@ switchTabFacture('pieces');
 // Initialisation de Flatpickr pour les dates de la facture
 flatpickr("#fc_date_emission", { locale: "fr", dateFormat: "d/m/Y", defaultDate: fmtDate(dateEmission), disableMobile: true });
 }
-
 // Fonction de recherche client en temps réel
 function rechercherClientFacture(valeur){
 const results = document.getElementById('fc_client_results');
