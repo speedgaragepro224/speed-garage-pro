@@ -4064,13 +4064,91 @@ function exporterFacturePDF() {
             width: 794,
             backgroundColor: '#ffffff'
         },
+        jsPDF: { 
+            unit: 'mm', 
+            format: 'a4', 
+            orientation: 'portrait', 
+            compress: true,
+            // 🔒 AJOUT DE LA PROTECTION ICI
+            encryption: {
+                userPassword: '',               // Le client ouvre sans mot de passe
+                ownerPassword: 'SG_Admin_2024!', // Mot de passe qui bloque la modification (gardez-le secret)
+                userPermissions: ['print']      // Le client peut imprimer, mais PAS modifier ni copier
+            }
+        },
+        pagebreak: { mode: 'avoid-all' }
+    };
+
+    html2pdf().set(opt).from(clone).save().then(() => {
+        wrap.remove();
+        toast("PDF téléchargé et sécurisé !", "success");
+    }).catch(err => {
+        wrap.remove();
+        toast("Erreur PDF : " + err.message, "error");
+    });
+}
+
+function exporterDevisPDF(idDevis) {
+    const d = data.devis.find(x => x.id === idDevis);
+    if (!d) { toast("Devis introuvable.", "error"); return; }
+
+    // ✅ 1. D'abord mettre à jour l'aperçu avec les données du devis
+    // Cela garantit que le DOM contient les bonnes infos (client, véhicule, lignes, motifs...)
+    printDevis(idDevis);
+
+    const src = document.getElementById('facture-print');
+    if (!src) { toast("Aperçu introuvable.", "error"); return; }
+
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'position:fixed;left:0;top:0;width:794px;z-index:-9999;background:#fff;';
+
+    const clone = src.cloneNode(true);
+    clone.id = 'devis-print-clone';
+    clone.style.cssText = 'width:794px!important;max-width:none!important;margin:0!important;padding:10mm!important;box-sizing:border-box!important;overflow:visible!important;';
+
+    // ✅ 2. Cibler le BON sélecteur (.fac-title-right existe dans le HTML, pas .fac-title-badge)
+    const titleRight = clone.querySelector('.fac-title-right');
+    if (titleRight) {
+        titleRight.innerHTML = '<i class="fa-solid fa-file-lines"></i> DEVIS';
+    }
+
+    // ✅ 3. Remplacement TEXTUEL sécurisé (uniquement dans les nœuds texte, pas dans les attributs HTML)
+    function replaceTextInNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+            node.textContent = node.textContent
+                .replace(/FACTURE/g, 'DEVIS')
+                .replace(/Facture/g, 'Devis')
+                .replace(/facture/g, 'devis');
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE'].includes(node.tagName)) {
+            // Ne pas toucher aux attributs (src, href, class...) pour éviter de casser le HTML
+            Array.from(node.childNodes).forEach(replaceTextInNode);
+        }
+    }
+    replaceTextInNode(clone);
+
+    wrap.appendChild(clone);
+    document.body.appendChild(wrap);
+
+    const opt = {
+        margin: [0, 0, 0, 0],
+        filename: `Devis_${d.numero || 'SpeedGarage'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+            scale: 1.5,
+            useCORS: true,
+            scrollX: 0, scrollY: 0,
+            x: 0, y: 0,
+            windowWidth: 794,
+            width: 794,
+            backgroundColor: '#ffffff'
+        },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
         pagebreak: { mode: 'avoid-all' }
     };
 
     html2pdf().set(opt).from(clone).save().then(() => {
         wrap.remove();
-        toast("PDF téléchargé !", "success");
+        toast("Devis PDF téléchargé !", "success");
     }).catch(err => {
         wrap.remove();
         toast("Erreur PDF : " + err.message, "error");
@@ -5505,10 +5583,10 @@ let editDevisId=null; let editFactureId=null; let clientVehiculeId=null;
 let currentFactureIdForPDF = null; // ✅ Pour le PDF dynamique
 let datePlanning=new Date();
 let dLignes=[{d:"",q:1,p:0}]; let dLignesMO=[{d:"",q:1,p:0}];
-let dMemo={client:"",veh:"",immat:"",km:"",motif:"",delai:"",paiement:"",garantie:"",acompte:"",vehicule_id:"",motifs:[],technicien:"",technicien_id:"",notes:""};
+let dMemo={client:"",veh:"",immat:"",km:"",motif:"",delai:"",paiement:"",garantie:"",acompte:"",vehicule_id:"",motifs:[],motifs_obj:{},technicien:"",technicien_id:"",notes:""};
 let fLignes = [{ d: "", q: 1, p: 0 }];
 let fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
-let fMemo = { client:"", veh:"", immat:"", acompte:"", paiement:"", technicien:"", technicien_id:"", motifs:[], notes:"" };
+let fMemo = { client:"", veh:"", immat:"", acompte:"", paiement:"", technicien:"", technicien_id:"", motifs:[], motifs_obj:{}, notes:"" };
 let memoRdvMotifs=[];
 let stockCategories={"Lubrifiants":["Huiles","Liquides"],"Filtres":["Filtre à huile","Filtre à air","Filtre à carburant","Filtre habitacle","Autres"],"Freinage":["Plaquettes","Disques","Mâchoires","Liquide"],"Électricité":["Fusibles","Ampoules","Cosses"],"Entretien":["Nettoyage","Protection","Graisses"],"Pneumatiques":["Valves","Masses"],"Diesel":["Additifs","Nettoyants"]};
 let currentStockCat=""; let currentStockSubCat="";
@@ -6081,6 +6159,14 @@ CA - Dépenses
 <i class="fa-solid fa-credit-card" style="font-size: 22px; color: #a1a1aa; margin-bottom: 8px;"></i>
 <span style="font-size: 11px; font-weight: 700; color: white; text-align: center;">Dépense</span>
 </button>
+<!-- ✅ NOUVEAU BOUTON : RAPPELS AUTO -->
+<button class="card" style="margin: 0; padding: 15px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(245,158,11,.3); background: rgba(245,158,11,.08); height: 90px; transition: all 0.2s;" 
+    onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(245,158,11,0.2)'" 
+    onmouseout="this.style.transform=''; this.style.boxShadow=''" 
+    onclick="ouvrirModalRappelAuto()">
+    <i class="fa-solid fa-bell" style="font-size: 22px; color: #f59e0b; margin-bottom: 8px;"></i>
+    <span style="font-size: 11px; font-weight: 700; color: white; text-align: center;">Rappels auto</span>
+</button>
 </div>
 </div>
 
@@ -6301,6 +6387,8 @@ const caEl = document.getElementById('counter-ca');
 if (caEl) animateCounter(caEl, ca, 1200);
 }, 100);
 }
+
+
 function animateCounter(element,target,duration=1000){
 const startTime=performance.now();
 function update(currentTime){
@@ -10568,74 +10656,98 @@ ${data.vehicules.filter(vv=>vv.client_id===dMemo.client).map(vv=>`<option value=
 
 html += `</div>`; // Fin Ligne 1
 
-// ================= LIGNE 2 : MOTIFS VÉHICULE AMÉLIORÉS (CORRIGÉ) =================
+// ================= LIGNE 2 : MOTIFS DYNAMIQUES (NOUVEAU SYSTÈME) =================
 html += `<div class="devis-v2-section" style="margin-top:5px;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-wrench"></i> Motifs de l'intervention</div>
+<div class="devis-v2-section-title"><i class="fa-solid fa-clipboard-list"></i> Détails de l'intervention</div>
 
-<!-- Sélection de catégorie -->
-<div style="display:flex; gap:10px; margin-bottom:15px;">
-<select id="dv_cat_motif" onchange="changerCategorieMotif()" class="devis-v2-input" style="flex:1;">
-<option value="">-- Choisir une catégorie de motif --</option>
-${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}"><i class="fa-solid ${motifIcons[c]||'fa-wrench'}"></i> ${e(c)}</option>`).join("")}
-</select>
-<button type="button" class="btn btn-primary" style="background:#ff1a1a;padding:0 20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer;" onclick="ajouterMotifDevis()">
-<i class="fa-solid fa-plus"></i> Ajouter
-</button>
+<!-- Conteneur des motifs déjà ajoutés -->
+<div id="dv_motifs_dynamiques_container" style="margin-top:10px;">
+${renderMotifsDynamiques(dMemo.motifs_obj || {}, 'devis')}
 </div>
 
-<!-- ✅ BARRRE DE RECHERCHE RAPIDE (CORRIGÉE - ÉTAIT MANQUANTE) -->
-<div class="dv-motif-search-bar">
-<i class="fa-solid fa-magnifying-glass"></i>
-<input type="text"
-id="dv_motif_search"
-class="dv-motif-search-input"
-placeholder="Rechercher dans TOUS les motifs (vidange, frein, injecteur...)..."
-oninput="filtrerMotifsDevis(this.value)"
-autocomplete="off">
-<span class="dv-motif-search-count" id="dv_motif_search_count">0</span>
-<button type="button" class="dv-motif-search-clear" id="dv_motif_search_clear"
-onclick="document.getElementById('dv_motif_search').value='';changerCategorieMotif()"
-title="Effacer">
-<i class="fa-solid fa-xmark"></i>
-</button>
+<!-- Formulaire d'ajout -->
+<div style="display:flex; gap:10px; margin-top:15px; align-items:flex-end; flex-wrap:wrap;">
+    <div style="flex:1; min-width:200px;">
+        <label class="devis-v2-label" style="margin-bottom:6px;">
+            <i class="fa-solid fa-plus-circle"></i> Type de motif <span class="req">*</span>
+        </label>
+        <select id="dv_motif_type_select" class="devis-v2-input" style="margin-bottom:8px;">
+            <option value="">-- Choisir un type --</option>
+            ${Object.keys(TYPES_MOTIFS).map(type => `
+                <option value="${type}">
+                    ${TYPES_MOTIFS[type].label}
+                </option>
+            `).join('')}
+        </select>
+        <textarea id="dv_motif_valeur_input" class="devis-v2-input" rows="2" 
+            placeholder="Saisissez le détail..." style="resize:none; font-style:normal; min-height:60px;"></textarea>
+    </div>
+    <button type="button" onclick="ajouterMotifDynamique('devis')" 
+        style="background:#ff1a1a; color:#fff; border:none; border-radius:8px; padding:10px 20px; 
+               font-weight:700; cursor:pointer; height:46px; display:flex; align-items:center; gap:8px; white-space:nowrap;">
+        <i class="fa-solid fa-plus"></i> Ajouter
+    </button>
 </div>
 
-<!-- ✅ CONTENEUR POUR LES RÉSULTATS DE RECHERCHE (CORRIGÉ - ÉTAIT MANQUANT) -->
-<div id="dv_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:15px; border:1px solid #333;">
-<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-<i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
-Sélectionnez une catégorie pour voir les motifs disponibles.
-</div>
-</div>
-
-<!-- Motifs sélectionnés avec badges -->
-<div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
-<div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
-<i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
-Motifs sélectionnés (${dMemo.motifs?.length || 0})
-</div>
-<div id="dv_motifs_selectionnes" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px;">
-${dMemo.motifs && dMemo.motifs.length > 0
-? dMemo.motifs.map(m=>{
-let catMotif = "";
-for(let cat in MOTIFS_VEHICULE){
-if(MOTIFS_VEHICULE[cat].includes(m)){
-catMotif = cat;
-break;
-}
-}
-const icon = motifIcons[catMotif] || "fa-wrench";
-return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
-<i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
-<span style="color:#fff; font-weight:600;">${e(m)}</span>
-<i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifDevis('${e(m).replace(/'/g,"\\'")}')"></i>
-</div>`;
-}).join("")
-: `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-<i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
-Aucun motif sélectionné. Ajoutez des motifs ci-dessus.
-</div>`}
-</div>
+<!-- Info : ancien système toujours disponible -->
+<div style="margin-top:15px; padding:10px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:8px;">
+    <div style="font-size:11px; color:#3b82f6; font-weight:700; margin-bottom:8px;">
+        <i class="fa-solid fa-info-circle"></i> Système classique (motifs prédéfinis)
+    </div>
+    <!-- Sélection de catégorie -->
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <select id="dv_cat_motif" onchange="changerCategorieMotif()" class="devis-v2-input" style="flex:1;">
+            <option value="">-- Choisir une catégorie de motif --</option>
+            ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}">${e(c)}</option>`).join("")}
+        </select>
+        <button type="button" class="btn btn-primary" style="background:#ff1a1a;padding:0 20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer;" onclick="ajouterMotifDevis()">
+            <i class="fa-solid fa-plus"></i> Ajouter
+        </button>
+    </div>
+    <!-- Barre de recherche rapide motifs -->
+    <div class="dv-motif-search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="dv_motif_search" class="dv-motif-search-input"
+            placeholder="Rechercher dans TOUS les motifs..." oninput="filtrerMotifsDevis(this.value)" autocomplete="off">
+        <span class="dv-motif-search-count" id="dv_motif_search_count">0</span>
+        <button type="button" class="dv-motif-search-clear" id="dv_motif_search_clear"
+            onclick="document.getElementById('dv_motif_search').value='';changerCategorieMotif()" title="Effacer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <!-- Liste des motifs par catégorie -->
+    <div id="dv_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;">
+        <div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+            <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
+            Sélectionnez une catégorie pour voir les motifs disponibles.
+        </div>
+    </div>
+    <!-- Motifs sélectionnés (ancien système) -->
+    <div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
+        <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
+            Motifs sélectionnés (${dMemo.motifs?.length || 0})
+        </div>
+        <div id="dv_motifs_selectionnes" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px;">
+            ${dMemo.motifs && dMemo.motifs.length > 0
+                ? dMemo.motifs.map(m=>{
+                    let catMotif = "";
+                    for(let cat in MOTIFS_VEHICULE){
+                        if(MOTIFS_VEHICULE[cat].includes(m)){ catMotif = cat; break; }
+                    }
+                    const icon = MOTIF_ICON_MAP[catMotif] || "fa-wrench";
+                    return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
+                        <i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
+                        <span style="color:#fff; font-weight:600;">${e(m)}</span>
+                        <i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifDevis('${e(m).replace(/'/g,"\\'")}')"></i>
+                    </div>`;
+                }).join("")
+                : `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+                    <i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
+                    Aucun motif sélectionné.
+                </div>`}
+        </div>
+    </div>
 </div>
 </div>`;
 
@@ -10774,6 +10886,234 @@ changerCategorieMotif();
 }
 }, 50);
 }
+// ========================================
+// GESTION DES MOTIFS DYNAMIQUES (NOUVEAU SYSTÈME)
+// ========================================
+
+// Types de motifs disponibles
+const TYPES_MOTIFS = {
+    'motif_visite': { label: 'Motif de la visite', icon: 'fa-clipboard-question', color: '#3b82f6' },
+    'constat': { label: 'Constat effectué', icon: 'fa-magnifying-glass', color: '#f59e0b' },
+    'travaux': { label: 'Travaux demandés', icon: 'fa-wrench', color: '#10b981' },
+    'observations': { label: 'Observations', icon: 'fa-comment-dots', color: '#a855f7' },
+    'recommandations': { label: 'Recommandations', icon: 'fa-lightbulb', color: '#ec4899' },
+    'pieces_remplacees': { label: 'Pièces remplacées', icon: 'fa-gear', color: '#06b6d4' }
+};
+
+/**
+ * Rendu des motifs dynamiques existants (pour devis ou facture)
+ * @param {Object} motifsObj - Objet {type: contenu}
+ * @param {string} contexte - 'devis' ou 'facture'
+ */
+function renderMotifsDynamiques(motifsObj, contexte) {
+    if (!motifsObj || Object.keys(motifsObj).length === 0) {
+        return '<div style="color:#a1a1aa; font-size:11px; font-style:italic; padding:10px; text-align:center;">Aucun motif ajouté</div>';
+    }
+    
+    return Object.keys(motifsObj).map(type => {
+        const config = TYPES_MOTIFS[type] || { label: type, icon: 'fa-circle', color: '#666' };
+        const valeur = motifsObj[type];
+        if (!valeur || !valeur.trim()) return '';
+        
+        return `
+            <div style="background:rgba(0,0,0,.3); border:1px solid #333; border-radius:8px; padding:10px; margin-bottom:8px; display:flex; gap:10px; align-items:flex-start;">
+                <div style="flex:1;">
+                    <div style="font-size:11px; font-weight:700; color:${config.color}; margin-bottom:5px; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid ${config.icon}"></i> ${config.label}
+                    </div>
+                    <div style="font-size:12px; color:#fff; line-height:1.4; white-space:pre-wrap;">${e(valeur)}</div>
+                </div>
+                <button type="button" onclick="supprimerMotifDynamique('${type}', '${contexte}')" 
+                    style="background:rgba(229,9,20,.2); border:1px solid #e50914; color:#e50914; 
+                           width:28px; height:28px; border-radius:6px; cursor:pointer; display:flex; 
+                           align-items:center; justify-content:center; flex-shrink:0;">
+                    <i class="fa-solid fa-trash" style="font-size:11px;"></i>
+                </button>
+            </div>
+        `;
+    }).join('');
+}
+
+/**
+ * Ajoute un motif dynamique
+ * @param {string} contexte - 'devis' ou 'facture'
+ */
+function ajouterMotifDynamique(contexte) {
+    const typeSelect = document.getElementById(`${contexte === 'devis' ? 'dv' : 'fc'}_motif_type_select`);
+    const valeurInput = document.getElementById(`${contexte === 'devis' ? 'dv' : 'fc'}_motif_valeur_input`);
+    
+    if (!typeSelect || !valeurInput) {
+        toast("Interface non trouvée.", "error");
+        return;
+    }
+    
+    const motifType = typeSelect.value;
+    const motifValeur = valeurInput.value.trim();
+    
+    if (!motifType) {
+        toast("Veuillez choisir un type de motif.", "error");
+        return;
+    }
+    
+    if (!motifValeur) {
+        toast("Veuillez saisir un détail.", "error");
+        return;
+    }
+    
+    // Initialiser l'objet motifs_obj
+    if (contexte === 'devis') {
+        if (!dMemo.motifs_obj) dMemo.motifs_obj = {};
+        dMemo.motifs_obj[motifType] = motifValeur;
+        
+        // Re-render
+        const container = document.getElementById('dv_motifs_dynamiques_container');
+        if (container) {
+            container.innerHTML = renderMotifsDynamiques(dMemo.motifs_obj, 'devis');
+        }
+    } else {
+        if (!fMemo.motifs_obj) fMemo.motifs_obj = {};
+        fMemo.motifs_obj[motifType] = motifValeur;
+        
+        const container = document.getElementById('fc_motifs_dynamiques_container');
+        if (container) {
+            container.innerHTML = renderMotifsDynamiques(fMemo.motifs_obj, 'facture');
+        }
+    }
+    
+    // Reset inputs
+    typeSelect.value = '';
+    valeurInput.value = '';
+    
+    toast("Motif ajouté !", "success");
+}
+
+/**
+ * Supprime un motif dynamique
+ * @param {string} type - Type de motif à supprimer
+ * @param {string} contexte - 'devis' ou 'facture'
+ */
+function supprimerMotifDynamique(type, contexte) {
+    if (contexte === 'devis') {
+        if (dMemo.motifs_obj) {
+            delete dMemo.motifs_obj[type];
+            const container = document.getElementById('dv_motifs_dynamiques_container');
+            if (container) {
+                container.innerHTML = renderMotifsDynamiques(dMemo.motifs_obj, 'devis');
+            }
+        }
+    } else if (contexte === 'facture') {
+        if (fMemo.motifs_obj) {
+            delete fMemo.motifs_obj[type];
+            const container = document.getElementById('fc_motifs_dynamiques_container');
+            if (container) {
+                container.innerHTML = renderMotifsDynamiques(fMemo.motifs_obj, 'facture');
+            }
+        }
+    }
+    toast("Motif supprimé.", "info");
+}
+
+/**
+ * Formate les motifs pour l'impression (fiche PDF)
+ * @param {Object} motifs - Peut être un objet {type: valeur} ou un tableau/chaîne (ancien format)
+ * @returns {string} HTML formaté
+ */
+function formatMotifsPourImpression(motifs, notes) {
+    // Ancien format : tableau ou chaîne
+    if (Array.isArray(motifs)) {
+        const texte = motifs.join(', ');
+        return `
+            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Motif de la visite</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">${e(texte)}</span>
+            </div>
+            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Constat effectué</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+            </div>
+            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Travaux demandés</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+            </div>
+            <div class="fac-motif-line" style="margin-bottom: 0 !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Observations</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">${e(notes || '—')}</span>
+            </div>
+        `;
+    }
+    
+    // Nouveau format : objet {type: valeur}
+    if (motifs && typeof motifs === 'object' && !Array.isArray(motifs)) {
+        let html = '';
+        const ordre = ['motif_visite', 'constat', 'travaux', 'observations', 'recommandations', 'pieces_remplacees'];
+        
+        ordre.forEach(type => {
+            const valeur = motifs[type];
+            if (valeur && valeur.trim()) {
+                const config = TYPES_MOTIFS[type] || { label: type, icon: 'fa-circle', color: '#666' };
+                html += `
+                    <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                        <span style="width: 180px !important; font-weight: 700; color: #333;">
+                            <i class="fa-solid ${config.icon}" style="color: ${config.color}; margin-right: 5px;"></i>
+                            ${config.label}
+                        </span>
+                        <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">${e(valeur)}</span>
+                    </div>
+                `;
+            }
+        });
+        
+        // Si aucun motif dynamique, afficher les lignes vides
+        if (!html) {
+            html = `
+                <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                    <span style="width: 180px !important; font-weight: 700; color: #333;">Motif de la visite</span>
+                    <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+                </div>
+                <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                    <span style="width: 180px !important; font-weight: 700; color: #333;">Constat effectué</span>
+                    <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+                </div>
+                <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                    <span style="width: 180px !important; font-weight: 700; color: #333;">Travaux demandés</span>
+                    <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+                </div>
+                <div class="fac-motif-line" style="margin-bottom: 0 !important; font-size: 11px !important;">
+                    <span style="width: 180px !important; font-weight: 700; color: #333;">Observations</span>
+                    <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">${e(notes || '—')}</span>
+                </div>
+            `;
+        }
+        
+        return html;
+    }
+    
+    // Format chaîne simple (très ancien)
+    const texte = String(motifs || '');
+    if (texte.trim()) {
+        return `
+            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Motif de la visite</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">${e(texte)}</span>
+            </div>
+            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Constat effectué</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+            </div>
+            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Travaux demandés</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">—</span>
+            </div>
+            <div class="fac-motif-line" style="margin-bottom: 0 !important; font-size: 11px !important;">
+                <span style="width: 180px !important; font-weight: 700; color: #333;">Observations</span>
+                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">${e(notes || '—')}</span>
+            </div>
+        `;
+    }
+    
+    return '<div style="text-align:center; color:#999; font-size:11px; padding:10px;">Aucun motif renseigné</div>';
+}
+
 // ========================================
 // RECHERCHE CLIENT DEVIS (AUTOCOMPLETE)
 // ========================================
@@ -10932,111 +11272,122 @@ if(el) el.value = dLignes[i].q;
 updateDevisTotals();
 }
 async function sauvegarderDevisDepuisModal(isBrouillon = false){
-const cid = $("dv_client").value;
-if(!cid){ toast("Veuillez choisir un client.", "error"); return; }
-if(!dMemo.motifs || dMemo.motifs.length === 0){ toast("Veuillez ajouter au moins un motif.", "error"); return; }
-if(!dMemo.immat){ toast("Veuillez sélectionner un véhicule.", "error"); return; }
-const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
-const lignesPieces = dLignes.filter(l => (l.d || "").trim()).map(l => ({ d: l.d, q: parseFloat(l.q) || 1, p: parseFloat(l.p) || 0, stock_id: l.stock_id || null }));
-const valMO = parseFloat(dLignesMO[0]?.p) || 0;
-const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO }] : [];
-const lignes = [...lignesPieces.map(l => ({ ...l, t: "Pièce" })), ...lignesMO.map(l => ({ ...l, t: "Main d'œuvre" }))];
-const ht = devisTotHT();
-const tv = +(data.params.tva_taux || 18);
-const tva = ht * tv / 100;
-const ttc = ht + tva;
-let techIdToSave = null;
-if(dMemo.technicien_id && typeof dMemo.technicien_id === 'string'){
-const ids = dMemo.technicien_id.split(',').filter(id => id.trim() !== '');
-if(ids.length > 0) techIdToSave = ids[0].trim();
-} else {
-techIdToSave = dMemo.technicien_id || null;
-}
-const payload = {
-client_id: cid,
-client_nom: clientNom,
-vehicule: dMemo.veh,
-immat: dMemo.immat,
-kilometrage: +dMemo.km || 0,
-motif: dMemo.motifs.join(", "),
-motifs: dMemo.motifs,
-paiement: ($("dv_paiement")?.value) || "Espèces",
-garantie: ($("dv_garantie")?.value.trim()) || "Aucune",
-acompte: parseFloat(dMemo.acompte) || 0,
-lignes,
-total_ht: ht,
-tva,
-total_ttc: ttc,
-technicien: dMemo.technicien || "",
-technicien_id: techIdToSave,
-notes: $("dv_notes")?.value || ""
-};
-try{
-if(editDevisId){
-payload.statut = isBrouillon ? "Brouillon" : "Validé";
-const { error } = await supa.from("devis").update(payload).eq("id", editDevisId);
-if(error) throw error;
-await jlog("Modification devis", "ID: " + editDevisId, "Montant: " + f(ttc));
-toast("Devis modifié !");
-}else{
-const { data: tous } = await supa.from("devis").select("numero").order("numero", { ascending: false }).limit(1);
-let num = 1;
-if(tous && tous.length > 0){
-const p = tous[0].numero.split("-");
-if(p.length === 3) num = parseInt(p[2]) + 1;
-}
-const numero = "DEV-" + new Date().getFullYear() + "-" + String(num).padStart(4, "0");
-payload.numero = numero;
-payload.statut = isBrouillon ? "Brouillon" : "Validé";
-payload.created_by = session.user.id;
-const { error } = await supa.from("devis").insert(payload);
-if(error) throw error;
-await jlog("Création devis", numero, "Montant: " + f(ttc));
-toast("Devis enregistré !");
-}
-document.getElementById('modal-devis').remove();
-editDevisId = null;
-dLignes = [{d:"", q:1, p:0}];
-dLignesMO = [{d:"Main d'œuvre", q:1, p:0}];
-dMemo = { client:"", veh:"", immat:"", km:"", motif:"", delai:"", paiement:"", garantie:"", acompte:"", vehicule_id:"", motifs:[], technicien:"", technicien_id:"", notes:"" };
-await loadAllData();
-}catch(err){
-console.error("Erreur sauvegarde devis:", err);
-toast("Erreur : " + err.message, "error");
-}
+    const cid = $("dv_client").value;
+    if(!cid){ toast("Veuillez choisir un client.", "error"); return; }
+    if(!dMemo.motifs || dMemo.motifs.length === 0){ toast("Veuillez ajouter au moins un motif.", "error"); return; }
+    if(!dMemo.immat){ toast("Veuillez sélectionner un véhicule.", "error"); return; }
+    
+    const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
+    const lignesPieces = dLignes.filter(l => (l.d || "").trim()).map(l => ({ d: l.d, q: parseFloat(l.q) || 1, p: parseFloat(l.p) || 0, stock_id: l.stock_id || null }));
+    const valMO = parseFloat(dLignesMO[0]?.p) || 0;
+    const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO }] : [];
+    const lignes = [...lignesPieces.map(l => ({ ...l, t: "Pièce" })), ...lignesMO.map(l => ({ ...l, t: "Main d'œuvre" }))];
+    const ht = devisTotHT();
+    const tv = +(data.params.tva_taux || 18);
+    const tva = ht * tv / 100;
+    const ttc = ht + tva;
+    
+    let techIdToSave = null;
+    if(dMemo.technicien_id && typeof dMemo.technicien_id === 'string'){
+        const ids = dMemo.technicien_id.split(',').filter(id => id.trim() !== '');
+        if(ids.length > 0) techIdToSave = ids[0].trim();
+    } else {
+        techIdToSave = dMemo.technicien_id || null;
+    }
+    
+    const payload = {
+        client_id: cid,
+        client_nom: clientNom,
+        vehicule: dMemo.veh,
+        immat: dMemo.immat,
+        kilometrage: +dMemo.km || 0,
+        motif: dMemo.motifs.join(", "),
+        motifs: dMemo.motifs,
+        motifs_obj: dMemo.motifs_obj || {}, // ✅ NOUVEAU : sauvegarde des motifs structurés
+        paiement: ($("dv_paiement")?.value) || "Espèces",
+        garantie: ($("dv_garantie")?.value.trim()) || "Aucune",
+        acompte: parseFloat(dMemo.acompte) || 0,
+        lignes,
+        total_ht: ht,
+        tva,
+        total_ttc: ttc,
+        technicien: dMemo.technicien || "",
+        technicien_id: techIdToSave,
+        notes: $("dv_notes")?.value || ""
+    };
+    
+    try{
+        if(editDevisId){
+            payload.statut = isBrouillon ? "Brouillon" : "Validé";
+            const { error } = await supa.from("devis").update(payload).eq("id", editDevisId);
+            if(error) throw error;
+            await jlog("Modification devis", "ID: " + editDevisId, "Montant: " + f(ttc));
+            toast("Devis modifié !");
+        }else{
+            const { data: tous } = await supa.from("devis").select("numero").order("numero", { ascending: false }).limit(1);
+            let num = 1;
+            if(tous && tous.length > 0){
+                const p = tous[0].numero.split("-");
+                if(p.length === 3) num = parseInt(p[2]) + 1;
+            }
+            const numero = "DEV-" + new Date().getFullYear() + "-" + String(num).padStart(4, "0");
+            payload.numero = numero;
+            payload.statut = isBrouillon ? "Brouillon" : "Validé";
+            payload.created_by = session.user.id;
+            const { error } = await supa.from("devis").insert(payload);
+            if(error) throw error;
+            await jlog("Création devis", numero, "Montant: " + f(ttc));
+            toast("Devis enregistré !");
+        }
+        document.getElementById('modal-devis').remove();
+        editDevisId = null;
+        dLignes = [{d:"", q:1, p:0}];
+        dLignesMO = [{d:"Main d'œuvre", q:1, p:0}];
+        // ✅ NOUVEAU : réinitialisation complète avec motifs_obj
+        dMemo = { 
+            client:"", veh:"", immat:"", km:"", motif:"", delai:"", paiement:"", 
+            garantie:"", acompte:"", vehicule_id:"", motifs:[], motifs_obj:{}, 
+            technicien:"", technicien_id:"", notes:"" 
+        };
+        await loadAllData();
+    }catch(err){
+        console.error("Erreur sauvegarde devis:", err);
+        toast("Erreur : " + err.message, "error");
+    }
 }
 function editDevis(id){
-const d = data.devis.find(x => x.id === id);
-if(!d) return;
-editDevisId = id;
-dMemo = {
-client: d.client_id || "",
-veh: d.vehicule || "",
-immat: d.immat || "",
-km: d.kilometrage || "",
-motif: d.motif || "",
-delai: d.delai || "",
-paiement: d.paiement || "",
-garantie: d.garantie || "",
-acompte: d.acompte || "",
-vehicule_id: "",
-motifs: d.motifs || (d.motif ? d.motif.split(',').map(m => m.trim()).filter(m => m) : []),
-technicien: d.technicien || "",
-technicien_id: d.technicien_id || "",
-notes: d.notes || ""
-};
-dLignes = []; dLignesMO = [];
-if(d.lignes && d.lignes.length){
-d.lignes.forEach(l => {
-if(l.t === "Main d'œuvre") dLignesMO.push({ d: l.d || "Main d'œuvre", q: 1, p: parseFloat(l.p) || 0 });
-else dLignes.push({ d: l.d || "", q: l.q || 1, p: parseFloat(l.p) || 0, stock_id: l.stock_id || null });
-});
-}
-if(dLignes.length === 0)   dLignes   = [{d:"", q:1, p:0}];
-if(dLignesMO.length === 0) dLignesMO = [{d:"Main d'œuvre", q:1, p:0}];
-const v = data.vehicules.find(x => x.immat === d.immat && x.client_id === d.client_id);
-if(v) dMemo.vehicule_id = v.id;
-render();
+    const d = data.devis.find(x => x.id === id);
+    if(!d) return;
+    editDevisId = id;
+    dMemo = {
+        client: d.client_id || "",
+        veh: d.vehicule || "",
+        immat: d.immat || "",
+        km: d.kilometrage || "",
+        motif: d.motif || "",
+        delai: d.delai || "",
+        paiement: d.paiement || "",
+        garantie: d.garantie || "",
+        acompte: d.acompte || "",
+        vehicule_id: "",
+        motifs: d.motifs || (d.motif ? d.motif.split(',').map(m => m.trim()).filter(m => m) : []),
+        motifs_obj: d.motifs_obj || {}, // ✅ NOUVEAU : chargement des motifs structurés
+        technicien: d.technicien || "",
+        technicien_id: d.technicien_id || "",
+        notes: d.notes || ""
+    };
+    dLignes = []; dLignesMO = [];
+    if(d.lignes && d.lignes.length){
+        d.lignes.forEach(l => {
+            if(l.t === "Main d'œuvre") dLignesMO.push({ d: l.d || "Main d'œuvre", q: 1, p: parseFloat(l.p) || 0 });
+            else dLignes.push({ d: l.d || "", q: l.q || 1, p: parseFloat(l.p) || 0, stock_id: l.stock_id || null });
+        });
+    }
+    if(dLignes.length === 0)   dLignes   = [{d:"", q:1, p:0}];
+    if(dLignesMO.length === 0) dLignesMO = [{d:"Main d'œuvre", q:1, p:0}];
+    const v = data.vehicules.find(x => x.immat === d.immat && x.client_id === d.client_id);
+    if(v) dMemo.vehicule_id = v.id;
+    render();
 }
 
 function renderDevis(A){
@@ -11905,74 +12256,94 @@ style="background:${isSelected?m.bg:'rgba(0,0,0,.3)'}; border:1px solid ${isSele
 </div>
 </div>`;
 
-// ================= LIGNE 3 : MOTIFS VÉHICULE AMÉLIORÉS =================
+// ================= LIGNE 3 : MOTIFS DYNAMIQUES (NOUVEAU SYSTÈME) =================
 html += `<div class="devis-v2-section" style="margin-top:5px;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-wrench"></i> Motifs de l'intervention</div>
+<div class="devis-v2-section-title"><i class="fa-solid fa-clipboard-list"></i> Détails de l'intervention</div>
 
-<!-- Sélection de catégorie -->
-<div style="display:flex; gap:10px; margin-bottom:15px;">
-<select id="fc_cat_motif" onchange="changerCategorieMotifFacture()" class="devis-v2-input" style="flex:1;">
-<option value="">-- Choisir une catégorie de motif --</option>
-${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}"><i class="fa-solid ${motifIcons[c]||'fa-wrench'}"></i> ${e(c)}</option>`).join("")}
-</select>
-<button type="button" class="btn btn-primary" style="background:#ff1a1a;padding:0 20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer;" onclick="ajouterMotifFacture()">
-<i class="fa-solid fa-plus"></i> Ajouter
-</button>
+<!-- Conteneur des motifs déjà ajoutés -->
+<div id="fc_motifs_dynamiques_container" style="margin-top:10px;">
+${renderMotifsDynamiques(fMemo.motifs_obj || {}, 'facture')}
 </div>
 
-<!-- Barre de recherche rapide motifs (globale) -->
-<div class="dv-motif-search-bar">
-  <i class="fa-solid fa-magnifying-glass"></i>
-  <input type="text"
-         id="fc_motif_search"
-         class="dv-motif-search-input"
-         placeholder="Rechercher dans TOUS les motifs (vidange, frein, injecteur...)..."
-         oninput="filtrerMotifsFacture(this.value)"
-         autocomplete="off">
-  <span class="dv-motif-search-count" id="fc_motif_search_count">0</span>
-  <button type="button" class="dv-motif-search-clear" id="fc_motif_search_clear"
-          onclick="document.getElementById('fc_motif_search').value='';changerCategorieMotifFacture()"
-          title="Effacer">
-    <i class="fa-solid fa-xmark"></i>
-  </button>
+<!-- Formulaire d'ajout -->
+<div style="display:flex; gap:10px; margin-top:15px; align-items:flex-end; flex-wrap:wrap;">
+    <div style="flex:1; min-width:200px;">
+        <label class="devis-v2-label" style="margin-bottom:6px;">
+            <i class="fa-solid fa-plus-circle"></i> Type de motif <span class="req">*</span>
+        </label>
+        <select id="fc_motif_type_select" class="devis-v2-input" style="margin-bottom:8px;">
+            <option value="">-- Choisir un type --</option>
+            ${Object.keys(TYPES_MOTIFS).map(type => `
+                <option value="${type}">
+                    ${TYPES_MOTIFS[type].label}
+                </option>
+            `).join('')}
+        </select>
+        <textarea id="fc_motif_valeur_input" class="devis-v2-input" rows="2" 
+            placeholder="Saisissez le détail..." style="resize:none; font-style:normal; min-height:60px;"></textarea>
+    </div>
+    <button type="button" onclick="ajouterMotifDynamique('facture')" 
+        style="background:#ff1a1a; color:#fff; border:none; border-radius:8px; padding:10px 20px; 
+               font-weight:700; cursor:pointer; height:46px; display:flex; align-items:center; gap:8px; white-space:nowrap;">
+        <i class="fa-solid fa-plus"></i> Ajouter
+    </button>
 </div>
 
-<!-- Liste des motifs par catégorie (checkboxes) -->
-<div id="fc_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:15px; border:1px solid #333;">
-<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-<i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
-Sélectionnez une catégorie pour voir les motifs disponibles.
-</div>
-</div>
-
-<!-- Motifs sélectionnés avec badges -->
-<div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
-<div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
-<i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
-Motifs sélectionnés (${fMemo.motifs?.length || 0})
-</div>
-<div id="fc_motifs_selectionnes" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px;">
-${fMemo.motifs && fMemo.motifs.length > 0
-? fMemo.motifs.map(m=>{
-let catMotif = "";
-for(let cat in MOTIFS_VEHICULE){
-if(MOTIFS_VEHICULE[cat].includes(m)){
-catMotif = cat;
-break;
-}
-}
-const icon = motifIcons[catMotif] || "fa-wrench";
-return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
-<i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
-<span style="color:#fff; font-weight:600;">${e(m)}</span>
-<i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifFacture('${e(m).replace(/'/g,"\\'")}')"></i>
-</div>`;
-}).join("")
-: `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-<i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
-Aucun motif sélectionné. Ajoutez des motifs ci-dessus.
-</div>`}
-</div>
+<!-- Info : ancien système toujours disponible -->
+<div style="margin-top:15px; padding:10px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:8px;">
+    <div style="font-size:11px; color:#3b82f6; font-weight:700; margin-bottom:8px;">
+        <i class="fa-solid fa-info-circle"></i> Système classique (motifs prédéfinis)
+    </div>
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <select id="fc_cat_motif" onchange="changerCategorieMotifFacture()" class="devis-v2-input" style="flex:1;">
+            <option value="">-- Choisir une catégorie de motif --</option>
+            ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}">${e(c)}</option>`).join("")}
+        </select>
+        <button type="button" class="btn btn-primary" style="background:#ff1a1a;padding:0 20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer;" onclick="ajouterMotifFacture()">
+            <i class="fa-solid fa-plus"></i> Ajouter
+        </button>
+    </div>
+    <div class="dv-motif-search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="fc_motif_search" class="dv-motif-search-input"
+            placeholder="Rechercher dans TOUS les motifs..." oninput="filtrerMotifsFacture(this.value)" autocomplete="off">
+        <span class="dv-motif-search-count" id="fc_motif_search_count">0</span>
+        <button type="button" class="dv-motif-search-clear" id="fc_motif_search_clear"
+            onclick="document.getElementById('fc_motif_search').value='';changerCategorieMotifFacture()" title="Effacer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div id="fc_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;">
+        <div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+            <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
+            Sélectionnez une catégorie pour voir les motifs disponibles.
+        </div>
+    </div>
+    <div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
+        <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
+            Motifs sélectionnés (${fMemo.motifs?.length || 0})
+        </div>
+        <div id="fc_motifs_selectionnes" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px;">
+            ${fMemo.motifs && fMemo.motifs.length > 0
+                ? fMemo.motifs.map(m=>{
+                    let catMotif = "";
+                    for(let cat in MOTIFS_VEHICULE){
+                        if(MOTIFS_VEHICULE[cat].includes(m)){ catMotif = cat; break; }
+                    }
+                    const icon = MOTIF_ICON_MAP[catMotif] || "fa-wrench";
+                    return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
+                        <i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
+                        <span style="color:#fff; font-weight:600;">${e(m)}</span>
+                        <i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifFacture('${e(m).replace(/'/g,"\\'")}')"></i>
+                    </div>`;
+                }).join("")
+                : `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+                    <i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
+                    Aucun motif sélectionné.
+                </div>`}
+        </div>
+    </div>
 </div>
 </div>`;
 
@@ -12180,8 +12551,6 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
         // ==========================================
         // 1. RÉCUPÉRATION ET VALIDATION DES DONNÉES
         // ==========================================
-        
-        // ✅ CORRECTION : On priorise fMemo.client, avec un fallback sur le select caché
         const cid = fMemo.client || document.getElementById("fc_client")?.value;
         if (!cid) {
             toast("❌ Veuillez choisir un client.", "error");
@@ -12194,44 +12563,35 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
             return;
         }
 
-        // ✅ CORRECTION MAJEURE : On lit le mode de paiement depuis fMemo.paiement 
-        // (mis à jour par les cartes cliquables dans l'UI), avec un fallback sécurisé.
         const paiement = fMemo.paiement || document.getElementById("fc_paiement")?.value || "";
         if (!paiement && !isBrouillon) {
             toast("❌ Veuillez choisir un mode de paiement.", "error");
             return;
         }
 
-        // Récupération des autres champs
         const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
         const acompteVal = document.getElementById("fc_acompte")?.value;
         const acompte = +(acompteVal ? acompteVal.replace(/\s/g, '') : 0) || 0;
         const notes = document.getElementById("fc_notes")?.value || "";
-        
-        // Conversion de la date JJ/MM/AAAA en AAAA-MM-JJ pour Supabase
+
         const dateEmissionInput = document.getElementById("fc_date_emission")?.value;
         const date_emission = dateEmissionInput ? dateEmissionInput.split('/').reverse().join('-') : new Date().toISOString().slice(0, 10);
 
         // ==========================================
         // 2. TRAITEMENT DES LIGNES (PIÈCES & MO)
         // ==========================================
-        
-        // On filtre les lignes vides pour éviter d'enregistrer des lignes inutiles
         const lignes = fLignes.filter(l => l.d && l.d.trim() !== "");
 
-        // ✅ CORRECTION : On s'assure de récupérer la dernière valeur saisie dans l'input MO 
-        // au cas où l'utilisateur n'aurait pas déclenché de re-render avant de cliquer sur "Enregistrer"
         const inputMO = document.getElementById('fc_mo_unique');
         if (inputMO) {
             const cleanMO = String(inputMO.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
             if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
             fLignesMO[0].p = +cleanMO || 0;
         }
-        
+
         const valMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
         const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO, t: "Main d'œuvre" }] : [];
 
-        // Assemblage final des lignes avec leur type
         const toutesLesLignes = [
             ...lignes.map(l => ({ ...l, t: "Pièce" })),
             ...lignesMO
@@ -12246,11 +12606,10 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
         const tva = ht * tv / 100;
         const ttc = ht + tva;
 
-        // Gestion des techniciens (peut être une liste séparée par des virgules)
         let techIdToSave = null;
         if (fMemo.technicien_id && typeof fMemo.technicien_id === 'string') {
             const ids = fMemo.technicien_id.split(',').filter(id => id.trim() !== '');
-            if (ids.length > 0) techIdToSave = ids[0].trim(); 
+            if (ids.length > 0) techIdToSave = ids[0].trim();
         } else {
             techIdToSave = fMemo.technicien_id || null;
         }
@@ -12268,11 +12627,12 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
             tva: tva,
             total_ttc: ttc,
             acompte: acompte,
-            paiement: paiement, // ✅ Utilise maintenant la variable corrigée
+            paiement: paiement,
             technicien: fMemo.technicien || "",
             technicien_id: techIdToSave,
             motif: fMemo.motifs && fMemo.motifs.length > 0 ? fMemo.motifs.join(", ") : "",
             motifs: fMemo.motifs || [],
+            motifs_obj: fMemo.motifs_obj || {}, // ✅ NOUVEAU : motifs structurés
             notes: notes,
             date_emission: date_emission
         };
@@ -12281,15 +12641,11 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
         // 5. EXÉCUTION DE LA REQUÊTE
         // ==========================================
         if (editFactureId) {
-            // --- MODIFICATION D'UNE FACTURE EXISTANTE ---
             const { error } = await supa.from("factures").update(dataToSave).eq("id", editFactureId);
             if (error) throw error;
             await jlog("Modification facture", "ID: " + editFactureId, "Montant: " + f(ttc));
             toast("✅ Facture modifiée avec succès !");
-            
         } else {
-            // --- CRÉATION D'UNE NOUVELLE FACTURE ---
-            // Génération automatique du numéro de facture
             const { data: toutes } = await supa.from("factures").select("numero").order("numero", { ascending: false }).limit(1);
             let num = 1;
             if (toutes && toutes.length > 0) {
@@ -12305,9 +12661,7 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
             const { data: newFact, error } = await supa.from("factures").insert(dataToSave).select().single();
             if (error) throw error;
 
-            // Gestion automatique des paiements et du stock si ce n'est pas un brouillon
             if (!isBrouillon) {
-                // a) Enregistrement de l'acompte comme premier paiement si > 0
                 if (acompte > 0) {
                     await supa.from("paiements").insert({
                         facture_id: newFact.id,
@@ -12316,8 +12670,7 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
                         mode: paiement,
                         created_by: session.user.id
                     });
-                    
-                    // Mise à jour du statut si l'acompte couvre le total
+
                     if (acompte >= ttc) {
                         await supa.from("factures").update({ statut: "Payé" }).eq("id", newFact.id);
                     } else {
@@ -12325,7 +12678,6 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
                     }
                 }
 
-                // b) Décrémentation du stock pour les pièces vendues
                 for (const ligne of lignes) {
                     if (ligne.stock_id) {
                         const art = data.stock.find(s => s.id === ligne.stock_id);
@@ -12348,9 +12700,9 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
         editFactureId = null;
         fLignes = [{ d: "", q: 1, p: 0 }];
         fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
-        fMemo = { 
-            client: "", veh: "", immat: "", acompte: "", paiement: "", 
-            technicien: "", technicien_id: "", motifs: [], notes: "", date_emission: "" 
+        fMemo = {
+            client: "", veh: "", immat: "", acompte: "", paiement: "",
+            technicien: "", technicien_id: "", motifs: [], motifs_obj: {}, notes: "", date_emission: ""
         };
 
         await loadAllData();
@@ -12361,23 +12713,72 @@ async function sauvegarderFactureDepuisModal(isBrouillon = false) {
     }
 }
 function editFacture(id){
-const fa=data.factures.find(x=>x.id===id);
-if(!fa) return;
-if(fa.statut==="Payé"){toast("Facture payée, non modifiable.","error");return;}
-editFactureId=id;
-fMemo={client:fa.client_id||"",veh:fa.vehicule||"",immat:fa.immat||"",acompte:fa.acompte||"",paiement:fa.paiement||"",technicien:fa.technicien||"",technicien_id:fa.technicien_id||"",motifs:fa.motifs||[],notes:fa.notes||""};
-fLignes=[];fLignesMO=[];
-if(fa.lignes&&fa.lignes.length){fa.lignes.forEach(l=>{
-if(fLignesMO.length > 1){
-const totalMO = fLignesMO.reduce((a,x)=>a+(+x.p||0), 0);
-fLignesMO = [{ d: "Main d'œuvre", q: 1, p: totalMO }];
-if(fLignes.length===0) fLignes=[{d:"",q:1,p:0}];
-if(fLignesMO.length===0) fLignesMO=[{d:"",q:1,p:0}];
-}
-});}
-if(fLignes.length===0) fLignes=[{d:"",q:1,p:0}];
-if(fLignesMO.length===0) fLignesMO=[{d:"",q:1,p:0}];
-ouvrirModalFacture(id);
+    const fa = data.factures.find(x => x.id === id);
+    if(!fa) return;
+    if(fa.statut === "Payé"){ toast("Facture payée, non modifiable.", "error"); return; }
+    
+    editFactureId = id;
+    
+    // ✅ Initialisation complète de fMemo avec motifs_obj
+    fMemo = {
+        client: fa.client_id || "",
+        veh: fa.vehicule || "",
+        immat: fa.immat || "",
+        acompte: fa.acompte || "",
+        paiement: fa.paiement || "",
+        technicien: fa.technicien || "",
+        technicien_id: fa.technicien_id || "",
+        motifs: fa.motifs || (fa.motif ? fa.motif.split(',').map(m => m.trim()).filter(m => m) : []),
+        motifs_obj: fa.motifs_obj || {}, // ✅ NOUVEAU
+        notes: fa.notes || "",
+        date_emission: fa.date_emission || ""
+    };
+    
+    // ✅ Réinitialisation des lignes
+    fLignes = [];
+    fLignesMO = [];
+    
+    // ✅ Traitement correct des lignes
+    if(fa.lignes && fa.lignes.length){
+        fa.lignes.forEach(l => {
+            const typeLigne = (l.t || '').toLowerCase();
+            
+            // Si c'est une main d'œuvre
+            if(typeLigne.includes("main d'œuvre") || typeLigne === "mo") {
+                fLignesMO.push({
+                    d: l.d || "Main d'œuvre",
+                    q: 1,
+                    p: parseFloat(l.p) || 0
+                });
+            }
+            // Sinon c'est une pièce
+            else {
+                fLignes.push({
+                    d: l.d || "",
+                    q: l.q || 1,
+                    p: parseFloat(l.p) || 0,
+                    stock_id: l.stock_id || null
+                });
+            }
+        });
+    }
+    
+    // ✅ Fusionner plusieurs lignes MO en une seule
+    if(fLignesMO.length > 1){
+        const totalMO = fLignesMO.reduce((a, x) => a + (+x.p || 0), 0);
+        fLignesMO = [{ d: "Main d'œuvre", q: 1, p: totalMO }];
+    }
+    
+    // ✅ Valeurs par défaut si vide
+    if(fLignes.length === 0) fLignes = [{d:"", q:1, p:0}];
+    if(fLignesMO.length === 0) fLignesMO = [{d:"Main d'œuvre", q:1, p:0}];
+    
+    // ✅ Trouver le véhicule_id
+    const v = data.vehicules.find(x => x.immat === fa.immat && x.client_id === fa.client_id);
+    if(v) fMemo.vehicule_id = v.id;
+    
+    // ✅ Ouvrir la modale
+    ouvrirModalFacture(id);
 }
 
 function renderFactures(A){
@@ -12636,6 +13037,11 @@ ${enRetard?`<div style="font-size:10px;color:var(--r);margin-top:2px;"><i class=
 ${!estPayee?`<button class="btn btn-icon btn-secondary" style="color:var(--ok)" onclick="ouvrirModalPaiement('${fa.id}')" title="Encaisser"><i class="fa-solid fa-money-bill"></i></button>`:""}
 <button class="btn btn-icon btn-secondary" onclick="printFacture('${fa.id}')" title="Imprimer"><i class="fa-solid fa-print"></i></button>
 <button class="btn btn-icon btn-secondary" style="color:#25D366" onclick="envoyerWhatsAppFacture('${fa.id}')" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+${fa.statut === 'Payé' ? `
+    <button class="btn btn-icon btn-secondary" style="color:#f59e0b; border:1px solid #f59e0b" onclick="envoyerRappelEntretien('${fa.id}')" title="Rappel d'entretien">
+        <i class="fa-solid fa-bell"></i>
+    </button>
+` : ''}
 ${peutEditer&&!estPayee?`<button class="btn btn-icon btn-secondary" style="color:var(--blue)" onclick="editFacture('${fa.id}')" title="Modifier"><i class="fa-solid fa-pen"></i></button>`:""}
 ${profil.role==='PDG'?`<button class="btn btn-icon btn-danger" onclick="deleteFacture('${fa.id}')" title="Supprimer"><i class="fa-solid fa-trash"></i></button>`:""}
 </div></td>
@@ -12750,6 +13156,458 @@ return `${ctx.label}: ${f(ctx.raw)} (${pct}%)`;
 },150);
 
 setTimeout(restaurerFocus,10);
+}
+
+function envoyerRappelEntretien(factureId) {
+    const fa = data.factures.find(f => f.id === factureId);
+    if (!fa) return;
+
+    const client = data.clients.find(c => c.id === fa.client_id);
+    if (!client || !client.tel) {
+        toast("Numéro de téléphone du client introuvable.", "error");
+        return;
+    }
+
+    let tel = client.tel.replace(/[^0-9+]/g, '');
+    
+    if (!tel.startsWith('+') && !tel.startsWith('00')) {
+        tel = '+224' + tel; // Modifiez l'indicatif pays si nécessaire (ex: +225 pour la Côte d'Ivoire)
+    } else if (tel.startsWith('00')) {
+        tel = '+' + tel.substring(2);
+    }
+
+    const dateFacture = new Date(fa.date_emission).toLocaleDateString('fr-FR');
+    
+    const message = `Bonjour ${client.nom} ${client.prenom || ''},\n\n` +
+        `C'est l'équipe de Speed Garage Pro ! 🚗\n` +
+        `Votre dernière visite remonte au ${dateFacture} pour votre véhicule ${fa.vehicule} (${fa.immat}).\n\n` +
+        `Il est peut-être temps de prévoir votre entretien périodique ou votre prochaine visite.\n` +
+        `Répondez à ce message pour prendre rendez-vous !\n\n` +
+        `À bientôt !`;
+
+    const urlWhatsApp = `https://wa.me/${tel.replace('+', '')}?text=${encodeURIComponent(message)}`;
+    window.open(urlWhatsApp, '_blank');
+}
+// ========================================
+// RAPPEL AUTOMATIQUE D'ENTRETIEN — VERSION CORRIGÉE
+// ========================================
+
+/**
+ * Récupère la liste des clients à rappeler selon un délai donné.
+ * Exclut les clients déjà rappelés dans les 30 derniers jours.
+ * @param {number} delaiMois - Nombre de mois depuis la dernière visite
+ * @returns {Array} Liste des clients à rappeler
+ */
+function getClientsARappeler(delaiMois = 6) {
+    const dateLimite = new Date();
+    dateLimite.setMonth(dateLimite.getMonth() - delaiMois);
+    const dateLimiteStr = dateLimite.toISOString().slice(0, 10);
+
+    // Clients déjà rappelés dans les 30 derniers jours → à exclure
+    const rappelsRecents = new Set(
+        (data.rappels || [])
+            .filter(r => {
+                if (!r.envoye_le) return false;
+                const jours = Math.floor((new Date() - new Date(r.envoye_le)) / 86400000);
+                return jours < 30;
+            })
+            .map(r => r.client_id)
+    );
+
+    const clientsARappeler = [];
+    const clientsVus = new Set();
+
+    data.factures
+        .filter(fa => fa.statut === "Payé" && fa.date_emission && fa.date_emission < dateLimiteStr)
+        .sort((a, b) => (b.date_emission || "").localeCompare(a.date_emission || ""))
+        .forEach(fa => {
+            if (!clientsVus.has(fa.client_id) && !rappelsRecents.has(fa.client_id)) {
+                clientsVus.add(fa.client_id);
+                const client = data.clients.find(c => c.id === fa.client_id);
+                if (client && client.tel) {
+                    const vehicule = data.vehicules.find(v => v.immat === fa.immat);
+                    const joursDepuis = Math.floor((new Date() - new Date(fa.date_emission)) / 86400000);
+                    clientsARappeler.push({
+                        client,
+                        facture: fa,
+                        vehicule,
+                        joursDepuis,
+                        dateDerniereVisite: fa.date_emission
+                    });
+                }
+            }
+        });
+
+    return clientsARappeler;
+}
+
+/**
+ * Génère le message de rappel selon le type.
+ * @param {Object} client
+ * @param {Object} vehicule
+ * @param {Object} facture
+ * @param {string} type - 'entretien' | 'vidange' | 'climatisation' | 'general'
+ * @returns {string}
+ */
+function genererMessageRappelAuto(client, vehicule, facture, type) {
+    const telGarage = data.params?.tel || '+224 613 81 63 81';
+    const nomGarage = data.params?.nom_entreprise || 'Speed Garage Pro';
+    const vehLabel = `${vehicule?.marque || ''} ${vehicule?.modele || ''}`.trim();
+    const dateFr = new Date(facture.date_emission).toLocaleDateString('fr-FR');
+    const jours = Math.floor((new Date() - new Date(facture.date_emission)) / 86400000);
+
+    const messages = {
+        entretien: `Bonjour ${client.nom},
+
+🔔 *RAPPEL D'ENTRETIEN* - ${nomGarage}
+
+Votre véhicule *${vehLabel}* (${facture.immat || '—'}) n'a pas été révisé depuis le *${dateFr}*.
+
+🛠️ Il est temps de prévoir :
+✅ Vidange et filtration
+✅ Contrôle des freins
+✅ Vérification des niveaux
+✅ Diagnostic complet
+
+📞 Contactez-nous pour prendre rendez-vous :
+${telGarage}
+
+Cordialement,
+${nomGarage}`,
+
+        vidange: `Bonjour ${client.nom},
+
+🛢️ *RAPPEL VIDANGE* - ${nomGarage}
+
+Votre *${vehLabel}* (${facture.immat || '—'}) nécessite une vidange.
+
+Dernière vidange : ${dateFr}
+
+⚠️ Une vidange régulière prolonge la durée de vie de votre moteur.
+
+📞 Prenez rendez-vous :
+${telGarage}
+
+${nomGarage}`,
+
+        climatisation: `Bonjour ${client.nom},
+
+❄️ *RAPPEL CLIMATISATION* - ${nomGarage}
+
+Avec la saison chaude qui approche, faites vérifier la climatisation de votre *${vehLabel}* (${facture.immat || '—'}).
+
+✅ Recharge de gaz
+✅ Désinfection du circuit
+✅ Contrôle du compresseur
+
+📞 Réservez votre créneau :
+${telGarage}
+
+${nomGarage}`,
+
+        general: `Bonjour ${client.nom},
+
+🚗 *CONTRÔLE GÉNÉRAL* - ${nomGarage}
+
+Votre véhicule *${vehLabel}* (${facture.immat || '—'}) n'a pas été contrôlé depuis ${jours} jours.
+
+🔍 Nous vous proposons :
+✅ Diagnostic électronique
+✅ Contrôle de sécurité
+✅ Vérification des suspensions
+✅ Test des freins
+
+📞 Contactez-nous :
+${telGarage}
+
+${nomGarage}`
+    };
+
+    return messages[type] || messages.entretien;
+}
+
+/**
+ * Ouvre la modale des rappels automatiques.
+ * @param {number} delaiMois - Délai en mois (défaut 6)
+ */
+function ouvrirModalRappelAuto(delaiMois) {
+    const moisDepuisDerniereVisite = parseInt(delaiMois) || 6;
+    const clientsARappeler = getClientsARappeler(moisDepuisDerniereVisite);
+
+    // Supprimer une éventuelle modale déjà ouverte (rafraîchissement)
+    const existante = document.getElementById('modal-rappel-auto');
+    if (existante) existante.remove();
+
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'modal-rappel-auto';
+    modal.innerHTML = `
+        <div class="modal" style="max-width:900px;background:#0f0f11;border:2px solid #e50914;border-radius:16px;padding:0;overflow:hidden;">
+            <div style="background:linear-gradient(90deg,#b20710,#e50914);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="margin:0;color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px;">
+                    <i class="fa-solid fa-bell"></i> Rappels d'entretien automatiques
+                </h3>
+                <button onclick="document.getElementById('modal-rappel-auto').remove()"
+                    style="background:rgba(0,0,0,.3);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div style="padding:20px 24px;">
+                <!-- KPI -->
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px;">
+                    <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:12px;text-align:center;">
+                        <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Clients éligibles</div>
+                        <div style="font-size:24px;font-weight:900;color:#10b981;">${clientsARappeler.length}</div>
+                    </div>
+                    <div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:12px;text-align:center;">
+                        <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Délai configuré</div>
+                        <div style="font-size:24px;font-weight:900;color:#3b82f6;">${moisDepuisDerniereVisite} mois</div>
+                    </div>
+                    <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:12px;text-align:center;">
+                        <div style="font-size:10px;color:#a1a1aa;text-transform:uppercase;">Avec téléphone</div>
+                        <div style="font-size:24px;font-weight:900;color:#f59e0b;">${clientsARappeler.filter(c => c.client.tel).length}</div>
+                    </div>
+                </div>
+
+                <!-- Configuration -->
+                <div style="background:rgba(0,0,0,.3);border:1px solid #333;border-radius:10px;padding:15px;margin-bottom:20px;">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                        <i class="fa-solid fa-gear" style="color:#e50914;font-size:18px;"></i>
+                        <span style="color:#fff;font-size:14px;font-weight:700;">Configuration du rappel</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                        <div>
+                            <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:5px;">Délai depuis dernière visite (mois)</label>
+                            <select id="rappel_delai" onchange="rafraichirRappelsAuto(this.value)" style="width:100%;padding:8px;background:#111;border:1px solid #333;border-radius:6px;color:#fff;font-size:13px;">
+                                ${[3,6,9,12].map(m => `<option value="${m}" ${m === moisDepuisDerniereVisite ? 'selected' : ''}>${m === 12 ? '12 mois (1 an)' : m + ' mois'}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:5px;">Type de message</label>
+                            <select id="rappel_type" style="width:100%;padding:8px;background:#111;border:1px solid #333;border-radius:6px;color:#fff;font-size:13px;">
+                                <option value="entretien">Entretien périodique</option>
+                                <option value="vidange">Vidange & Révision</option>
+                                <option value="climatisation">Climatisation</option>
+                                <option value="general">Contrôle général</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des clients -->
+                <div style="max-height:400px;overflow-y:auto;border:1px solid #333;border-radius:8px;">
+                    ${clientsARappeler.length > 0 ? `
+                        <table style="width:100%;border-collapse:collapse;">
+                            <thead>
+                                <tr style="background:#111;color:#a1a1aa;font-size:10px;text-transform:uppercase;">
+                                    <th style="padding:10px;text-align:left;">Client</th>
+                                    <th style="padding:10px;text-align:left;">Véhicule</th>
+                                    <th style="padding:10px;text-align:center;">Dernière visite</th>
+                                    <th style="padding:10px;text-align:center;">Jours</th>
+                                    <th style="padding:10px;text-align:center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${clientsARappeler.map((item) => `
+                                    <tr style="border-top:1px solid #222;">
+                                        <td style="padding:10px;">
+                                            <div style="font-weight:700;color:#fff;font-size:13px;">${e(item.client.nom)}</div>
+                                            <div style="font-size:10px;color:#a1a1aa;">📞 ${e(item.client.tel || '—')}</div>
+                                        </td>
+                                        <td style="padding:10px;">
+                                            <div style="font-size:12px;color:#fff;">${e(item.vehicule?.marque || '—')} ${e(item.vehicule?.modele || '')}</div>
+                                            <div style="font-size:10px;color:#e50914;font-weight:700;">${e(item.facture.immat || '—')}</div>
+                                        </td>
+                                        <td style="padding:10px;text-align:center;font-size:12px;color:#a1a1aa;">
+                                            ${new Date(item.dateDerniereVisite).toLocaleDateString('fr-FR')}
+                                        </td>
+                                        <td style="padding:10px;text-align:center;">
+                                            <span style="background:rgba(245,158,11,.2);color:#f59e0b;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;">
+                                                ${item.joursDepuis}j
+                                            </span>
+                                        </td>
+                                        <td style="padding:10px;text-align:center;">
+                                            <button onclick="envoyerRappelIndividuel('${item.client.id}', '${item.facture.id}')"
+                                                style="background:#25D366;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:700;">
+                                                <i class="fa-brands fa-whatsapp"></i> Envoyer
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    ` : `
+                        <div style="text-align:center;padding:40px;color:#a1a1aa;">
+                            <i class="fa-solid fa-circle-check" style="font-size:40px;color:#10b981;margin-bottom:10px;display:block;"></i>
+                            <div style="font-size:14px;font-weight:700;">Aucun client ne nécessite de rappel pour le moment</div>
+                            <div style="font-size:12px;margin-top:5px;">Tous vos clients sont à jour !</div>
+                        </div>
+                    `}
+                </div>
+            </div>
+
+            <div style="background:#0a0a0a;padding:16px 24px;display:flex;gap:12px;border-top:1px solid #222;">
+                <button onclick="document.getElementById('modal-rappel-auto').remove()"
+                    style="flex:1;padding:12px;border-radius:8px;font-weight:800;font-size:14px;cursor:pointer;background:#333;color:#fff;border:none;">
+                    <i class="fa-solid fa-xmark"></i> Fermer
+                </button>
+                ${clientsARappeler.length > 0 ? `
+                    <button onclick="envoyerRappelsEnMasse()"
+                        style="flex:2;padding:12px;border-radius:8px;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;box-shadow:0 4px 15px rgba(37,211,102,.4);">
+                        <i class="fa-brands fa-whatsapp"></i> Envoyer à tous (${clientsARappeler.length})
+                    </button>
+                ` : ''}
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+/**
+ * Rafraîchit la modale quand l'utilisateur change le délai.
+ * @param {number} nouveauDelai
+ */
+function rafraichirRappelsAuto(nouveauDelai) {
+    ouvrirModalRappelAuto(parseInt(nouveauDelai) || 6);
+}
+
+/**
+ * Envoie un rappel individuel via WhatsApp.
+ * Enregistre le rappel dans Supabase pour éviter les doublons.
+ * @param {string} clientId
+ * @param {string} factureId
+ */
+async function envoyerRappelIndividuel(clientId, factureId) {
+    const client = data.clients.find(c => c.id === clientId);
+    const facture = data.factures.find(f => f.id === factureId);
+
+    if (!client || !facture) {
+        toast("Client ou facture introuvable.", "error");
+        return;
+    }
+    if (!client.tel) {
+        toast(`Le client ${client.nom} n'a pas de numéro de téléphone.`, "error");
+        return;
+    }
+
+    const vehicule = data.vehicules.find(v => v.immat === facture.immat);
+    const typeMessage = document.getElementById('rappel_type')?.value || 'entretien';
+    const message = genererMessageRappelAuto(client, vehicule, facture, typeMessage);
+
+    // Aperçu avant envoi
+    if (!confirm(`Aperçu du message pour ${client.nom} :\n\n${message}\n\nEnvoyer via WhatsApp ?`)) {
+        return;
+    }
+
+    // Enregistrer le rappel dans Supabase pour éviter les doublons
+    try {
+        const payload = {
+            client_id: clientId,
+            client_nom: client.nom,
+            vehicule: `${vehicule?.marque || ''} ${vehicule?.modele || ''}`.trim(),
+            immat: facture.immat,
+            type_intervention: typeMessage,
+            date_echeance: new Date().toISOString().slice(0, 10),
+            statut: "Fait",
+            envoye_le: new Date().toISOString(),
+            created_by: session?.user?.id || null
+        };
+        await supa.from("rappels").insert(payload);
+        await jlog("Rappel entretien auto", client.nom, `Type: ${typeMessage}`);
+    } catch (err) {
+        console.warn("[envoyerRappelIndividuel] Erreur sauvegarde:", err);
+    }
+
+    // Formater le numéro pour WhatsApp
+    let tel = client.tel.replace(/\D/g, '');
+    if (tel.length === 9) tel = "224" + tel;
+
+    const url = `https://wa.me/${tel}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+
+    toast(`Rappel envoyé à ${client.nom}`, "success");
+    await loadAllData();
+}
+
+/**
+ * Envoie les rappels en masse.
+ * Propose un fallback presse-papier si les popups sont bloqués.
+ */
+async function envoyerRappelsEnMasse() {
+    const delai = parseInt(document.getElementById('rappel_delai')?.value || 6);
+    const clientsARappeler = getClientsARappeler(delai);
+
+    if (clientsARappeler.length === 0) {
+        toast("Aucun client à rappeler.", "info");
+        return;
+    }
+
+    const typeMessage = document.getElementById('rappel_type')?.value || 'entretien';
+
+    // Choix : ouvrir les onglets OU copier dans le presse-papier
+    const ouvrirOnglets = confirm(
+        `Envoyer ${clientsARappeler.length} rappel(s) ?\n\n` +
+        `⚠️ Votre navigateur peut bloquer l'ouverture de plusieurs onglets.\n\n` +
+        `• OK → ouvrir les onglets un par un (recommandé pour 1-3 clients)\n` +
+        `• Annuler → copier tous les messages dans le presse-papier`
+    );
+
+    if (!ouvrirOnglets) {
+        // Fallback : copier tous les messages
+        const tousLesMessages = clientsARappeler.map((item, idx) => {
+            const msg = genererMessageRappelAuto(item.client, item.vehicule, item.facture, typeMessage);
+            return `--- ${idx + 1}. ${item.client.nom} (${item.client.tel}) ---\n${msg}`;
+        }).join('\n\n' + '='.repeat(50) + '\n\n');
+
+        navigator.clipboard.writeText(tousLesMessages)
+            .then(() => toast(`${clientsARappeler.length} message(s) copié(s) dans le presse-papier.`, 'success'))
+            .catch(() => toast('Impossible de copier dans le presse-papier.', 'error'));
+        return;
+    }
+
+    // Ouvrir les onglets un par un avec délai de 3s (plus fiable)
+    let delay = 0;
+    clientsARappeler.forEach((item) => {
+        setTimeout(async () => {
+            const vehicule = data.vehicules.find(v => v.immat === item.facture.immat);
+            const message = genererMessageRappelAuto(item.client, vehicule, item.facture, typeMessage);
+
+            // Enregistrer dans Supabase
+            try {
+                const payload = {
+                    client_id: item.client.id,
+                    client_nom: item.client.nom,
+                    vehicule: `${vehicule?.marque || ''} ${vehicule?.modele || ''}`.trim(),
+                    immat: item.facture.immat,
+                    type_intervention: typeMessage,
+                    date_echeance: new Date().toISOString().slice(0, 10),
+                    statut: "Fait",
+                    envoye_le: new Date().toISOString(),
+                    created_by: session?.user?.id || null
+                };
+                await supa.from("rappels").insert(payload);
+                await jlog("Rappel entretien auto (masse)", item.client.nom, `Type: ${typeMessage}`);
+            } catch (err) {
+                console.warn("[envoyerRappelsEnMasse] Erreur sauvegarde:", err);
+            }
+
+            let tel = item.client.tel.replace(/\D/g, '');
+            if (tel.length === 9) tel = "224" + tel;
+
+            window.open(`https://wa.me/${tel}?text=${encodeURIComponent(message)}`, '_blank');
+        }, delay);
+        delay += 3000;
+    });
+
+    toast(`${clientsARappeler.length} rappel(s) en cours d'envoi...`, "success");
+
+    // Fermer la modale après envoi
+    setTimeout(() => {
+        const modal = document.getElementById('modal-rappel-auto');
+        if (modal) modal.remove();
+        loadAllData();
+    }, delay + 500);
 }
 function exporterFacturesCSV(){
 const liste=data.factures.filter(fa=>{
@@ -19705,83 +20563,266 @@ MERCI DE VOTRE CONFIANCE !
 </body></html>`);
 w.document.close();
 }
-function printDevis(id){
-const d = data.devis.find(x => x.id === id);
-if(d) printDoc("DEVIS", d.numero, d);
-}
-function printFacture(id){
-    const fa = data.factures.find(x => x.id === id);
-    if(!fa) return;
-    
-    currentFactureIdForPDF = id;
-    const container = document.getElementById('facture-print');
-    const cl = data.clients.find(c => c.id === fa.client_id) || {};
-    const v = data.vehicules.find(x => x.immat === fa.immat) || {};
-    const dateFacture = fa.date_emission ? new Date(fa.date_emission).toLocaleDateString('fr-FR') : new Date().toLocaleDateString('fr-FR');
-    
-    // 1. Client
-    container.querySelector('.fac-info-box:nth-child(1) .fac-info-box-body').innerHTML = `
-        <div class="fac-info-line"><div class="label">Nom / Société</div><div class="value">: ${e(fa.client_nom || '—')}</div></div>
-        <div class="fac-info-line"><div class="label">Adresse</div><div class="value">: ${e(cl.adr || '—')}</div></div>
-        <div class="fac-info-line"><div class="label">Téléphone</div><div class="value">: ${e(cl.tel || '—')}</div></div>
-    `;
-    
-    // 2. Véhicule
-    container.querySelector('.fac-info-box:nth-child(2) .fac-info-box-body').innerHTML = `
-        <div class="fac-info-line"><div class="label">Marque</div><div class="value">: ${e(v.marque || '—')}</div></div>
-        <div class="fac-info-line"><div class="label">Modèle</div><div class="value">: ${e(v.modele || '—')}</div></div>
-        <div class="fac-info-line"><div class="label">Immatriculation</div><div class="value">: ${e(fa.immat || '—')}</div></div>
-        <div class="fac-info-line"><div class="label">Kilométrage</div><div class="value">: ${v.kilometrage ? v.kilometrage.toLocaleString('fr-FR') + ' km' : '—'}</div></div>
-    `;
-    
-    // 3. Tableau des lignes
-    let tbody = container.querySelector('.fac-table tbody');
-    tbody.innerHTML = (fa.lignes || []).map((l, i) => `
-        <tr>
-            <td class="center">${i+1}</td>
-            <td>${e(l.d)}</td>
-            <td class="center">${l.q}</td>
-            <td class="right">${(+l.p).toLocaleString('fr-FR')}</td>
-            <td class="right">${(l.q * l.p).toLocaleString('fr-FR')}</td>
-        </tr>
-    `).join('');
-    
-    // 4. Totaux
-    const totaux = container.querySelectorAll('.fac-totaux-row');
-    if(totaux[0]) totaux[0].innerHTML = `<span>Sous-total HT</span><span>${(+fa.total_ht || 0).toLocaleString('fr-FR')}</span>`;
-    if(totaux[1]) totaux[1].innerHTML = `<span>TVA</span><span>${(+fa.tva || 0).toLocaleString('fr-FR')}</span>`;
-    if(totaux[2]) totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${(+fa.total_ttc || 0).toLocaleString('fr-FR')}</span>`;
-    
-    // ✅ 5. CORRECTION : Motifs et Observations
-    // On gère le cas où les motifs sont un tableau (stockage moderne) ou une chaîne (ancien stockage)
-    const motifsText = (Array.isArray(fa.motifs) && fa.motifs.length > 0) 
-        ? fa.motifs.join(', ') 
-        : (fa.motif || '—');
-        
-    const observationsText = fa.notes || '—';
+function printDevis(id) {
+    const d = data.devis.find(x => x.id === id);
+    if (!d) return;
 
-    // On parcourt chaque ligne du bloc motif pour remplir la bonne valeur en fonction du libellé
-    const motifLines = container.querySelectorAll('.fac-motif-line');
-    motifLines.forEach(line => {
+    const container = document.getElementById('facture-print');
+    if (!container) return;
+
+    const cl = data.clients.find(c => c.id === d.client_id) || {};
+    const v  = data.vehicules.find(x => x.immat === d.immat) || {};
+    const dateDevis = d.date_emission
+        ? new Date(d.date_emission).toLocaleDateString('fr-FR')
+        : new Date().toLocaleDateString('fr-FR');
+
+    // ✅ 1. TITRE (cibler .fac-title-right, qui existe dans le HTML)
+    const titleRight = container.querySelector('.fac-title-right');
+    if (titleRight) titleRight.innerHTML = '<i class="fa-solid fa-file-lines"></i> DEVIS';
+
+    // ✅ 2. N° + DATE : créer le bloc s'il manque (il n'existe pas dans le HTML de base)
+    let titleInfo = container.querySelector('.fac-title-info');
+    const titleBar = container.querySelector('.fac-title-bar');
+    if (titleBar && !titleInfo) {
+        titleInfo = document.createElement('div');
+        titleInfo.className = 'fac-title-info';
+        titleInfo.style.cssText = 'display:flex;align-items:center;gap:15px;font-size:13px;font-weight:700;color:#111;background:rgba(229,9,20,.08);padding:6px 14px;border-radius:6px;border:1px solid #e50914;';
+        titleBar.insertBefore(titleInfo, titleRight); // inséré entre le logo et le badge DEVIS
+    }
+    if (titleInfo) titleInfo.innerHTML = `
+        <span><i class="fa-solid fa-hashtag" style="color:#e50914;"></i> N° : ${e(d.numero)}</span>
+        <span><i class="fa-solid fa-calendar" style="color:#e50914;"></i> Date : ${dateDevis}</span>`;
+
+    // ✅ 3. CLIENT (sélecteur protégé)
+    const boxClient = container.querySelector('.fac-info-box:nth-child(1) .fac-info-box-body');
+    if (boxClient) boxClient.innerHTML = `
+        <div class="fac-info-line"><span class="label">Nom / Société</span><span class="value">: ${e(d.client_nom || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Adresse</span><span class="value">: ${e(cl.adr || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Téléphone</span><span class="value">: ${e(cl.tel || '—')}</span></div>`;
+
+    // ✅ 4. VÉHICULE (sélecteur protégé)
+    const boxVeh = container.querySelector('.fac-info-box:nth-child(2) .fac-info-box-body');
+    if (boxVeh) boxVeh.innerHTML = `
+        <div class="fac-info-line"><span class="label">Marque</span><span class="value">: ${e(v.marque || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Modèle</span><span class="value">: ${e(v.modele || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Immatriculation</span><span class="value">: ${e(d.immat || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Kilométrage</span><span class="value">: ${v.kilometrage ? (+v.kilometrage).toLocaleString('fr-FR') + ' km' : '—'}</span></div>`;
+
+    // ✅ 5. TABLEAU — SUPPRESSION DU DOUBLON :
+    //    d.lignes contient DÉJÀ la main d'œuvre (t:"Main d'œuvre").
+    //    On ne l'ajoute donc PAS une seconde fois. On filtre juste les lignes vides.
+    const tbody = container.querySelector('.fac-table tbody');
+    if (tbody) {
+        const lignesPropres = (d.lignes || []).filter(l => (l.d || '').trim() !== '' || (+l.p || 0) > 0);
+        tbody.innerHTML = lignesPropres.map((l, i) => {
+            const q = +l.q || 0, p = +l.p || 0;
+            return `<tr>
+                <td class="center">${i + 1}</td>
+                <td>${e(l.d)}${l.t === "Main d'œuvre" ? ' <span class="fac-badge-type main-oeuvre">MO</span>' : ''}</td>
+                <td class="center">${q}</td>
+                <td class="right">${p.toLocaleString('fr-FR')}</td>
+                <td class="right">${(q * p).toLocaleString('fr-FR')}</td>
+            </tr>`;
+        }).join('') || `<tr><td colspan="5" style="text-align:center;color:#999;">Aucune ligne</td></tr>`;
+    }
+
+    // ✅ 6. TOTAUX (avec taux de TVA préservé)
+    const totaux = container.querySelectorAll('.fac-totaux-row');
+    const ht = +d.total_ht || 0, tva = +d.tva || 0, ttc = +d.total_ttc || 0;
+    const tauxTVA = ht > 0 ? Math.round((tva / ht) * 100) : 0;
+    if (totaux[0]) totaux[0].innerHTML = `<span>Sous-total HT</span><span>${ht.toLocaleString('fr-FR')}</span>`;
+    if (totaux[1]) totaux[1].innerHTML = `<span>TVA (${tauxTVA}%) *</span><span>${tva.toLocaleString('fr-FR')}</span>`;
+    if (totaux[2]) totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${ttc.toLocaleString('fr-FR')}</span>`;
+
+   // ✅ 7. MOTIFS DYNAMIQUES (nouveau format avec rétrocompatibilité)
+const motifsData = d.motifs_obj || null;
+const obsText = d.notes || '—';
+
+const motifLines = container.querySelectorAll('.fac-motif-line');
+motifLines.forEach(line => {
+    const labelSpan = line.querySelector('span:first-child');
+    const valueSpan = line.querySelector('span:last-child');
+    if (!labelSpan || !valueSpan) return;
+    
+    const label = labelSpan.textContent.trim();
+    
+    // NOUVEAU FORMAT : motifs_obj est un objet {type: contenu}
+    if (motifsData && typeof motifsData === 'object' && !Array.isArray(motifsData)) {
+        if (label.includes('Motif')) {
+            valueSpan.textContent = motifsData.motif_visite || '—';
+        }
+        else if (label.includes('Constat')) {
+            valueSpan.textContent = motifsData.constat || '—';
+        }
+        else if (label.includes('Travaux')) {
+            valueSpan.textContent = motifsData.travaux || '—';
+        }
+        else if (label.includes('Observations')) {
+            valueSpan.textContent = motifsData.observations || obsText;
+        }
+    }
+    // ANCIEN FORMAT : tableau ou chaîne simple
+    else {
+        const motifsText = (Array.isArray(d.motifs) && d.motifs.length > 0)
+            ? d.motifs.join(', ')
+            : (d.motif || '—');
+        
+        if (label.includes('Motif')) {
+            valueSpan.textContent = motifsText;
+        }
+        else if (label.includes('Constat') || label.includes('Travaux')) {
+            valueSpan.textContent = '—';
+        }
+        else if (label.includes('Observations')) {
+            valueSpan.textContent = obsText;
+        }
+    }
+});
+    // ✅ 8. Ouverture de la modale + titre cohérent
+    currentFactureIdForPDF = null;
+    const modal = document.getElementById('modal-facture');
+    if (modal) {
+        const h3 = modal.querySelector('h3');
+        if (h3) h3.innerHTML = '<i class="fa-solid fa-file-lines" style="color: var(--r);"></i> Aperçu du Devis';
+        modal.style.display = 'flex';
+    }
+
+    // ✅ 9. Bouton d'export PDF orienté « Devis »
+    const btnExport = modal ? modal.querySelector('.btn-primary') : null;
+    if (btnExport) {
+        btnExport.setAttribute('onclick', `exporterDevisPDF('${d.id}')`);
+        btnExport.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Télécharger le Devis';
+    }
+}
+function printFacture(id) {
+    const fa = data.factures.find(x => x.id === id);
+    if (!fa) return;
+
+    const container = document.getElementById('facture-print');
+    if (!container) return;
+
+    const cl = data.clients.find(c => c.id === fa.client_id) || {};
+    const v  = data.vehicules.find(x => x.immat === fa.immat) || {};
+    const dateFacture = fa.date_emission
+        ? new Date(fa.date_emission).toLocaleDateString('fr-FR')
+        : new Date().toLocaleDateString('fr-FR');
+
+    // ✅ 1. TITRE : réinitialiser en "FACTURE" (au cas où on vient d'un devis)
+    const titleRight = container.querySelector('.fac-title-right');
+    if (titleRight) {
+        titleRight.innerHTML = '<i class="fa-solid fa-file-invoice"></i> FACTURE';
+    }
+
+    // ✅ 2. N° + DATE : créer le bloc s'il manque (comme pour printDevis)
+    let titleInfo = container.querySelector('.fac-title-info');
+    const titleBar = container.querySelector('.fac-title-bar');
+    if (titleBar && !titleInfo) {
+        titleInfo = document.createElement('div');
+        titleInfo.className = 'fac-title-info';
+        titleInfo.style.cssText = 'display:flex;align-items:center;gap:15px;font-size:13px;font-weight:700;color:#111;background:rgba(229,9,20,.08);padding:6px 14px;border-radius:6px;border:1px solid #e50914;';
+        titleBar.insertBefore(titleInfo, titleRight);
+    }
+    if (titleInfo) titleInfo.innerHTML = `
+        <span><i class="fa-solid fa-hashtag" style="color:#e50914;"></i> N° : ${e(fa.numero)}</span>
+        <span><i class="fa-solid fa-calendar" style="color:#e50914;"></i> Date : ${dateFacture}</span>`;
+
+    // ✅ 3. CLIENT (sélecteur protégé)
+    const boxClient = container.querySelector('.fac-info-box:nth-child(1) .fac-info-box-body');
+    if (boxClient) boxClient.innerHTML = `
+        <div class="fac-info-line"><span class="label">Nom / Société</span><span class="value">: ${e(fa.client_nom || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Adresse</span><span class="value">: ${e(cl.adr || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Téléphone</span><span class="value">: ${e(cl.tel || '—')}</span></div>`;
+
+    // ✅ 4. VÉHICULE (sélecteur protégé)
+    const boxVeh = container.querySelector('.fac-info-box:nth-child(2) .fac-info-box-body');
+    if (boxVeh) boxVeh.innerHTML = `
+        <div class="fac-info-line"><span class="label">Marque</span><span class="value">: ${e(v.marque || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Modèle</span><span class="value">: ${e(v.modele || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Immatriculation</span><span class="value">: ${e(fa.immat || '—')}</span></div>
+        <div class="fac-info-line"><span class="label">Kilométrage</span><span class="value">: ${v.kilometrage ? (+v.kilometrage).toLocaleString('fr-FR') + ' km' : '—'}</span></div>`;
+
+   // ✅ 5. TABLEAU DES LIGNES — Version améliorée
+const tbody = container.querySelector('.fac-table tbody');
+if (tbody) {
+    // Filtrer les lignes vides (désignation vide ET prix à 0)
+    const lignesPropres = (fa.lignes || []).filter(l => {
+        const designation = (l.d || '').trim();
+        const prix = +l.p || 0;
+        const quantite = +l.q || 0;
+        // Garder la ligne si elle a une désignation OU un prix > 0 OU une quantité > 0
+        return designation !== '' || prix > 0 || quantite > 0;
+    });
+
+    if (lignesPropres.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#999;padding:20px;">Aucune ligne</td></tr>`;
+    } else {
+        tbody.innerHTML = lignesPropres.map((l, i) => {
+            // Sécurisation des valeurs numériques
+            const q = +l.q || 0;
+            const p = +l.p || 0;
+            const total = q * p;
+            
+            // Détection du type de ligne pour le badge
+            let badgeHTML = '';
+            const typeLigne = (l.t || '').toLowerCase();
+            
+            if (typeLigne.includes("main d'œuvre") || typeLigne === "mo") {
+                badgeHTML = ' <span class="fac-badge-type main-oeuvre" style="background:#fca5a5;color:#7f1d1d;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">MO</span>';
+            } else if (typeLigne === "prestation") {
+                badgeHTML = ' <span class="fac-badge-type prestation" style="background:#fce7f3;color:#9d174d;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">PREST</span>';
+            } else if (typeLigne === "pièce") {
+                badgeHTML = ' <span class="fac-badge-type piece" style="background:#e5e7eb;color:#374151;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">PIÈCE</span>';
+            }
+            
+            return `<tr>
+                <td class="center" style="text-align:center;font-weight:700;">${i + 1}</td>
+                <td>${e(l.d || '—')}${badgeHTML}</td>
+                <td class="center" style="text-align:center;">${q}</td>
+                <td class="right" style="text-align:right;">${p.toLocaleString('fr-FR')}</td>
+                <td class="right" style="text-align:right;font-weight:700;">${total.toLocaleString('fr-FR')}</td>
+            </tr>`;
+        }).join('');
+    }
+}
+    // ✅ 6. TOTAUX (avec taux de TVA préservé)
+    const totaux = container.querySelectorAll('.fac-totaux-row');
+    const ht = +fa.total_ht || 0, tva = +fa.tva || 0, ttc = +fa.total_ttc || 0;
+    const tauxTVA = ht > 0 ? Math.round((tva / ht) * 100) : 0;
+    if (totaux[0]) totaux[0].innerHTML = `<span>Sous-total HT</span><span>${ht.toLocaleString('fr-FR')}</span>`;
+    if (totaux[1]) totaux[1].innerHTML = `<span>TVA (${tauxTVA}%) *</span><span>${tva.toLocaleString('fr-FR')}</span>`;
+    if (totaux[2]) totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${ttc.toLocaleString('fr-FR')}</span>`;
+
+    // ✅ 7. MOTIFS SANS RÉPÉTITION (seul « Motif de la visite » reçoit la liste)
+    const motifsText = (Array.isArray(fa.motifs) && fa.motifs.length > 0)
+        ? fa.motifs.join(', ')
+        : (fa.motif || '—');
+    const obsText = fa.notes || '—';
+
+    container.querySelectorAll('.fac-motif-line').forEach(line => {
         const labelSpan = line.querySelector('span:first-child');
         const valueSpan = line.querySelector('span:last-child');
-        
-        if(!labelSpan || !valueSpan) return;
-
+        if (!labelSpan || !valueSpan) return;
         const label = labelSpan.textContent.trim();
-        
-        // Si c'est le motif, le constat ou les travaux, on affiche la liste des motifs
-        if (label.includes('Motif') || label.includes('Constat') || label.includes('Travaux')) {
-            valueSpan.textContent = motifsText;
-        } 
-        // Si c'est les observations, on affiche les notes
-        else if (label.includes('Observations')) {
-            valueSpan.textContent = observationsText;
-        }
+        if (label.includes('Motif'))            valueSpan.textContent = motifsText;
+        else if (label.includes('Constat') || label.includes('Travaux')) valueSpan.textContent = '—';
+        else if (label.includes('Observations')) valueSpan.textContent = obsText;
     });
-    
-    // Affichage de la modale d'aperçu
-    document.getElementById('modal-facture').style.display = 'flex';
+
+    // ✅ 8. Ouverture de la modale + titre cohérent
+    currentFactureIdForPDF = id;
+    const modal = document.getElementById('modal-facture');
+    if (modal) {
+        const h3 = modal.querySelector('h3');
+        if (h3) h3.innerHTML = '<i class="fa-solid fa-file-invoice" style="color: var(--r);"></i> Aperçu de la Facture';
+        modal.style.display = 'flex';
+    }
+
+    // ✅ 9. Bouton d'export PDF réinitialisé pour une facture
+    const btnExport = modal ? modal.querySelector('.btn-primary') : null;
+    if (btnExport) {
+        btnExport.setAttribute('onclick', 'exporterFacturePDF()');
+        btnExport.innerHTML = '<i class="fa-solid fa-download"></i> Télécharger PDF';
+    }
 }
 async function imprimerRecuDepot(clientId){
 const c = data.clients.find(x => x.id === clientId);
