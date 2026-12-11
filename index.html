@@ -2470,9 +2470,8 @@ select.devis-v2-input { appearance: none; cursor: pointer; }
 .fac-motif-header { background: #111; color: #fff; padding: 10px 15px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
 .fac-motif-body { padding: 15px; background: #fff; }
 .fac-motif-line { display: flex; font-size: 12px; margin-bottom: 10px; align-items: baseline; }
-.fac-motif-line span:first-child { font-weight: 700; width: 200px; color: #333; }
-.fac-motif-line span:last-child { flex: 1; border-bottom: 1px dashed #999; height: 15px; }
-
+.fac-motif-line span:first-child { font-weight: 700; width: 200px; color: #333; flex-shrink: 0; }
+.fac-motif-line span:last-child { flex: 1; color: #111; min-height: 15px; padding: 4px 0; line-height: 1.5; white-space: pre-wrap; }
 /* --- SIGNATURES --- */
 .fac-signatures { display: flex; gap: 20px; padding: 0 30px; margin-bottom: 20px; }
 .fac-signature-box { flex: 1; border: 2px solid #111; border-radius: 8px; overflow: hidden; height: 120px; display: flex; flex-direction: column; }
@@ -3853,21 +3852,21 @@ jlog("Nettoyage justificatifs", `${ok} fichier(s)`, `${ko} échec(s)`);
         </div>
         <div class="fac-motif-body" style="padding: 10px 15px;">
             <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
-                <span style="width: 180px !important; font-weight: 700; color: #333;">Motif de la visite</span>
-                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">........................................</span>
-            </div>
-            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
-                <span style="width: 180px !important; font-weight: 700; color: #333;">Constat effectué</span>
-                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">........................................</span>
-            </div>
-            <div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
-                <span style="width: 180px !important; font-weight: 700; color: #333;">Travaux demandés</span>
-                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">........................................</span>
-            </div>
-            <div class="fac-motif-line" style="margin-bottom: 0 !important; font-size: 11px !important;">
-                <span style="width: 180px !important; font-weight: 700; color: #333;">Observations</span>
-                <span style="flex: 1; border-bottom: 1px dashed #999; color: #111;">........................................</span>
-            </div>
+<span style="width: 180px !important; font-weight: 700; color: #333;">Motif de la visite</span>
+<span style="flex: 1; color: #111; min-height: 15px; padding: 4px 0; line-height: 1.5; white-space: pre-wrap;"></span>
+</div>
+<div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+<span style="width: 180px !important; font-weight: 700; color: #333;">Constat effectué</span>
+<span style="flex: 1; color: #111; min-height: 15px; padding: 4px 0; line-height: 1.5; white-space: pre-wrap;"></span>
+</div>
+<div class="fac-motif-line" style="margin-bottom: 8px !important; font-size: 11px !important;">
+<span style="width: 180px !important; font-weight: 700; color: #333;">Travaux demandés</span>
+<span style="flex: 1; color: #111; min-height: 15px; padding: 4px 0; line-height: 1.5; white-space: pre-wrap;"></span>
+</div>
+<div class="fac-motif-line" style="margin-bottom: 0 !important; font-size: 11px !important;">
+<span style="width: 180px !important; font-weight: 700; color: #333;">Observations</span>
+<span style="flex: 1; color: #111; min-height: 15px; padding: 4px 0; line-height: 1.5; white-space: pre-wrap;"></span>
+</div>
         </div>
     </div>
 
@@ -20576,31 +20575,31 @@ function printDevis(id) {
         ? new Date(d.date_emission).toLocaleDateString('fr-FR')
         : new Date().toLocaleDateString('fr-FR');
 
-    // ✅ 1. TITRE (cibler .fac-title-right, qui existe dans le HTML)
+    // ✅ 1. TITRE
     const titleRight = container.querySelector('.fac-title-right');
     if (titleRight) titleRight.innerHTML = '<i class="fa-solid fa-file-lines"></i> DEVIS';
 
-    // ✅ 2. N° + DATE : créer le bloc s'il manque (il n'existe pas dans le HTML de base)
+    // ✅ 2. N° + DATE
     let titleInfo = container.querySelector('.fac-title-info');
     const titleBar = container.querySelector('.fac-title-bar');
     if (titleBar && !titleInfo) {
         titleInfo = document.createElement('div');
         titleInfo.className = 'fac-title-info';
         titleInfo.style.cssText = 'display:flex;align-items:center;gap:15px;font-size:13px;font-weight:700;color:#111;background:rgba(229,9,20,.08);padding:6px 14px;border-radius:6px;border:1px solid #e50914;';
-        titleBar.insertBefore(titleInfo, titleRight); // inséré entre le logo et le badge DEVIS
+        titleBar.insertBefore(titleInfo, titleRight);
     }
     if (titleInfo) titleInfo.innerHTML = `
         <span><i class="fa-solid fa-hashtag" style="color:#e50914;"></i> N° : ${e(d.numero)}</span>
         <span><i class="fa-solid fa-calendar" style="color:#e50914;"></i> Date : ${dateDevis}</span>`;
 
-    // ✅ 3. CLIENT (sélecteur protégé)
+    // ✅ 3. CLIENT
     const boxClient = container.querySelector('.fac-info-box:nth-child(1) .fac-info-box-body');
     if (boxClient) boxClient.innerHTML = `
         <div class="fac-info-line"><span class="label">Nom / Société</span><span class="value">: ${e(d.client_nom || '—')}</span></div>
         <div class="fac-info-line"><span class="label">Adresse</span><span class="value">: ${e(cl.adr || '—')}</span></div>
         <div class="fac-info-line"><span class="label">Téléphone</span><span class="value">: ${e(cl.tel || '—')}</span></div>`;
 
-    // ✅ 4. VÉHICULE (sélecteur protégé)
+    // ✅ 4. VÉHICULE
     const boxVeh = container.querySelector('.fac-info-box:nth-child(2) .fac-info-box-body');
     if (boxVeh) boxVeh.innerHTML = `
         <div class="fac-info-line"><span class="label">Marque</span><span class="value">: ${e(v.marque || '—')}</span></div>
@@ -20608,17 +20607,28 @@ function printDevis(id) {
         <div class="fac-info-line"><span class="label">Immatriculation</span><span class="value">: ${e(d.immat || '—')}</span></div>
         <div class="fac-info-line"><span class="label">Kilométrage</span><span class="value">: ${v.kilometrage ? (+v.kilometrage).toLocaleString('fr-FR') + ' km' : '—'}</span></div>`;
 
-    // ✅ 5. TABLEAU — SUPPRESSION DU DOUBLON :
-    //    d.lignes contient DÉJÀ la main d'œuvre (t:"Main d'œuvre").
-    //    On ne l'ajoute donc PAS une seconde fois. On filtre juste les lignes vides.
+    // ✅ 5. TABLEAU (Diagnostic en gras, SANS badge PIÈCE)
     const tbody = container.querySelector('.fac-table tbody');
     if (tbody) {
         const lignesPropres = (d.lignes || []).filter(l => (l.d || '').trim() !== '' || (+l.p || 0) > 0);
         tbody.innerHTML = lignesPropres.map((l, i) => {
             const q = +l.q || 0, p = +l.p || 0;
+            
+            // Détection du diagnostic pour le mettre en gras et lui retirer tout badge
+            const isDiagnostic = (l.d || '').toLowerCase().includes('diagnostic');
+            const designation = isDiagnostic 
+                ? '<b style="font-weight:900;">Diagnostic électronique et mécanique</b>' 
+                : e(l.d);
+            
+            // On n'ajoute le badge que si c'est de la Main d'œuvre. Pas de badge "PIÈCE".
+            let badge = '';
+            if (l.t === "Main d'œuvre") {
+                badge = ' <span class="fac-badge-type main-oeuvre">MO</span>';
+            }
+            
             return `<tr>
                 <td class="center">${i + 1}</td>
-                <td>${e(l.d)}${l.t === "Main d'œuvre" ? ' <span class="fac-badge-type main-oeuvre">MO</span>' : ''}</td>
+                <td>${designation}${badge}</td>
                 <td class="center">${q}</td>
                 <td class="right">${p.toLocaleString('fr-FR')}</td>
                 <td class="right">${(q * p).toLocaleString('fr-FR')}</td>
@@ -20626,7 +20636,7 @@ function printDevis(id) {
         }).join('') || `<tr><td colspan="5" style="text-align:center;color:#999;">Aucune ligne</td></tr>`;
     }
 
-    // ✅ 6. TOTAUX (avec taux de TVA préservé)
+    // ✅ 6. TOTAUX
     const totaux = container.querySelectorAll('.fac-totaux-row');
     const ht = +d.total_ht || 0, tva = +d.tva || 0, ttc = +d.total_ttc || 0;
     const tauxTVA = ht > 0 ? Math.round((tva / ht) * 100) : 0;
@@ -20634,51 +20644,43 @@ function printDevis(id) {
     if (totaux[1]) totaux[1].innerHTML = `<span>TVA (${tauxTVA}%) *</span><span>${tva.toLocaleString('fr-FR')}</span>`;
     if (totaux[2]) totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${ttc.toLocaleString('fr-FR')}</span>`;
 
-   // ✅ 7. MOTIFS DYNAMIQUES (nouveau format avec rétrocompatibilité)
-const motifsData = d.motifs_obj || null;
-const obsText = d.notes || '—';
-
-const motifLines = container.querySelectorAll('.fac-motif-line');
-motifLines.forEach(line => {
-    const labelSpan = line.querySelector('span:first-child');
-    const valueSpan = line.querySelector('span:last-child');
-    if (!labelSpan || !valueSpan) return;
+    // ✅ 7. MOTIFS (SUPPRESSION FORCÉE DES POINTILLÉS)
+    const motifsData = d.motifs_obj || null;
+    const obsText = d.notes || '—';
+    const motifLines = container.querySelectorAll('.fac-motif-line');
     
-    const label = labelSpan.textContent.trim();
-    
-    // NOUVEAU FORMAT : motifs_obj est un objet {type: contenu}
-    if (motifsData && typeof motifsData === 'object' && !Array.isArray(motifsData)) {
-        if (label.includes('Motif')) {
-            valueSpan.textContent = motifsData.motif_visite || '—';
-        }
-        else if (label.includes('Constat')) {
-            valueSpan.textContent = motifsData.constat || '—';
-        }
-        else if (label.includes('Travaux')) {
-            valueSpan.textContent = motifsData.travaux || '—';
-        }
-        else if (label.includes('Observations')) {
-            valueSpan.textContent = motifsData.observations || obsText;
-        }
-    }
-    // ANCIEN FORMAT : tableau ou chaîne simple
-    else {
-        const motifsText = (Array.isArray(d.motifs) && d.motifs.length > 0)
-            ? d.motifs.join(', ')
-            : (d.motif || '—');
+    motifLines.forEach(line => {
+        const labelSpan = line.querySelector('span:first-child');
+        const valueSpan = line.querySelector('span:last-child');
+        if (!labelSpan || !valueSpan) return;
         
-        if (label.includes('Motif')) {
-            valueSpan.textContent = motifsText;
+        const label = labelSpan.textContent.trim();
+        
+        // 🛑 SUPPRESSION GARANTIE DES POINTILLÉS VIA JS
+        valueSpan.style.borderBottom = 'none';
+        valueSpan.style.height = 'auto';
+        valueSpan.style.minHeight = '15px';
+        valueSpan.style.padding = '4px 0';
+        valueSpan.style.lineHeight = '1.5';
+        valueSpan.style.whiteSpace = 'pre-wrap';
+        
+        // NOUVEAU FORMAT
+        if (motifsData && typeof motifsData === 'object' && !Array.isArray(motifsData)) {
+            if (label.includes('Motif')) valueSpan.textContent = motifsData.motif_visite || '—';
+            else if (label.includes('Constat')) valueSpan.textContent = motifsData.constat || '—';
+            else if (label.includes('Travaux')) valueSpan.textContent = motifsData.travaux || '—';
+            else if (label.includes('Observations')) valueSpan.textContent = motifsData.observations || obsText;
         }
-        else if (label.includes('Constat') || label.includes('Travaux')) {
-            valueSpan.textContent = '—';
+        // ANCIEN FORMAT
+        else {
+            const motifsText = (Array.isArray(d.motifs) && d.motifs.length > 0) ? d.motifs.join(', ') : (d.motif || '—');
+            if (label.includes('Motif')) valueSpan.textContent = motifsText;
+            else if (label.includes('Constat') || label.includes('Travaux')) valueSpan.textContent = '—';
+            else if (label.includes('Observations')) valueSpan.textContent = obsText;
         }
-        else if (label.includes('Observations')) {
-            valueSpan.textContent = obsText;
-        }
-    }
-});
-    // ✅ 8. Ouverture de la modale + titre cohérent
+    });
+
+    // ✅ 8. Ouverture de la modale
     currentFactureIdForPDF = null;
     const modal = document.getElementById('modal-facture');
     if (modal) {
@@ -20687,7 +20689,7 @@ motifLines.forEach(line => {
         modal.style.display = 'flex';
     }
 
-    // ✅ 9. Bouton d'export PDF orienté « Devis »
+    // ✅ 9. Bouton d'export PDF
     const btnExport = modal ? modal.querySelector('.btn-primary') : null;
     if (btnExport) {
         btnExport.setAttribute('onclick', `exporterDevisPDF('${d.id}')`);
@@ -20707,13 +20709,11 @@ function printFacture(id) {
         ? new Date(fa.date_emission).toLocaleDateString('fr-FR')
         : new Date().toLocaleDateString('fr-FR');
 
-    // ✅ 1. TITRE : réinitialiser en "FACTURE" (au cas où on vient d'un devis)
+    // ✅ 1. TITRE
     const titleRight = container.querySelector('.fac-title-right');
-    if (titleRight) {
-        titleRight.innerHTML = '<i class="fa-solid fa-file-invoice"></i> FACTURE';
-    }
+    if (titleRight) titleRight.innerHTML = '<i class="fa-solid fa-file-invoice"></i> FACTURE';
 
-    // ✅ 2. N° + DATE : créer le bloc s'il manque (comme pour printDevis)
+    // ✅ 2. N° + DATE
     let titleInfo = container.querySelector('.fac-title-info');
     const titleBar = container.querySelector('.fac-title-bar');
     if (titleBar && !titleInfo) {
@@ -20726,14 +20726,14 @@ function printFacture(id) {
         <span><i class="fa-solid fa-hashtag" style="color:#e50914;"></i> N° : ${e(fa.numero)}</span>
         <span><i class="fa-solid fa-calendar" style="color:#e50914;"></i> Date : ${dateFacture}</span>`;
 
-    // ✅ 3. CLIENT (sélecteur protégé)
+    // ✅ 3. CLIENT
     const boxClient = container.querySelector('.fac-info-box:nth-child(1) .fac-info-box-body');
     if (boxClient) boxClient.innerHTML = `
         <div class="fac-info-line"><span class="label">Nom / Société</span><span class="value">: ${e(fa.client_nom || '—')}</span></div>
         <div class="fac-info-line"><span class="label">Adresse</span><span class="value">: ${e(cl.adr || '—')}</span></div>
         <div class="fac-info-line"><span class="label">Téléphone</span><span class="value">: ${e(cl.tel || '—')}</span></div>`;
 
-    // ✅ 4. VÉHICULE (sélecteur protégé)
+    // ✅ 4. VÉHICULE
     const boxVeh = container.querySelector('.fac-info-box:nth-child(2) .fac-info-box-body');
     if (boxVeh) boxVeh.innerHTML = `
         <div class="fac-info-line"><span class="label">Marque</span><span class="value">: ${e(v.marque || '—')}</span></div>
@@ -20741,50 +20741,49 @@ function printFacture(id) {
         <div class="fac-info-line"><span class="label">Immatriculation</span><span class="value">: ${e(fa.immat || '—')}</span></div>
         <div class="fac-info-line"><span class="label">Kilométrage</span><span class="value">: ${v.kilometrage ? (+v.kilometrage).toLocaleString('fr-FR') + ' km' : '—'}</span></div>`;
 
-   // ✅ 5. TABLEAU DES LIGNES — Version améliorée
-const tbody = container.querySelector('.fac-table tbody');
-if (tbody) {
-    // Filtrer les lignes vides (désignation vide ET prix à 0)
-    const lignesPropres = (fa.lignes || []).filter(l => {
-        const designation = (l.d || '').trim();
-        const prix = +l.p || 0;
-        const quantite = +l.q || 0;
-        // Garder la ligne si elle a une désignation OU un prix > 0 OU une quantité > 0
-        return designation !== '' || prix > 0 || quantite > 0;
-    });
-
-    if (lignesPropres.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#999;padding:20px;">Aucune ligne</td></tr>`;
-    } else {
-        tbody.innerHTML = lignesPropres.map((l, i) => {
-            // Sécurisation des valeurs numériques
-            const q = +l.q || 0;
-            const p = +l.p || 0;
-            const total = q * p;
-            
-            // Détection du type de ligne pour le badge
-            let badgeHTML = '';
-            const typeLigne = (l.t || '').toLowerCase();
-            
-            if (typeLigne.includes("main d'œuvre") || typeLigne === "mo") {
-                badgeHTML = ' <span class="fac-badge-type main-oeuvre" style="background:#fca5a5;color:#7f1d1d;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">MO</span>';
-            } else if (typeLigne === "prestation") {
-                badgeHTML = ' <span class="fac-badge-type prestation" style="background:#fce7f3;color:#9d174d;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">PREST</span>';
-            } else if (typeLigne === "pièce") {
-                badgeHTML = ' <span class="fac-badge-type piece" style="background:#e5e7eb;color:#374151;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">PIÈCE</span>';
-            }
-            
-            return `<tr>
-                <td class="center" style="text-align:center;font-weight:700;">${i + 1}</td>
-                <td>${e(l.d || '—')}${badgeHTML}</td>
-                <td class="center" style="text-align:center;">${q}</td>
-                <td class="right" style="text-align:right;">${p.toLocaleString('fr-FR')}</td>
-                <td class="right" style="text-align:right;font-weight:700;">${total.toLocaleString('fr-FR')}</td>
-            </tr>`;
-        }).join('');
+    // ✅ 5. TABLEAU (Diagnostic en gras, SANS badge PIÈCE)
+    const tbody = container.querySelector('.fac-table tbody');
+    if (tbody) {
+        const lignesPropres = (fa.lignes || []).filter(l => {
+            return (l.d || '').trim() !== '' || (+l.p || 0) > 0 || (+l.q || 0) > 0;
+        });
+        
+        if (lignesPropres.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#999;padding:20px;">Aucune ligne</td></tr>`;
+        } else {
+            tbody.innerHTML = lignesPropres.map((l, i) => {
+                const q = +l.q || 0;
+                const p = +l.p || 0;
+                const total = q * p;
+                
+                // Détection du diagnostic pour le mettre en gras et lui retirer tout badge
+                const isDiagnostic = (l.d || '').toLowerCase().includes('diagnostic');
+                const designation = isDiagnostic 
+                    ? '<b style="font-weight:900;">Diagnostic électronique et mécanique</b>' 
+                    : e(l.d || '—');
+                
+                let badgeHTML = '';
+                const typeLigne = (l.t || '').toLowerCase();
+                
+                if (typeLigne.includes("main d'œuvre") || typeLigne === "mo") {
+                    badgeHTML = ' <span class="fac-badge-type main-oeuvre" style="background:#fca5a5;color:#7f1d1d;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">MO</span>';
+                } else if (typeLigne === "prestation") {
+                    badgeHTML = ' <span class="fac-badge-type prestation" style="background:#fce7f3;color:#9d174d;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;margin-left:5px;">PREST</span>';
+                }
+                // Note: La condition "PIÈCE" a été volontairement supprimée pour ne plus l'afficher du tout.
+                
+                return `<tr>
+                    <td class="center" style="text-align:center;font-weight:700;">${i + 1}</td>
+                    <td>${designation}${badgeHTML}</td>
+                    <td class="center" style="text-align:center;">${q}</td>
+                    <td class="right" style="text-align:right;">${p.toLocaleString('fr-FR')}</td>
+                    <td class="right" style="text-align:right;font-weight:700;">${total.toLocaleString('fr-FR')}</td>
+                </tr>`;
+            }).join('');
+        }
     }
-}
-    // ✅ 6. TOTAUX (avec taux de TVA préservé)
+
+    // ✅ 6. TOTAUX
     const totaux = container.querySelectorAll('.fac-totaux-row');
     const ht = +fa.total_ht || 0, tva = +fa.tva || 0, ttc = +fa.total_ttc || 0;
     const tauxTVA = ht > 0 ? Math.round((tva / ht) * 100) : 0;
@@ -20792,23 +20791,40 @@ if (tbody) {
     if (totaux[1]) totaux[1].innerHTML = `<span>TVA (${tauxTVA}%) *</span><span>${tva.toLocaleString('fr-FR')}</span>`;
     if (totaux[2]) totaux[2].innerHTML = `<span>TOTAL TTC</span><span>${ttc.toLocaleString('fr-FR')}</span>`;
 
-    // ✅ 7. MOTIFS SANS RÉPÉTITION (seul « Motif de la visite » reçoit la liste)
-    const motifsText = (Array.isArray(fa.motifs) && fa.motifs.length > 0)
-        ? fa.motifs.join(', ')
-        : (fa.motif || '—');
+    // ✅ 7. MOTIFS (SUPPRESSION FORCÉE DES POINTILLÉS)
+    const motifsData = fa.motifs_obj || null;
     const obsText = fa.notes || '—';
-
-    container.querySelectorAll('.fac-motif-line').forEach(line => {
+    const motifLines = container.querySelectorAll('.fac-motif-line');
+    
+    motifLines.forEach(line => {
         const labelSpan = line.querySelector('span:first-child');
         const valueSpan = line.querySelector('span:last-child');
         if (!labelSpan || !valueSpan) return;
+        
         const label = labelSpan.textContent.trim();
-        if (label.includes('Motif'))            valueSpan.textContent = motifsText;
-        else if (label.includes('Constat') || label.includes('Travaux')) valueSpan.textContent = '—';
-        else if (label.includes('Observations')) valueSpan.textContent = obsText;
+        
+        // 🛑 SUPPRESSION GARANTIE DES POINTILLÉS VIA JS
+        valueSpan.style.borderBottom = 'none';
+        valueSpan.style.height = 'auto';
+        valueSpan.style.minHeight = '15px';
+        valueSpan.style.padding = '4px 0';
+        valueSpan.style.lineHeight = '1.5';
+        valueSpan.style.whiteSpace = 'pre-wrap';
+        
+        if (motifsData && typeof motifsData === 'object' && !Array.isArray(motifsData)) {
+            if (label.includes('Motif')) valueSpan.textContent = motifsData.motif_visite || '—';
+            else if (label.includes('Constat')) valueSpan.textContent = motifsData.constat || '—';
+            else if (label.includes('Travaux')) valueSpan.textContent = motifsData.travaux || '—';
+            else if (label.includes('Observations')) valueSpan.textContent = motifsData.observations || obsText;
+        } else {
+            const motifsText = (Array.isArray(fa.motifs) && fa.motifs.length > 0) ? fa.motifs.join(', ') : (fa.motif || '—');
+            if (label.includes('Motif')) valueSpan.textContent = motifsText;
+            else if (label.includes('Constat') || label.includes('Travaux')) valueSpan.textContent = '—';
+            else if (label.includes('Observations')) valueSpan.textContent = obsText;
+        }
     });
 
-    // ✅ 8. Ouverture de la modale + titre cohérent
+    // ✅ 8. Ouverture de la modale
     currentFactureIdForPDF = id;
     const modal = document.getElementById('modal-facture');
     if (modal) {
@@ -20817,7 +20833,7 @@ if (tbody) {
         modal.style.display = 'flex';
     }
 
-    // ✅ 9. Bouton d'export PDF réinitialisé pour une facture
+    // ✅ 9. Bouton d'export PDF
     const btnExport = modal ? modal.querySelector('.btn-primary') : null;
     if (btnExport) {
         btnExport.setAttribute('onclick', 'exporterFacturePDF()');
