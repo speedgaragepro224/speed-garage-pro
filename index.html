@@ -3689,6 +3689,101 @@ box-shadow: 0 0 15px rgba(255,26,26,0.6);
   border: 1px dashed rgba(229,9,20,.4); border-radius: 8px;
 }
 .dv-motif-empty i { font-size: 20px; color: #e50914; display: block; margin-bottom: 6px; opacity: .7; }
+/* =========================================
+   BLOC KILOMÉTRAGE — NOUVEAU VÉHICULE
+   ========================================= */
+.veh-km-block {
+  margin-top: 15px;
+}
+
+.veh-km-control {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.veh-km-btn {
+  width: 52px;
+  min-width: 52px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+  color: #ff4d6d;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.veh-km-btn:hover {
+  border-color: #ff1a1a;
+  background: linear-gradient(180deg, #2a0a0a 0%, #1a0505 100%);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 26, 26, 0.4);
+}
+
+.veh-km-btn:active {
+  transform: scale(0.94);
+}
+
+.veh-km-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.veh-km-input {
+  width: 100%;
+  height: 48px;
+  background: #000 !important;
+  color: #fff !important;
+  border: 1.5px solid #fff !important;
+  border-radius: 10px !important;
+  padding: 0 48px 0 16px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  text-align: center;
+  letter-spacing: 0.5px;
+  outline: none;
+  transition: all .2s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.veh-km-input:focus {
+  border-color: #ff1a1a !important;
+  box-shadow: 0 0 0 3px rgba(255, 26, 26, 0.15) !important;
+}
+
+.veh-km-unit {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: #a1a1aa;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .veh-km-btn {
+    width: 42px;
+    min-width: 42px;
+    height: 44px;
+    font-size: 11px;
+  }
+  .veh-km-input {
+    height: 44px;
+    font-size: 15px !important;
+  }
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -9606,171 +9701,273 @@ URL.revokeObjectURL(url);
 toast(`${liste.length} client(s) exporté(s) !`, "success");
 }
 function chercherClient(valeur){q=valeur;c_page=1;renderClients(document.getElementById('app'));}
-function ouvrirModalVehicule(id=null){
-let v={marque:"",modele:"",immat:"",carburant:"",boite:"",kilometrage:0,client_id:"",vin:"",annee:"",couleur:""};
-if(id) v=data.vehicules.find(x=>x.id===id)||v;
+function ouvrirModalVehicule(id = null) {
+  let v = {
+    marque: "", modele: "", immat: "", carburant: "", boite: "",
+    kilometrage: 0, client_id: "", vin: "", annee: "", couleur: ""
+  };
+  if (id) v = data.vehicules.find(x => x.id === id) || v;
 
-// Récupérer le client actuel si existe
-const clientActuel = v.client_id ? data.clients.find(c => c.id === v.client_id) : null;
+  // Client actuel si existe
+  const clientActuel = v.client_id
+    ? data.clients.find(c => c.id === v.client_id)
+    : null;
 
-const modal=document.createElement('div');
-modal.className='modal-overlay';
-modal.id='modal-vehicule';
-modal.innerHTML=`
-<div class="modal modal-veh-v2">
-<div class="veh-v2-header">
-<img src="${LOGO_URL}" alt="Logo" class="veh-v2-logo" onerror="this.style.display='none'">
-<button class="veh-v2-close" onclick="document.getElementById('modal-vehicule').remove()">
-<i class="fa-solid fa-xmark"></i>
-</button>
-</div>
-<div style="padding: 0 20px;">
-<div class="veh-v2-ribbon">
-<i class="fa-solid fa-car"></i>
-<h3>${id ? 'Modifier le véhicule' : 'Nouveau véhicule'}</h3>
-</div>
-</div>
-<div class="veh-v2-body">
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.id = 'modal-vehicule';
 
-<!-- SECTION 1 : CLIENT PROPRIÉTAIRE -->
-<div class="veh-v2-section">
-<div class="veh-v2-section-title"><i class="fa-solid fa-user"></i> Client propriétaire</div>
+  modal.innerHTML = `
+  <div class="modal modal-veh-v2">
 
-<div style="position:relative; margin-bottom:15px;">
-<label class="veh-v2-label"><i class="fa-solid fa-magnifying-glass"></i> Rechercher un client <span class="req">*</span></label>
-<input type="text" id="veh_client_search" class="veh-v2-input" 
-value="${clientActuel ? e(clientActuel.nom) : ''}" 
-placeholder="🔍 Tapez le nom, téléphone ou référence du client..." 
-oninput="rechercherClientVehicule(this.value)" autocomplete="off" style="padding-right:35px;">
-<i class="fa-solid fa-magnifying-glass" style="position:absolute;right:15px;top:38px;color:#a1a1aa;pointer-events:none;"></i>
-<div id="veh_client_results" style="position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid #333;border-radius:8px;max-height:200px;overflow-y:auto;z-index:100;display:none;box-shadow:0 8px 25px rgba(0,0,0,.8);"></div>
-<input type="hidden" id="veh_client_id" value="${v.client_id||''}">
-</div>
+    <!-- HEADER -->
+    <div class="veh-v2-header">
+      <img src="${LOGO_URL}" alt="Logo" class="veh-v2-logo" onerror="this.style.display='none'">
+      <button type="button" class="veh-v2-close" onclick="document.getElementById('modal-vehicule').remove()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
 
-<div id="veh_client_info" style="display:${clientActuel?'grid':'none'}; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
-<div class="veh-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span id="veh_cli_tel" style="color:#fff;">${e(clientActuel?.tel||'—')}</span></div>
-<div class="veh-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span id="veh_cli_adr" style="color:#fff;">${e(clientActuel?.adr||'—')}</span></div>
-<div class="veh-v2-badge-info"><i class="fa-solid fa-id-badge"></i> Ref : <span id="veh_cli_ref" style="color:#fff;">${e(clientActuel?.ref||'—')}</span></div>
-</div>
+    <div style="padding: 0 20px;">
+      <div class="veh-v2-ribbon">
+        <i class="fa-solid fa-car"></i>
+        <h3>${id ? 'Modifier le véhicule' : 'Nouveau véhicule'}</h3>
+      </div>
+    </div>
 
-<button type="button" class="veh-v2-btn-add-client" onclick="ouvrirModalClient(null,false);document.getElementById('modal-vehicule').style.zIndex=1000;" style="margin-top:15px;width:100%;justify-content:center;">
-<i class="fa-solid fa-user-plus"></i> Créer un nouveau client
-</button>
-</div>
+    <div class="veh-v2-body">
 
-<!-- SECTION 2 : IDENTIFICATION DU VÉHICULE -->
-<div class="veh-v2-section">
-<div class="veh-v2-section-title"><i class="fa-solid fa-id-card"></i> Identification du véhicule</div>
+      <!-- ============================================= -->
+      <!-- SECTION 1 : CLIENT PROPRIÉTAIRE               -->
+      <!-- ============================================= -->
+      <div class="veh-v2-section">
+        <div class="veh-v2-section-title">
+          <i class="fa-solid fa-user"></i> Client propriétaire
+        </div>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 5px;">
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-hashtag"></i> Immatriculation <span class="req">*</span></label>
-<input id="veh_immat" type="text" class="veh-v2-input" value="${e(v.immat)}" placeholder="Ex. : AN-1234-BC" style="text-transform:uppercase;">
-</div>
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-barcode"></i> VIN / N° de châssis</label>
-<input id="veh_vin" type="text" class="veh-v2-input" value="${e(v.vin||'')}" placeholder="17 caractères" style="text-transform:uppercase;" maxlength="17">
-</div>
-</div>
+        <div style="position:relative; margin-bottom:15px;">
+          <label class="veh-v2-label">
+            <i class="fa-solid fa-magnifying-glass"></i> Rechercher un client <span class="req">*</span>
+          </label>
+          <input type="text" id="veh_client_search" class="veh-v2-input"
+            value="${clientActuel ? e(clientActuel.nom) : ''}"
+            placeholder="🔍 Tapez le nom, téléphone ou référence du client..."
+            oninput="rechercherClientVehicule(this.value)" autocomplete="off" style="padding-right:35px;">
+          <i class="fa-solid fa-magnifying-glass"
+             style="position:absolute;right:15px;top:38px;color:#a1a1aa;pointer-events:none;"></i>
+          <div id="veh_client_results"
+               style="position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid #333;
+                      border-radius:8px;max-height:200px;overflow-y:auto;z-index:100;display:none;
+                      box-shadow:0 8px 25px rgba(0,0,0,.8);"></div>
+          <input type="hidden" id="veh_client_id" value="${v.client_id || ''}">
+        </div>
 
-<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-top:15px;">
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-car"></i> Marque <span class="req">*</span></label>
-<input id="veh_marque" type="text" class="veh-v2-input" value="${e(v.marque)}" placeholder="Ex. : TOYOTA" style="text-transform:uppercase;">
-</div>
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-layer-group"></i> Modèle <span class="req">*</span></label>
-<input id="veh_modele" type="text" class="veh-v2-input" value="${e(v.modele)}" placeholder="Ex. : RAV4" style="text-transform:uppercase;">
-</div>
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-calendar"></i> Année</label>
-<input id="veh_annee" type="number" class="veh-v2-input" value="${v.annee||''}" placeholder="2020" min="1900" max="2030">
-</div>
-</div>
-</div>
+        <div id="veh_client_info"
+             style="display:${clientActuel ? 'grid' : 'none'}; grid-template-columns:1fr 1fr 1fr;
+                    gap:8px; margin-top:10px;">
+          <div class="veh-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span id="veh_cli_tel" style="color:#fff;">${e(clientActuel?.tel || '—')}</span></div>
+          <div class="veh-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span id="veh_cli_adr" style="color:#fff;">${e(clientActuel?.adr || '—')}</span></div>
+          <div class="veh-v2-badge-info"><i class="fa-solid fa-id-badge"></i> Ref : <span id="veh_cli_ref" style="color:#fff;">${e(clientActuel?.ref || '—')}</span></div>
+        </div>
 
-<!-- SECTION 3 : CARACTÉRISTIQUES TECHNIQUES -->
-<div class="veh-v2-section">
-<div class="veh-v2-section-title"><i class="fa-solid fa-gears"></i> Caractéristiques techniques</div>
+        <button type="button" class="veh-v2-btn-add-client"
+          onclick="ouvrirModalClient(null,false);document.getElementById('modal-vehicule').style.zIndex=1000;"
+          style="margin-top:15px;width:100%;justify-content:center;">
+          <i class="fa-solid fa-user-plus"></i> Créer un nouveau client
+        </button>
+      </div>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 5px;">
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-gas-pump"></i> Carburant <span class="req">*</span></label>
-<select id="veh_carburant" class="veh-v2-input">
-<option value="">-- Choisir --</option>
-<option value="Essence" ${v.carburant==='Essence'?'selected':''}>⛽ Essence</option>
-<option value="Diesel" ${v.carburant==='Diesel'?'selected':''}>🛢️ Diesel</option>
-<option value="Hybride" ${v.carburant==='Hybride'?'selected':''}>🔋 Hybride</option>
-<option value="Électrique" ${v.carburant==='Électrique'?'selected':''}>⚡ Électrique</option>
-</select>
-</div>
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-gears"></i> Boîte de vitesse</label>
-<select id="veh_boite" class="veh-v2-input">
-<option value="">-- Choisir --</option>
-<option value="Manuelle" ${v.boite==='Manuelle'?'selected':''}>⚙️ Manuelle</option>
-<option value="Automatique" ${v.boite==='Automatique'?'selected':''}>🔄 Automatique</option>
-</select>
-</div>
-<div>
-<label class="veh-v2-label"><i class="fa-solid fa-palette"></i> Couleur</label>
-<input id="veh_couleur" type="text" class="veh-v2-input" value="${e(v.couleur||'')}" placeholder="Ex. : Blanc">
-</div>
-</div>
+      <!-- ============================================= -->
+      <!-- SECTION 2 : IDENTIFICATION DU VÉHICULE         -->
+      <!-- ============================================= -->
+      <div class="veh-v2-section">
+        <div class="veh-v2-section-title">
+          <i class="fa-solid fa-id-card"></i> Identification du véhicule
+        </div>
 
-<div style="margin-top:15px;">
-<label class="veh-v2-label"><i class="fa-solid fa-gauge-high"></i> Kilométrage actuel (km) <span class="req">*</span></label>
-<div style="display:flex;align-items:center;gap:10px;">
-<button type="button" class="stock-qte-btn" onclick="changeVehKm(-1000)" style="width:45px;">−1k</button>
-<button type="button" class="stock-qte-btn" onclick="changeVehKm(-100)" style="width:45px;">−100</button>
-<input id="veh_km" type="number" class="veh-v2-input" value="${v.kilometrage||0}" placeholder="0" min="0" style="text-align:center;font-size:18px;font-weight:900;">
-<button type="button" class="stock-qte-btn" onclick="changeVehKm(100)" style="width:45px;">+100</button>
-<button type="button" class="stock-qte-btn" onclick="changeVehKm(1000)" style="width:45px;">+1k</button>
-</div>
-</div>
-</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 5px;">
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-hashtag"></i> Immatriculation <span class="req">*</span></label>
+            <input id="veh_immat" type="text" class="veh-v2-input"
+              value="${e(v.immat)}" placeholder="Ex. : AN-1234-BC" style="text-transform:uppercase;">
+          </div>
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-barcode"></i> VIN / N° de châssis</label>
+            <input id="veh_vin" type="text" class="veh-v2-input"
+              value="${e(v.vin || '')}" placeholder="17 caractères" style="text-transform:uppercase;" maxlength="17">
+          </div>
+        </div>
 
-<!-- SECTION 4 : RÉSUMÉ VISUEL -->
-<div class="veh-v2-section" style="background:rgba(255,26,26,0.05);border-color:#ff1a1a;">
-<div class="veh-v2-section-title"><i class="fa-solid fa-circle-info"></i> Résumé</div>
-<div id="veh_resume" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:#fff;">
-<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
-<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Client</div>
-<div id="resume_client" style="font-weight:700;margin-top:3px;">${clientActuel?e(clientActuel.nom):'— Non sélectionné —'}</div>
-</div>
-<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
-<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Immatriculation</div>
-<div id="resume_immat" style="font-weight:700;margin-top:3px;">${e(v.immat||'—')}</div>
-</div>
-<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
-<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Marque / Modèle</div>
-<div id="resume_marque" style="font-weight:700;margin-top:3px;">${e(v.marque||'')} ${e(v.modele||'')}</div>
-</div>
-<div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
-<div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Kilométrage</div>
-<div id="resume_km" style="font-weight:700;margin-top:3px;">${v.kilometrage?v.kilometrage.toLocaleString('fr-FR')+' km':'—'}</div>
-</div>
-</div>
-</div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-top:15px;">
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-car"></i> Marque <span class="req">*</span></label>
+            <input id="veh_marque" type="text" class="veh-v2-input"
+              value="${e(v.marque)}" placeholder="Ex. : TOYOTA" style="text-transform:uppercase;">
+          </div>
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-layer-group"></i> Modèle <span class="req">*</span></label>
+            <input id="veh_modele" type="text" class="veh-v2-input"
+              value="${e(v.modele)}" placeholder="Ex. : RAV4" style="text-transform:uppercase;">
+          </div>
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-calendar"></i> Année</label>
+            <input id="veh_annee" type="number" class="veh-v2-input"
+              value="${v.annee || ''}" placeholder="2020" min="1900" max="2030">
+          </div>
+        </div>
+      </div>
 
-</div>
+      <!-- ============================================= -->
+      <!-- SECTION 3 : CARACTÉRISTIQUES TECHNIQUES        -->
+      <!-- ============================================= -->
+      <div class="veh-v2-section">
+        <div class="veh-v2-section-title">
+          <i class="fa-solid fa-gears"></i> Caractéristiques techniques
+        </div>
 
-<div class="veh-v2-footer">
-<button type="button" class="veh-v2-btn-annuler" onclick="document.getElementById('modal-vehicule').remove()">
-<i class="fa-solid fa-circle-xmark"></i> Annuler
-</button>
-<button type="button" class="veh-v2-btn-save" onclick="sauvegarderVehicule('${id||''}')">
-<i class="fa-solid fa-floppy-disk"></i> ${id ? 'Mettre à jour' : 'Enregistrer le véhicule'}
-</button>
-</div>
-</div>`;
-document.body.appendChild(modal);
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 5px;">
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-gas-pump"></i> Carburant <span class="req">*</span></label>
+            <select id="veh_carburant" class="veh-v2-input">
+              <option value="">-- Choisir --</option>
+              <option value="Essence"    ${v.carburant === 'Essence'    ? 'selected' : ''}>⛽ Essence</option>
+              <option value="Diesel"     ${v.carburant === 'Diesel'     ? 'selected' : ''}>🛢️ Diesel</option>
+              <option value="Hybride"    ${v.carburant === 'Hybride'    ? 'selected' : ''}>🔋 Hybride</option>
+              <option value="Électrique" ${v.carburant === 'Électrique' ? 'selected' : ''}>⚡ Électrique</option>
+            </select>
+          </div>
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-gears"></i> Boîte de vitesse</label>
+            <select id="veh_boite" class="veh-v2-input">
+              <option value="">-- Choisir --</option>
+              <option value="Manuelle"    ${v.boite === 'Manuelle'    ? 'selected' : ''}>⚙️ Manuelle</option>
+              <option value="Automatique" ${v.boite === 'Automatique' ? 'selected' : ''}>🔄 Automatique</option>
+            </select>
+          </div>
+          <div>
+            <label class="veh-v2-label"><i class="fa-solid fa-palette"></i> Couleur</label>
+            <input id="veh_couleur" type="text" class="veh-v2-input"
+              value="${e(v.couleur || '')}" placeholder="Ex. : Blanc">
+          </div>
+        </div>
 
-// Auto-maj du résumé à chaque saisie
-['veh_immat','veh_marque','veh_modele','veh_km'].forEach(id => {
-const el = document.getElementById(id);
-if(el) el.addEventListener('input', majResumeVehicule);
-});
+        <!-- ============== KILOMÉTRAGE (NOUVEAU DESIGN) ============== -->
+        <div class="veh-km-block">
+          <label class="veh-v2-label">
+            <i class="fa-solid fa-gauge-high"></i> Kilométrage actuel (km) <span class="req">*</span>
+          </label>
+
+          <div class="veh-km-control">
+            <button type="button" class="veh-km-btn" onclick="changeVehKm(-1000)" title="-1000">−1k</button>
+            <button type="button" class="veh-km-btn" onclick="changeVehKm(-100)"  title="-100">−100</button>
+
+            <div class="veh-km-input-wrap">
+              <input id="veh_km" type="text" inputmode="numeric"
+                class="veh-v2-input veh-km-input"
+                value="${(v.kilometrage || 0).toLocaleString('fr-FR').replace(/\u202f/g,' ')}"
+                placeholder="0">
+              <span class="veh-km-unit">km</span>
+            </div>
+
+            <button type="button" class="veh-km-btn" onclick="changeVehKm(100)"  title="+100">+100</button>
+            <button type="button" class="veh-km-btn" onclick="changeVehKm(1000)" title="+1000">+1k</button>
+          </div>
+        </div>
+        <!-- ============== /KILOMÉTRAGE ============== -->
+
+      </div>
+
+      <!-- ============================================= -->
+      <!-- SECTION 4 : RÉSUMÉ VISUEL                      -->
+      <!-- ============================================= -->
+      <div class="veh-v2-section" style="background:rgba(255,26,26,0.05);border-color:#ff1a1a;">
+        <div class="veh-v2-section-title">
+          <i class="fa-solid fa-circle-info"></i> Résumé
+        </div>
+
+        <div id="veh_resume"
+             style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:#fff;">
+          <div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+            <div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Client</div>
+            <div id="resume_client" style="font-weight:700;margin-top:3px;">
+              ${clientActuel ? e(clientActuel.nom) : '— Non sélectionné —'}
+            </div>
+          </div>
+          <div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+            <div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Immatriculation</div>
+            <div id="resume_immat" style="font-weight:700;margin-top:3px;">${e(v.immat || '—')}</div>
+          </div>
+          <div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+            <div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Marque / Modèle</div>
+            <div id="resume_marque" style="font-weight:700;margin-top:3px;">${e(v.marque || '')} ${e(v.modele || '')}</div>
+          </div>
+          <div style="background:rgba(0,0,0,.3);padding:10px;border-radius:6px;">
+            <div style="color:#a1a1aa;font-size:10px;text-transform:uppercase;">Kilométrage</div>
+            <div id="resume_km" style="font-weight:700;margin-top:3px;">
+              ${v.kilometrage ? v.kilometrage.toLocaleString('fr-FR') + ' km' : '—'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="veh-v2-footer">
+      <button type="button" class="veh-v2-btn-annuler"
+        onclick="document.getElementById('modal-vehicule').remove()">
+        <i class="fa-solid fa-circle-xmark"></i> Annuler
+      </button>
+      <button type="button" class="veh-v2-btn-save" onclick="sauvegarderVehicule('${id || ''}')">
+        <i class="fa-solid fa-floppy-disk"></i> ${id ? 'Mettre à jour' : 'Enregistrer le véhicule'}
+      </button>
+    </div>
+
+  </div>`;
+
+  document.body.appendChild(modal);
+
+  // Auto-maj du résumé à chaque saisie
+  ['veh_immat', 'veh_marque', 'veh_modele', 'veh_km'].forEach(idChamp => {
+    const el = document.getElementById(idChamp);
+    if (el) el.addEventListener('input', majResumeVehicule);
+  });
+
+  // ✅ Initialisation du champ km (formaté)
+  setTimeout(() => {
+    setVehKm(v.kilometrage || 0);
+  }, 50);
+}
+
+// =========================================================
+// HELPERS KILOMÉTRAGE
+// =========================================================
+
+function getVehKm() {
+  const el = document.getElementById('veh_km');
+  if (!el) return 0;
+  return parseInt(String(el.value).replace(/[^0-9]/g, ''), 10) || 0;
+}
+
+function setVehKm(val) {
+  const el = document.getElementById('veh_km');
+  if (!el) return;
+
+  const n = Math.max(0, parseInt(val, 10) || 0);
+  el.value = n.toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+
+  // Mise à jour du résumé
+  const resKm = document.getElementById('resume_km');
+  if (resKm) resKm.textContent = n ? `${n.toLocaleString('fr-FR')} km` : '—';
+}
+
+function changeVehKm(delta) {
+  setVehKm(getVehKm() + delta);
+}
+
+// À appeler dans sauvegarderVehicule au lieu de lire input.value directement
+function lireVehKm() {
+  return getVehKm();
 }
 
 // ========================================
@@ -9868,86 +10065,120 @@ if(results && input && !results.contains(e.target) && e.target !== input){
 results.style.display = 'none';
 }
 });
-async function sauvegarderVehicule(id){
-    // Récupération des valeurs
-    const clientId = document.getElementById('veh_client_id')?.value;
-    const immat = document.getElementById('veh_immat')?.value.trim().toUpperCase();
-    const marque = document.getElementById('veh_marque')?.value.trim().toUpperCase();
-    const modele = document.getElementById('veh_modele')?.value.trim().toUpperCase();
-    const vin = document.getElementById('veh_vin')?.value.trim().toUpperCase();
-    const carburant = document.getElementById('veh_carburant')?.value;
-    const boite = document.getElementById('veh_boite')?.value;
-    const portes = +document.getElementById('veh_portes')?.value || null;  // ✅ Colonne existante
-    const km = +document.getElementById('veh_km')?.value || 0;
+// =========================================================
+// SAUVEGARDE VÉHICULE (CREATE / UPDATE)
+// =========================================================
+async function sauvegarderVehicule(id) {
+  // ============================================
+  // 1) RÉCUPÉRATION DES VALEURS
+  // ============================================
+  const clientId  = document.getElementById('veh_client_id')?.value || "";
+  const immat     = (document.getElementById('veh_immat')?.value || "").trim().toUpperCase();
+  const marque    = (document.getElementById('veh_marque')?.value || "").trim().toUpperCase();
+  const modele    = (document.getElementById('veh_modele')?.value || "").trim().toUpperCase();
+  const vin       = (document.getElementById('veh_vin')?.value || "").trim().toUpperCase();
+  const carburant = document.getElementById('veh_carburant')?.value || "";
+  const boite     = document.getElementById('veh_boite')?.value || "";
+  const couleur   = (document.getElementById('veh_couleur')?.value || "").trim();
+  const anneeRaw  = document.getElementById('veh_annee')?.value;
+  const annee     = anneeRaw ? parseInt(anneeRaw, 10) || null : null;
+  const portes    = parseInt(document.getElementById('veh_portes')?.value, 10) || null;
 
-    // Validations
-    if(!clientId){ toast("❌ Veuillez sélectionner un client.", "error"); return; }
-    if(!immat){ toast("❌ L'immatriculation est obligatoire.", "error"); return; }
-    if(!marque){ toast("❌ La marque est obligatoire.", "error"); return; }
-    if(!modele){ toast("❌ Le modèle est obligatoire.", "error"); return; }
-    if(!carburant){ toast("❌ Le carburant est obligatoire.", "error"); return; }
+  // ✅ Kilométrage : on utilise le helper (gère les espaces "1 234")
+  const km = (typeof lireVehKm === 'function')
+    ? lireVehKm()
+    : (parseInt(String(document.getElementById('veh_km')?.value || '0').replace(/[^0-9]/g, ''), 10) || 0);
 
-    // Vérification VIN (17 caractères)
-    if(vin && vin.length !== 17){
-        toast("⚠️ Le VIN doit contenir 17 caractères.", "error");
-        return;
+  // ============================================
+  // 2) VALIDATIONS
+  // ============================================
+  if (!clientId) { toast("❌ Veuillez sélectionner un client.", "error"); return; }
+  if (!immat)    { toast("❌ L'immatriculation est obligatoire.", "error"); return; }
+  if (!marque)   { toast("❌ La marque est obligatoire.", "error"); return; }
+  if (!modele)   { toast("❌ Le modèle est obligatoire.", "error"); return; }
+  if (!carburant){ toast("❌ Le carburant est obligatoire.", "error"); return; }
+
+  if (vin && vin.length !== 17) {
+    toast("⚠️ Le VIN doit contenir 17 caractères.", "error");
+    return;
+  }
+
+  if (annee && (annee < 1900 || annee > new Date().getFullYear() + 2)) {
+    toast("⚠️ L'année semble invalide.", "error");
+    return;
+  }
+
+  // ============================================
+  // 3) VÉRIFICATION DOUBLON IMMATRICULATION
+  // ============================================
+  const doublon = data.vehicules.find(v =>
+    String(v.immat || "").toUpperCase() === immat && v.id !== id
+  );
+  if (doublon) {
+    const clientDoublon = data.clients.find(c => c.id === doublon.client_id);
+    if (!confirm(`⚠️ Ce véhicule (${immat}) existe déjà pour ${clientDoublon?.nom || 'un autre client'}. Continuer quand même ?`)) {
+      return;
+    }
+  }
+
+  // ============================================
+  // 4) PAYLOAD SUPABASE
+  // ============================================
+  const payload = {
+    client_id:    clientId,
+    immat,
+    marque,
+    modele,
+    vin:          vin || null,
+    carburant,
+    boite:        boite || null,
+    couleur:      couleur || null,
+    annee:        annee,
+    portes:       portes,
+    kilometrage:  km
+  };
+
+  // ============================================
+  // 5) EXÉCUTION
+  // ============================================
+  const btn = document.querySelector('.veh-v2-btn-save');
+  const btnOriginalHTML = btn ? btn.innerHTML : '';
+  const btnOriginalDisabled = btn ? btn.disabled : false;
+
+  try {
+    if (btn) {
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
+      btn.disabled = true;
     }
 
-    // Vérification doublon immatriculation (sauf si modification du même véhicule)
-    const doublon = data.vehicules.find(v => 
-        v.immat.toUpperCase() === immat && v.id !== id
-    );
-    if(doublon){
-        const clientDoublon = data.clients.find(c => c.id === doublon.client_id);
-        if(!confirm(`⚠️ Ce véhicule (${immat}) existe déjà pour ${clientDoublon?.nom||'un autre client'}. Continuer quand même ?`)){
-            return;
-        }
+    if (id) {
+      const { error } = await supa.from("vehicules").update(payload).eq("id", id);
+      if (error) throw error;
+      await jlog("Modification véhicule", immat, `${marque} ${modele}`);
+      toast("✅ Véhicule modifié !");
+    } else {
+      const { error } = await supa.from("vehicules").insert(payload);
+      if (error) throw error;
+      await jlog("Ajout véhicule", `${marque} ${modele} (${immat})`, "");
+      toast("✅ Véhicule enregistré !");
     }
 
-    // ✅ PAYLOAD CORRIGÉ : uniquement les colonnes qui existent dans la table
-    const payload = {
-        client_id: clientId,
-        immat,
-        marque,
-        modele,
-        vin: vin || null,
-        carburant,
-        boite: boite || null,
-        portes: portes,
-        kilometrage: km
-    };
+    // Fermeture du modal
+    const modal = document.getElementById('modal-vehicule');
+    if (modal) modal.remove();
 
-    try{
-        // Bouton en chargement
-        const btn = document.querySelector('.veh-v2-btn-save');
-        if(btn){
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
-            btn.disabled = true;
-        }
+    // Rafraîchissement
+    if (typeof loadAllData === 'function') await loadAllData();
 
-        if(id){
-            const {error} = await supa.from("vehicules").update(payload).eq("id", id);
-            if(error) throw error;
-            await jlog("Modification véhicule", immat, `${marque} ${modele}`);
-            toast("✅ Véhicule modifié !");
-        } else {
-            const {error} = await supa.from("vehicules").insert(payload);
-            if(error) throw error;
-            await jlog("Ajout véhicule", `${marque} ${modele} (${immat})`, "");
-            toast("✅ Véhicule enregistré !");
-        }
+  } catch (err) {
+    console.error("Erreur sauvegarde véhicule:", err);
+    toast("❌ Erreur : " + err.message, "error");
 
-        document.getElementById('modal-vehicule').remove();
-        await loadAllData();
-    } catch(err){
-        console.error("Erreur sauvegarde véhicule:", err);
-        toast("❌ Erreur : " + err.message, "error");
-        const btn = document.querySelector('.veh-v2-btn-save');
-        if(btn){
-            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer le véhicule';
-            btn.disabled = false;
-        }
+    if (btn) {
+      btn.innerHTML = btnOriginalHTML || '<i class="fa-solid fa-floppy-disk"></i> Enregistrer le véhicule';
+      btn.disabled = btnOriginalDisabled;
     }
+  }
 }
 
 function renderVehicules(A){
@@ -10849,22 +11080,63 @@ const valMO=inputMO?(+inputMO.value.replace(/\s/g,'')||0):(dLignesMO[0]?.p||0);
 return htPieces+valMO;
 }
 function updateDevisTotals(){
-const htPieces=dLignes.reduce((a,x)=>a+(+x.q||0)*(+x.p||0),0);
-const inputMO=document.getElementById('dv_mo_unique');
-const valMO=inputMO?(+inputMO.value.replace(/\s/g,'')||0):(dLignesMO[0]?.p||0);
-const ht=htPieces+valMO;
-const tv=+(data.params.tva_taux||18);
-const tva=ht*tv/100;
-const ttc=ht+tva;
-const acompteVal=$("dv_acompte")?.value;
-const acompte=(acompteVal!==""&&acompteVal!==undefined)?(+acompteVal.replace(/\s/g,'')||0):(+dMemo.acompte||0);
-const reste=ttc-acompte;
-if($("dv_tot_pieces")) $("dv_tot_pieces").textContent=f(htPieces);
-if($("dv_tot_mo")) $("dv_tot_mo").textContent=f(valMO);
-if($("dv_tot_ht")) $("dv_tot_ht").textContent=f(ht);
-if($("dv_tot_tva")) $("dv_tot_tva").textContent=f(tva);
-if($("dv_tot_ttc")) $("dv_tot_ttc").textContent=f(ttc);
-if($("dv_reste")) $("dv_reste").textContent=f(reste>0?reste:0);
+    // ========================================
+    // 1. SYNCHRONISER dLignes depuis les inputs (au cas où)
+    // ========================================
+    dLignes.forEach((ligne, i) => {
+        const inputQ = document.getElementById('dv_q_' + i);
+        const inputP = document.getElementById('dv_p_' + i);
+        const inputT = document.getElementById('dv_t_' + i);
+        
+        if (inputQ) ligne.q = +inputQ.value.replace(/\s/g, '') || 0;
+        if (inputP) ligne.p = +inputP.value.replace(/\s/g, '') || 0;
+        
+        // Recalcul du total de la ligne
+        const totalLigne = (+ligne.q || 0) * (+ligne.p || 0);
+        ligne.t = totalLigne;
+        
+        // Mise à jour de l'affichage du champ TOTAL
+        if (inputT) {
+            inputT.value = totalLigne.toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+        }
+    });
+
+    // ========================================
+    // 2. CALCUL DES TOTAUX GLOBAUX
+    // ========================================
+    const htPieces = dLignes.reduce((a, x) => a + (+x.q || 0) * (+x.p || 0), 0);
+    const inputMO = document.getElementById('dv_mo_unique');
+    const valMO = inputMO ? (+inputMO.value.replace(/\s/g, '') || 0) : (dLignesMO[0]?.p || 0);
+    const ht = htPieces + valMO;
+    const tv = +(data.params.tva_taux || 18);
+    const tva = ht * tv / 100;
+    const ttc = ht + tva;
+    const acompteVal = $("dv_acompte")?.value;
+    const acompte = (acompteVal !== "" && acompteVal !== undefined) 
+        ? (+acompteVal.replace(/\s/g, '') || 0) 
+        : (+dMemo.acompte || 0);
+    const reste = ttc - acompte;
+
+    // ========================================
+    // 3. MISE À JOUR DES TOTAUX GLOBAUX (récap)
+    // ========================================
+    if ($("dv_tot_pieces")) $("dv_tot_pieces").textContent = f(htPieces);
+    if ($("dv_tot_mo")) $("dv_tot_mo").textContent = f(valMO);
+    if ($("dv_tot_ht")) $("dv_tot_ht").textContent = f(ht);
+    if ($("dv_tot_tva")) $("dv_tot_tva").textContent = f(tva);
+    if ($("dv_tot_ttc")) $("dv_tot_ttc").textContent = f(ttc);
+    if ($("dv_reste")) $("dv_reste").textContent = f(reste > 0 ? reste : 0);
+
+    // ========================================
+    // 4. MISE À JOUR DE LA PROGRESSION PAIEMENT
+    // ========================================
+    const elProgression = document.getElementById('dv_progression_bar');
+    const elProgressionText = document.getElementById('dv_progression_text');
+    if (elProgression && ttc > 0) {
+        const pct = Math.min(100, (acompte / ttc) * 100);
+        elProgression.style.width = pct + '%';
+        if (elProgressionText) elProgressionText.textContent = pct.toFixed(0) + '% payé';
+    }
 }
 // =============================================
 // FONCTIONS MANQUANTES POUR LE DEVIS
@@ -11139,360 +11411,557 @@ document.getElementById('tab-mo').style.display     = t === 'mo'     ? 'block' :
 document.getElementById('btn-tab-pieces').classList.toggle('active', t === 'pieces');
 document.getElementById('btn-tab-mo').classList.toggle('active',     t === 'mo');
 }
+// ========================================
+// MISE À JOUR INSTANTANÉE DES TOTAUX
+// ========================================
+function updateDevisTotals() {
+  const tv = +(data.params.tva_taux || 18);
+
+  // 1) Total pièces
+  const htPieces = dLignes.reduce(
+    (a, x) => a + (parseFloat(x.q) || 0) * (parseFloat(x.p) || 0),
+    0
+  );
+
+  // 2) Main d'œuvre (champ unique)
+  const valMO = parseFloat(dLignesMO[0]?.p) || 0;
+
+  // 3) Calculs
+  const ht      = htPieces + valMO;
+  const tva     = ht * tv / 100;
+  const ttc     = ht + tva;
+  const acompte = parseFloat(dMemo.acompte) || 0;
+  const reste   = Math.max(ttc - acompte, 0);
+
+  // 4) Mise à jour ciblée des cellules de total (aucun re-render)
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = f(val);
+  };
+
+  set('dv_tot_pieces', htPieces);
+  set('dv_tot_mo',     valMO);
+  set('dv_tot_ht',     ht);
+  set('dv_tot_tva',    tva);
+  set('dv_tot_ttc',    ttc);
+  set('dv_reste',      reste);
+
+  // 5) Total de chaque ligne pièce
+  document.querySelectorAll('#tab-pieces .dv-ligne-total').forEach((cell, i) => {
+    const l = dLignes[i];
+    if (!l) return;
+    const total = (parseFloat(l.q) || 0) * (parseFloat(l.p) || 0);
+    cell.value = total.toLocaleString('fr-FR');
+  });
+
+  // 6) Barre de progression acompte
+  const bar = document.querySelector('.devis-v2-recap .dv-progress-bar');
+  if (bar) bar.style.width = (ttc > 0 ? (acompte / ttc) * 100 : 0) + '%';
+
+  const pctLabel = document.querySelector('.devis-v2-recap .dv-progress-pct');
+  if (pctLabel) pctLabel.textContent = (ttc > 0 ? ((acompte / ttc) * 100).toFixed(0) : 0) + '% payé';
+}
+// ========================================
+// AJOUT / SUPPRESSION DE LIGNES PIÈCES SANS RE-RENDER
+// ========================================
+
+function ajouterLignePieceDevis() {
+  if (typeof sauverMainOeuvreAvantRenderDevis === 'function') {
+    sauverMainOeuvreAvantRenderDevis();
+  }
+
+  dLignes.push({ d: '', q: 1, p: 0 });
+  const i = dLignes.length - 1;
+
+  const tbody = document.querySelector('#tab-pieces tbody');
+  if (!tbody) return;
+
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="text-align:center;color:#a1a1aa;font-weight:bold;">${i + 1}</td>
+    <td>
+      <div style="display:flex;gap:6px; width:100%;">
+        <input list="stock_list_${i}" id="dv_d_${i}" value=""
+          oninput="rechercherPieceDevis(${i},this.value)"
+          placeholder="Désignation..." class="devis-v2-input" style="padding:8px;width:100%;">
+        <button type="button" onclick="showStockPicker(${i},'devis')"
+          class="btn btn-secondary"
+          style="padding:0 10px;background:#333;border:none;border-radius:6px;color:#fff;cursor:pointer;">
+          <i class="fa-solid fa-box-open"></i>
+        </button>
+      </div>
+      <datalist id="stock_list_${i}">
+        ${data.stock.map(s => `<option value="${e(s.nom)}">${f(s.prix)}</option>`).join("")}
+      </datalist>
+    </td>
+    <td style="width:110px; text-align:center;">
+      <input type="number" value="1" min="1"
+        oninput="dLignes[${i}].q=+this.value;updateDevisTotals();"
+        class="devis-v2-input" style="text-align:center; padding:8px;">
+    </td>
+    <td>
+      <input id="dv_p_${i}" type="text" value=""
+        oninput="dLignes[${i}].p=+(this.value.replace(/\\s/g,''));updateDevisTotals();"
+        class="devis-v2-input" style="text-align:right;padding:8px;">
+    </td>
+    <td>
+      <input type="text" value="0"
+        class="devis-v2-input dv-ligne-total"
+        style="text-align:right;padding:8px;background:#fff !important;color:#000 !important;font-weight:900;" readonly>
+    </td>
+    <td>
+      <button class="btn btn-icon btn-danger"
+        onclick="supprimerLignePieceDevis(${i})"
+        style="padding:8px;width:100%;background:#ff1a1a;border:none;border-radius:6px;color:#fff;cursor:pointer;">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+
+  tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const newInput = tr.querySelector(`#dv_d_${i}`);
+  if (newInput) {
+    setTimeout(() => newInput.focus(), 100);
+  }
+
+  updateDevisTotals();
+}
+
+function supprimerLignePieceDevis(i) {
+  dLignes.splice(i, 1);
+
+  if (dLignes.length === 0) {
+    dLignes.push({ d: '', q: 1, p: 0 });
+    renderFormulaireDevis(document.getElementById('contenu-devis'));
+    return;
+  }
+
+  const tbody = document.querySelector('#tab-pieces tbody');
+  if (tbody && tbody.children[i]) {
+    tbody.children[i].remove();
+  }
+
+  Array.from(tbody.children).forEach((tr, idx) => {
+    const numCell = tr.children[0];
+    if (numCell) numCell.textContent = idx + 1;
+
+    tr.querySelectorAll('input, button, datalist').forEach(el => {
+      if (el.id) el.id = el.id.replace(/\d+$/, idx);
+      if (el.getAttribute('list')) el.setAttribute('list', `stock_list_${idx}`);
+      if (el.getAttribute('oninput')) {
+        el.setAttribute('oninput',
+          el.getAttribute('oninput')
+            .replace(/\[\d+\]/g, `[${idx}]`)
+            .replace(/\(\d+,/g, `(${idx},`)
+        );
+      }
+      if (el.getAttribute('onclick')) {
+        el.setAttribute('onclick',
+          el.getAttribute('onclick').replace(/\(\d+,/g, `(${idx},`)
+        );
+      }
+    });
+  });
+
+  updateDevisTotals();
+}
+
+function viderPiecesDevis() {
+  if (typeof sauverMainOeuvreAvantRenderDevis === 'function') {
+    sauverMainOeuvreAvantRenderDevis();
+  }
+
+  dLignes = [{ d: '', q: 1, p: 0 }];
+  renderFormulaireDevis(document.getElementById('contenu-devis'));
+}
+
+// ========================================
+// RENDU DU FORMULAIRE DEVIS
+// ========================================
+
 function renderFormulaireDevis(container){
-const tv = +(data.params.tva_taux || 18);
-const htPieces = dLignes.reduce((a, x) => a + (parseFloat(x.q) || 0) * (parseFloat(x.p) || 0), 0);
-const valMO    = parseFloat(dLignesMO[0]?.p) || 0;
-const ht       = htPieces + valMO;
-const tva      = ht * tv / 100;
-const ttc      = ht + tva;
-const acompte  = parseFloat(dMemo.acompte) || 0;
-const reste    = ttc - acompte;
-const cl = data.clients.find(c => c.id === dMemo.client) || {};
-const v  = data.vehicules.find(x => x.immat === dMemo.immat) || {};
+  const tv = +(data.params.tva_taux || 18);
+  const htPieces = dLignes.reduce((a, x) => a + (parseFloat(x.q) || 0) * (parseFloat(x.p) || 0), 0);
+  const valMO    = parseFloat(dLignesMO[0]?.p) || 0;
+  const ht       = htPieces + valMO;
+  const tva      = ht * tv / 100;
+  const ttc      = ht + tva;
+  const acompte  = parseFloat(dMemo.acompte) || 0;
+  const reste    = Math.max(ttc - acompte, 0);
+  const cl = data.clients.find(c => c.id === dMemo.client) || {};
+  const v  = data.vehicules.find(x => x.immat === dMemo.immat) || {};
 
-// KPI en temps réel
-const facturesAujourdhui = data.factures.filter(fa => fa.date_emission === new Date().toISOString().slice(0,10)).length;
-const caAujourdhui = data.factures.filter(fa => fa.date_emission === new Date().toISOString().slice(0,10)).reduce((a,fa) => a + (+fa.total_ttc||0), 0);
-const moyenneFacture = data.factures.length > 0 ? data.factures.reduce((a,fa) => a + (+fa.total_ttc||0), 0) / data.factures.length : 0;
+  // KPI en temps réel
+  const facturesAujourdhui = data.factures.filter(fa => fa.date_emission === new Date().toISOString().slice(0,10)).length;
+  const caAujourdhui = data.factures.filter(fa => fa.date_emission === new Date().toISOString().slice(0,10)).reduce((a,fa) => a + (+fa.total_ttc||0), 0);
+  const moyenneFacture = data.factures.length > 0 ? data.factures.reduce((a,fa) => a + (+fa.total_ttc||0), 0) / data.factures.length : 0;
 
-// Icônes par catégorie de motifs
-const motifIcons = {
-"Entretien périodique": "fa-oil-can",
-"Moteur": "fa-engine",
-"Embrayage et boîte de vitesses": "fa-gears",
-"Freinage": "fa-circle-stop",
-"Suspension et direction": "fa-arrows-up-down",
-"Pneumatiques et roues": "fa-circle",
-"Électricité et électronique": "fa-bolt",
-"Diagnostic électronique": "fa-laptop-code",
-"Climatisation et refroidissement": "fa-snowflake",
-"Injection et alimentation carburant": "fa-gas-pump",
-"Échappement et antipollution": "fa-smog",
-"Carrosserie et vitrage": "fa-car-side",
-"Transmission et 4 roues motrices": "fa-link",
-"Services complémentaires": "fa-star"
-};
+  // Icônes par catégorie de motifs
+  const motifIcons = {
+    "Entretien périodique": "fa-oil-can",
+    "Moteur": "fa-engine",
+    "Embrayage et boîte de vitesses": "fa-gears",
+    "Freinage": "fa-circle-stop",
+    "Suspension et direction": "fa-arrows-up-down",
+    "Pneumatiques et roues": "fa-circle",
+    "Électricité et électronique": "fa-bolt",
+    "Diagnostic électronique": "fa-laptop-code",
+    "Climatisation et refroidissement": "fa-snowflake",
+    "Injection et alimentation carburant": "fa-gas-pump",
+    "Échappement et antipollution": "fa-smog",
+    "Carrosserie et vitrage": "fa-car-side",
+    "Transmission et 4 roues motrices": "fa-link",
+    "Services complémentaires": "fa-star"
+  };
 
-// Icônes modes de paiement
-const modeIcons = {
-'Espèces': {icon:'fa-money-bill-wave', color:'#10b981', bg:'rgba(16,185,129,.15)'},
-'Orange Money': {icon:'fa-mobile-screen', color:'#f59e0b', bg:'rgba(245,158,11,.15)'},
-'Virement Bancaire': {icon:'fa-building-columns', color:'#3b82f6', bg:'rgba(59,130,246,.15)'},
-'Chèque': {icon:'fa-money-check', color:'#7c3aed', bg:'rgba(124,58,247,.15)'}
-};
+  // Icônes modes de paiement
+  const modeIcons = {
+    'Espèces': {icon:'fa-money-bill-wave', color:'#10b981', bg:'rgba(16,185,129,.15)'},
+    'Orange Money': {icon:'fa-mobile-screen', color:'#f59e0b', bg:'rgba(245,158,11,.15)'},
+    'Virement Bancaire': {icon:'fa-building-columns', color:'#3b82f6', bg:'rgba(59,130,246,.15)'},
+    'Chèque': {icon:'fa-money-check', color:'#7c3aed', bg:'rgba(124,58,247,.15)'}
+  };
 
-let html = '';
+  let html = '';
 
-// HEADER avec KPI
-html += `<div class="devis-v2-header">
-<div style="display:flex; align-items:center; gap:15px;">
-<img src="${LOGO_URL}" alt="Logo" class="devis-v2-logo" onerror="this.style.display='none'">
-<div>
-<h2 style="margin:0; color:#fff; font-size:24px; font-weight:900; text-transform:uppercase;"><i class="fa-solid fa-clipboard-list" style="color:#ff1a1a; margin-right:8px;"></i> ${editDevisId ? 'Modifier le devis' : 'Nouveau devis'}</h2>
-<p style="margin:2px 0 0 0; color:#a1a1aa; font-size:12px;">Créer un devis de réparation / entretien</p>
-</div>
-</div>
-<button class="devis-v2-close" onclick="document.getElementById('modal-devis').remove()">
-<i class="fa-solid fa-xmark"></i>
-</button>
-</div>`;
+  // HEADER avec KPI
+  html += `<div class="devis-v2-header">
+    <div style="display:flex; align-items:center; gap:15px;">
+      <img src="${LOGO_URL}" alt="Logo" class="devis-v2-logo" onerror="this.style.display='none'">
+      <div>
+        <h2 style="margin:0; color:#fff; font-size:24px; font-weight:900; text-transform:uppercase;"><i class="fa-solid fa-clipboard-list" style="color:#ff1a1a; margin-right:8px;"></i> ${editDevisId ? 'Modifier le devis' : 'Nouveau devis'}</h2>
+        <p style="margin:2px 0 0 0; color:#a1a1aa; font-size:12px;">Créer un devis de réparation / entretien</p>
+      </div>
+    </div>
+    <button class="devis-v2-close" onclick="document.getElementById('modal-devis').remove()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>`;
 
-// KPI BAR
-html += `<div style="background:#0a0a0a; padding:10px 25px; display:flex; gap:15px; border-bottom:1px solid #222;">
-<div style="flex:1; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Factures aujourd'hui</div>
-<div style="font-size:18px; font-weight:900; color:#10b981;">${facturesAujourdhui}</div>
-</div>
-<div style="flex:1; background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">CA du jour</div>
-<div style="font-size:18px; font-weight:900; color:#3b82f6;">${f(caAujourdhui)}</div>
-</div>
-<div style="flex:1; background:rgba(168,85,247,.1); border:1px solid rgba(168,85,247,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Moyenne</div>
-<div style="font-size:18px; font-weight:900; color:#a855f7;">${f(moyenneFacture)}</div>
-</div>
-<div style="flex:1; background:rgba(255,26,26,.1); border:1px solid rgba(255,26,26,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Total factures</div>
-<div style="font-size:18px; font-weight:900; color:#ff1a1a;">${data.factures.length}</div>
-</div>
-</div>`;
+  // KPI BAR
+  html += `<div style="background:#0a0a0a; padding:10px 25px; display:flex; gap:15px; border-bottom:1px solid #222;">
+    <div style="flex:1; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Factures aujourd'hui</div>
+      <div style="font-size:18px; font-weight:900; color:#10b981;">${facturesAujourdhui}</div>
+    </div>
+    <div style="flex:1; background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">CA du jour</div>
+      <div style="font-size:18px; font-weight:900; color:#3b82f6;">${f(caAujourdhui)}</div>
+    </div>
+    <div style="flex:1; background:rgba(168,85,247,.1); border:1px solid rgba(168,85,247,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Moyenne</div>
+      <div style="font-size:18px; font-weight:900; color:#a855f7;">${f(moyenneFacture)}</div>
+    </div>
+    <div style="flex:1; background:rgba(255,26,26,.1); border:1px solid rgba(255,26,26,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Total factures</div>
+      <div style="font-size:18px; font-weight:900; color:#ff1a1a;">${data.factures.length}</div>
+    </div>
+  </div>`;
 
-// CORPS DE LA MODALE
-html += `<div class="devis-v2-body">`;
+  // CORPS DE LA MODALE
+  html += `<div class="devis-v2-body">`;
 
-// ================= LIGNE 1 : CLIENT & VÉHICULE =================
-html += `<div class="devis-v2-row-2">`;
+  // ================= LIGNE 1 : CLIENT & VÉHICULE =================
+  html += `<div class="devis-v2-row-2">`;
 
-// -- Client avec recherche --
-html += `<div class="devis-v2-section">
-<div class="devis-v2-section-title"><i class="fa-solid fa-user"></i> Client</div>
-<div style="position:relative;">
-<input type="text" id="dv_client_search" class="devis-v2-input" placeholder="🔍 Rechercher un client (nom, tél, ref)..."
-value="${cl.nom || ''}" oninput="rechercherClientDevis(this.value)" autocomplete="off" style="padding-right:35px;">
-<i class="fa-solid fa-magnifying-glass" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a1a1aa;pointer-events:none;"></i>
-<div id="dv_client_results" style="position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid #333;border-radius:8px;max-height:250px;overflow-y:auto;z-index:100;display:none;box-shadow:0 8px 25px rgba(0,0,0,.8);"></div>
-</div>
-<select id="dv_client" onchange="remplirVehiculeDevis(this.value)" class="devis-v2-input" style="margin-top:8px; display:none;">
-<option value="">Choisir un client…</option>
-${data.clients.map(c=>`<option value="${c.id}" ${c.id===dMemo.client?'selected':''}>${e(c.nom)}</option>`).join("")}
-</select>
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-<div class="devis-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span id="dv_display_tel" style="color:#fff;">${e(cl.tel||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span id="dv_display_adr" style="color:#fff;">${e(cl.adr||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-id-badge"></i> Ref : <span id="dv_display_ref" style="color:#fff;">${e(cl.ref||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-car"></i> Véhicules : <span id="dv_display_veh" style="color:#fff;">${data.vehicules.filter(vv=>vv.client_id===dMemo.client).length}</span></div>
-</div>
-</div>`;
+  // -- Client avec recherche --
+  html += `<div class="devis-v2-section">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-user"></i> Client</div>
+    <div style="position:relative;">
+      <input type="text" id="dv_client_search" class="devis-v2-input" placeholder="🔍 Rechercher un client (nom, tél, ref)..."
+        value="${cl.nom || ''}" oninput="rechercherClientDevis(this.value)" autocomplete="off" style="padding-right:35px;">
+      <i class="fa-solid fa-magnifying-glass" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a1a1aa;pointer-events:none;"></i>
+      <div id="dv_client_results" style="position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid #333;border-radius:8px;max-height:250px;overflow-y:auto;z-index:100;display:none;box-shadow:0 8px 25px rgba(0,0,0,.8);"></div>
+    </div>
+    <select id="dv_client" onchange="remplirVehiculeDevis(this.value)" class="devis-v2-input" style="margin-top:8px; display:none;">
+      <option value="">Choisir un client…</option>
+      ${data.clients.map(c=>`<option value="${c.id}" ${c.id===dMemo.client?'selected':''}>${e(c.nom)}</option>`).join("")}
+    </select>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span id="dv_display_tel" style="color:#fff;">${e(cl.tel||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span id="dv_display_adr" style="color:#fff;">${e(cl.adr||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-id-badge"></i> Ref : <span id="dv_display_ref" style="color:#fff;">${e(cl.ref||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-car"></i> Véhicules : <span id="dv_display_veh" style="color:#fff;">${data.vehicules.filter(vv=>vv.client_id===dMemo.client).length}</span></div>
+    </div>
+  </div>`;
 
-// -- Véhicule amélioré --
-html += `<div class="devis-v2-section">
-<div class="devis-v2-section-title"><i class="fa-solid fa-car"></i> Véhicule</div>
-<select id="dv_select_vehicule" onchange="changerVehiculeDevis(this.value)" class="devis-v2-input">
-<option value="">Choisir un véhicule...</option>
-${data.vehicules.filter(vv=>vv.client_id===dMemo.client).map(vv=>`<option value="${vv.id}" ${vv.id===dMemo.vehicule_id?'selected':''}>${e(vv.marque)} ${e(vv.modele)} (${e(vv.immat)}) - ${vv.kilometrage?vv.kilometrage.toLocaleString('fr-FR')+' km':'—'}</option>`).join("")}
-</select>
-<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
-<div class="devis-v2-badge-info"><i class="fa-solid fa-id-card"></i> Immat : <span id="dv_display_immat" style="color:#fff;">${e(dMemo.immat||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-barcode"></i> VIN : <span id="dv_display_vin" style="color:#fff;">${e(v.vin||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-car"></i> Marque : <span id="dv_display_modele" style="color:#fff;">${e(v.marque||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-layer-group"></i> Mod : <span id="dv_display_modele2" style="color:#fff;">${e(v.modele||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-gas-pump"></i> Carb : <span id="dv_display_carb" style="color:#fff;">${e(v.carburant||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-gauge-high"></i> Km : <span id="dv_display_km" style="color:#fff;">${v.kilometrage?v.kilometrage.toLocaleString('fr-FR'):'—'}</span></div>
-</div>
-</div>`;
+  // -- Véhicule amélioré --
+  html += `<div class="devis-v2-section">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-car"></i> Véhicule</div>
+    <select id="dv_select_vehicule" onchange="changerVehiculeDevis(this.value)" class="devis-v2-input">
+      <option value="">Choisir un véhicule...</option>
+      ${data.vehicules.filter(vv=>vv.client_id===dMemo.client).map(vv=>`<option value="${vv.id}" ${vv.id===dMemo.vehicule_id?'selected':''}>${e(vv.marque)} ${e(vv.modele)} (${e(vv.immat)}) - ${vv.kilometrage?vv.kilometrage.toLocaleString('fr-FR')+' km':'—'}</option>`).join("")}
+    </select>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-id-card"></i> Immat : <span id="dv_display_immat" style="color:#fff;">${e(dMemo.immat||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-barcode"></i> VIN : <span id="dv_display_vin" style="color:#fff;">${e(v.vin||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-car"></i> Marque : <span id="dv_display_modele" style="color:#fff;">${e(v.marque||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-layer-group"></i> Mod : <span id="dv_display_modele2" style="color:#fff;">${e(v.modele||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-gas-pump"></i> Carb : <span id="dv_display_carb" style="color:#fff;">${e(v.carburant||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-gauge-high"></i> Km : <span id="dv_display_km" style="color:#fff;">${v.kilometrage?v.kilometrage.toLocaleString('fr-FR'):'—'}</span></div>
+    </div>
+  </div>`;
 
-html += `</div>`; // Fin Ligne 1
+  html += `</div>`; // Fin Ligne 1
 
-// ================= LIGNE 2 : MOTIFS DYNAMIQUES (NOUVEAU SYSTÈME) =================
-html += `<div class="devis-v2-section" style="margin-top:5px;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-clipboard-list"></i> Détails de l'intervention</div>
+  // ================= LIGNE 2 : MOTIFS DYNAMIQUES =================
+  html += `<div class="devis-v2-section" style="margin-top:5px;">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-clipboard-list"></i> Détails de l'intervention</div>
 
-<!-- Conteneur des motifs déjà ajoutés -->
-<div id="dv_motifs_dynamiques_container" style="margin-top:10px;">
-${renderMotifsDynamiques(dMemo.motifs_obj || {}, 'devis')}
-</div>
+    <div id="dv_motifs_dynamiques_container" style="margin-top:10px;">
+      ${renderMotifsDynamiques(dMemo.motifs_obj || {}, 'devis')}
+    </div>
 
-<!-- Formulaire d'ajout -->
-<div style="display:flex; gap:10px; margin-top:15px; align-items:flex-end; flex-wrap:wrap;">
-    <div style="flex:1; min-width:200px;">
+    <div style="display:flex; gap:10px; margin-top:15px; align-items:flex-end; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
         <label class="devis-v2-label" style="margin-bottom:6px;">
-            <i class="fa-solid fa-plus-circle"></i> Type de motif <span class="req">*</span>
+          <i class="fa-solid fa-plus-circle"></i> Type de motif <span class="req">*</span>
         </label>
         <select id="dv_motif_type_select" class="devis-v2-input" style="margin-bottom:8px;">
-            <option value="">-- Choisir un type --</option>
-            ${Object.keys(TYPES_MOTIFS).map(type => `
-                <option value="${type}">
-                    ${TYPES_MOTIFS[type].label}
-                </option>
-            `).join('')}
+          <option value="">-- Choisir un type --</option>
+          ${Object.keys(TYPES_MOTIFS).map(type => `
+            <option value="${type}">
+              ${TYPES_MOTIFS[type].label}
+            </option>
+          `).join('')}
         </select>
-        <textarea id="dv_motif_valeur_input" class="devis-v2-input" rows="2" 
-            placeholder="Saisissez le détail..." style="resize:none; font-style:normal; min-height:60px;"></textarea>
-    </div>
-    <button type="button" onclick="ajouterMotifDynamique('devis')" 
-        style="background:#ff1a1a; color:#fff; border:none; border-radius:8px; padding:10px 20px; 
+        <textarea id="dv_motif_valeur_input" class="devis-v2-input" rows="2"
+          placeholder="Saisissez le détail..." style="resize:none; font-style:normal; min-height:60px;"></textarea>
+      </div>
+      <button type="button" onclick="ajouterMotifDynamique('devis')"
+        style="background:#ff1a1a; color:#fff; border:none; border-radius:8px; padding:10px 20px;
                font-weight:700; cursor:pointer; height:46px; display:flex; align-items:center; gap:8px; white-space:nowrap;">
         <i class="fa-solid fa-plus"></i> Ajouter
-    </button>
-</div>
-
-<!-- Info : ancien système toujours disponible -->
-<div style="margin-top:15px; padding:10px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:8px;">
-    <div style="font-size:11px; color:#3b82f6; font-weight:700; margin-bottom:8px;">
-        <i class="fa-solid fa-info-circle"></i> Système classique (motifs prédéfinis)
+      </button>
     </div>
-    <!-- Sélection de catégorie -->
-    <div style="display:flex; gap:10px; margin-bottom:10px;">
+
+    <!-- Système classique -->
+    <div style="margin-top:15px; padding:10px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:8px;">
+      <div style="font-size:11px; color:#3b82f6; font-weight:700; margin-bottom:8px;">
+        <i class="fa-solid fa-info-circle"></i> Système classique (motifs prédéfinis)
+      </div>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
         <select id="dv_cat_motif" onchange="changerCategorieMotif()" class="devis-v2-input" style="flex:1;">
-            <option value="">-- Choisir une catégorie de motif --</option>
-            ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}">${e(c)}</option>`).join("")}
+          <option value="">-- Choisir une catégorie de motif --</option>
+          ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}">${e(c)}</option>`).join("")}
         </select>
         <button type="button" class="btn btn-primary" style="background:#ff1a1a;padding:0 20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer;" onclick="ajouterMotifDevis()">
-            <i class="fa-solid fa-plus"></i> Ajouter
+          <i class="fa-solid fa-plus"></i> Ajouter
         </button>
-    </div>
-    <!-- Barre de recherche rapide motifs -->
-    <div class="dv-motif-search-bar">
+      </div>
+      <div class="dv-motif-search-bar">
         <i class="fa-solid fa-magnifying-glass"></i>
         <input type="text" id="dv_motif_search" class="dv-motif-search-input"
-            placeholder="Rechercher dans TOUS les motifs..." oninput="filtrerMotifsDevis(this.value)" autocomplete="off">
+          placeholder="Rechercher dans TOUS les motifs..." oninput="filtrerMotifsDevis(this.value)" autocomplete="off">
         <span class="dv-motif-search-count" id="dv_motif_search_count">0</span>
         <button type="button" class="dv-motif-search-clear" id="dv_motif_search_clear"
-            onclick="document.getElementById('dv_motif_search').value='';changerCategorieMotif()" title="Effacer">
-            <i class="fa-solid fa-xmark"></i>
+          onclick="document.getElementById('dv_motif_search').value='';changerCategorieMotif()" title="Effacer">
+          <i class="fa-solid fa-xmark"></i>
         </button>
-    </div>
-    <!-- Liste des motifs par catégorie -->
-    <div id="dv_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;">
+      </div>
+      <div id="dv_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;">
         <div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-            <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
-            Sélectionnez une catégorie pour voir les motifs disponibles.
+          <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
+          Sélectionnez une catégorie pour voir les motifs disponibles.
         </div>
-    </div>
-    <!-- Motifs sélectionnés (ancien système) -->
-    <div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
+      </div>
+      <div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
         <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
-            Motifs sélectionnés (${dMemo.motifs?.length || 0})
+          <i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
+          Motifs sélectionnés (${dMemo.motifs?.length || 0})
         </div>
         <div id="dv_motifs_selectionnes" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px;">
-            ${dMemo.motifs && dMemo.motifs.length > 0
-                ? dMemo.motifs.map(m=>{
-                    let catMotif = "";
-                    for(let cat in MOTIFS_VEHICULE){
-                        if(MOTIFS_VEHICULE[cat].includes(m)){ catMotif = cat; break; }
-                    }
-                    const icon = MOTIF_ICON_MAP[catMotif] || "fa-wrench";
-                    return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
-                        <i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
-                        <span style="color:#fff; font-weight:600;">${e(m)}</span>
-                        <i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifDevis('${e(m).replace(/'/g,"\\'")}')"></i>
-                    </div>`;
-                }).join("")
-                : `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-                    <i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
-                    Aucun motif sélectionné.
-                </div>`}
+          ${dMemo.motifs && dMemo.motifs.length > 0
+            ? dMemo.motifs.map(m=>{
+                let catMotif = "";
+                for(let cat in MOTIFS_VEHICULE){
+                  if(MOTIFS_VEHICULE[cat].includes(m)){ catMotif = cat; break; }
+                }
+                const icon = MOTIF_ICON_MAP[catMotif] || "fa-wrench";
+                return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
+                  <i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
+                  <span style="color:#fff; font-weight:600;">${e(m)}</span>
+                  <i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifDevis('${e(m).replace(/'/g,"\\'")}')"></i>
+                </div>`;
+              }).join("")
+            : `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+                <i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
+                Aucun motif sélectionné.
+              </div>`}
         </div>
+      </div>
     </div>
-</div>
-</div>`;
+  </div>`;
 
-// ================= LIGNE 3 : TABLEAU + RÉCAP =================
-html += `<div class="devis-v2-row-3">`;
+  // ================= LIGNE 3 : TABLEAU + RÉCAP =================
+  html += `<div class="devis-v2-row-3">`;
 
-// -- Tableau Pièces / Main d'œuvre --
-html += `<div>
-<div class="devis-v2-tabs">
-<div id="btn-tab-pieces" class="devis-v2-tab active" onclick="switchTabDevis('pieces')"><i class="fa-solid fa-boxes-stacked"></i> Pièces</div>
-<div id="btn-tab-mo" class="devis-v2-tab" onclick="switchTabDevis('mo')"><i class="fa-solid fa-screwdriver-wrench"></i> Main d'œuvre</div>
-</div>
-<div class="devis-v2-section" style="margin:0; border-radius:0 12px 12px 12px;">
-<div id="tab-pieces">
-<table class="devis-v2-table" style="width:100%;">
-<thead><tr>
-<th style="width:30px;text-align:center;">N°</th>
-<th>Désignation</th>
-<th style="width:90px;text-align:center;">Qté</th>
-<th style="width:110px;text-align:right;">P.U (GNF)</th>
-<th style="width:110px;text-align:right;">Total (GNF)</th>
-<th style="width:40px;"></th>
-</tr></thead>
-<tbody>
-${dLignes.map((l,i)=>`<tr>
-<td style="text-align:center;color:#a1a1aa;font-weight:bold;">${i+1}</td>
-<td>
-<div style="display:flex;gap:6px; width:100%;">
-<input list="stock_list_${i}" id="dv_d_${i}" value="${e(l.d)}" oninput="rechercherPieceDevis(${i},this.value)" placeholder="Désignation..." class="devis-v2-input" style="padding:8px;width:100%;">
-<button type="button" onclick="showStockPicker(${i},'devis')" class="btn btn-secondary" style="padding:0 10px;background:#333;border:none;border-radius:6px;color:#fff;cursor:pointer;"><i class="fa-solid fa-box-open"></i></button>
-</div>
-<datalist id="stock_list_${i}">${data.stock.map(s=>`<option value="${e(s.nom)}">${f(s.prix)}</option>`).join("")}</datalist>
-</td>
-<td style="width:110px; text-align:center;">
-<input type="number" value="${l.q}" min="1"
-oninput="dLignes[${i}].q=+this.value;updateDevisTotals();"
-class="devis-v2-input"
-style="text-align:center; padding:8px;">
-</td>
-<td><input id="dv_p_${i}" type="text" value="${l.p?(+l.p).toLocaleString('fr-FR'):""}" oninput="dLignes[${i}].p=+(this.value.replace(/\s/g,''));updateDevisTotals();" class="devis-v2-input" style="text-align:right;padding:8px;"></td>
-<td><input type="text" value="${(l.q*l.p).toLocaleString('fr-FR')}" class="devis-v2-input" style="text-align:right;padding:8px;background:#fff !important;color:#000 !important;font-weight:900;" readonly></td>
-<td><button class="btn btn-icon btn-danger" onclick="sauverMainOeuvreAvantRenderDevis();dLignes.splice(${i},1);if(dLignes.length===0)dLignes=[{d:'',q:1,p:0}];renderFormulaireDevis(document.getElementById('contenu-devis'))" style="padding:8px;width:100%;background:#ff1a1a;border:none;border-radius:6px;color:#fff;cursor:pointer;"><i class="fa-solid fa-trash"></i></button></td>
-</tr>`).join("")}
-</tbody>
-</table>
-<div style="display:flex;gap:8px;margin-top:15px;">
-<button class="btn btn-primary" style="background:#ff1a1a;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;" onclick="sauverMainOeuvreAvantRenderDevis();dLignes.push({d:'',q:1,p:0});renderFormulaireDevis(document.getElementById('contenu-devis'))"><i class="fa-solid fa-plus"></i> Ajouter une pièce</button>
-<button class="btn btn-secondary" style="background:#333;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;" onclick="sauverMainOeuvreAvantRenderDevis();dLignes=[{d:'',q:1,p:0}];renderFormulaireDevis(document.getElementById('contenu-devis'))"><i class="fa-solid fa-trash"></i> Vider</button>
-</div>
-</div>
-<div id="tab-mo" style="display:none;text-align:center;padding:30px 10px;">
-<i class="fa-solid fa-screwdriver-wrench" style="font-size:30px;color:#a1a1aa;margin-bottom:10px;"></i>
-<h3 style="color:white;margin-bottom:15px;font-size:16px;">Frais de Main d'œuvre</h3>
-<div style="max-width:250px;margin:0 auto;"><input type="text" id="dv_mo_unique" value="${dLignesMO[0]&&dLignesMO[0].p?(+dLignesMO[0].p).toLocaleString('fr-FR'):''}" oninput="majMainOeuvreDevis(this.value)" class="devis-v2-input" style="font-size:18px;text-align:center;padding:12px;" placeholder="0"></div>
-</div>
-</div>
-</div>`;
+  // -- Tableau Pièces / Main d'œuvre --
+  html += `<div>
+    <div class="devis-v2-tabs">
+      <div id="btn-tab-pieces" class="devis-v2-tab active" onclick="switchTabDevis('pieces')"><i class="fa-solid fa-boxes-stacked"></i> Pièces</div>
+      <div id="btn-tab-mo" class="devis-v2-tab" onclick="switchTabDevis('mo')"><i class="fa-solid fa-screwdriver-wrench"></i> Main d'œuvre</div>
+    </div>
+    <div class="devis-v2-section" style="margin:0; border-radius:0 12px 12px 12px;">
+      <div id="tab-pieces">
+        <table class="devis-v2-table" style="width:100%;">
+          <thead><tr>
+            <th style="width:30px;text-align:center;">N°</th>
+            <th>Désignation</th>
+            <th style="width:90px;text-align:center;">Qté</th>
+            <th style="width:110px;text-align:right;">P.U (GNF)</th>
+            <th style="width:110px;text-align:right;">Total (GNF)</th>
+            <th style="width:40px;"></th>
+          </tr></thead>
+          <tbody>
+            ${dLignes.map((l,i)=>`<tr>
+              <td style="text-align:center;color:#a1a1aa;font-weight:bold;">${i+1}</td>
+              <td>
+                <div style="display:flex;gap:6px; width:100%;">
+                  <input list="stock_list_${i}" id="dv_d_${i}" value="${e(l.d)}" oninput="rechercherPieceDevis(${i},this.value)" placeholder="Désignation..." class="devis-v2-input" style="padding:8px;width:100%;">
+                  <button type="button" onclick="showStockPicker(${i},'devis')" class="btn btn-secondary" style="padding:0 10px;background:#333;border:none;border-radius:6px;color:#fff;cursor:pointer;"><i class="fa-solid fa-box-open"></i></button>
+                </div>
+                <datalist id="stock_list_${i}">${data.stock.map(s=>`<option value="${e(s.nom)}">${f(s.prix)}</option>`).join("")}</datalist>
+              </td>
+              <td style="width:110px; text-align:center;">
+                <input type="number" value="${l.q}" min="1"
+                  oninput="dLignes[${i}].q=+this.value;updateDevisTotals();"
+                  class="devis-v2-input"
+                  style="text-align:center; padding:8px;">
+              </td>
+              <td>
+                <input id="dv_p_${i}" type="text" value="${l.p?(+l.p).toLocaleString('fr-FR'):""}"
+                  oninput="dLignes[${i}].p=+(this.value.replace(/\s/g,''));updateDevisTotals();"
+                  class="devis-v2-input" style="text-align:right;padding:8px;">
+              </td>
+              <td>
+                <input type="text" value="${(l.q*l.p).toLocaleString('fr-FR')}"
+                  class="devis-v2-input dv-ligne-total"
+                  style="text-align:right;padding:8px;background:#fff !important;color:#000 !important;font-weight:900;" readonly>
+              </td>
+              <td>
+                <button class="btn btn-icon btn-danger"
+                  onclick="supprimerLignePieceDevis(${i})"
+                  style="padding:8px;width:100%;background:#ff1a1a;border:none;border-radius:6px;color:#fff;cursor:pointer;">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+        <div style="display:flex;gap:8px;margin-top:15px;">
+          <button class="btn btn-primary" style="background:#ff1a1a;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;"
+            onclick="ajouterLignePieceDevis()">
+            <i class="fa-solid fa-plus"></i> Ajouter une pièce
+          </button>
+          <button class="btn btn-secondary" style="background:#333;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;"
+            onclick="viderPiecesDevis()">
+            <i class="fa-solid fa-trash"></i> Vider
+          </button>
+        </div>
+      </div>
+      <div id="tab-mo" style="display:none;text-align:center;padding:30px 10px;">
+        <i class="fa-solid fa-screwdriver-wrench" style="font-size:30px;color:#a1a1aa;margin-bottom:10px;"></i>
+        <h3 style="color:white;margin-bottom:15px;font-size:16px;">Frais de Main d'œuvre</h3>
+        <div style="max-width:250px;margin:0 auto;">
+          <input type="text" id="dv_mo_unique"
+            value="${dLignesMO[0]&&dLignesMO[0].p?(+dLignesMO[0].p).toLocaleString('fr-FR'):''}"
+            oninput="majMainOeuvreDevis(this.value)"
+            class="devis-v2-input" style="font-size:18px;text-align:center;padding:12px;" placeholder="0">
+        </div>
+      </div>
+    </div>
+  </div>`;
 
-// -- Récapitulatif visuel --
-html += `<div class="devis-v2-recap">
-<div class="devis-v2-section-title"><i class="fa-solid fa-calculator"></i> Récapitulatif</div>
-<div class="devis-v2-recap-row"><span>Total Pièces :</span><span id="dv_tot_pieces">${f(htPieces)}</span></div>
-<div class="devis-v2-recap-row"><span>Main d'œuvre :</span><span id="dv_tot_mo">${f(valMO)}</span></div>
-<div class="devis-v2-recap-row" style="border-top:1px solid #333;padding-top:8px;margin-top:4px;"><span>Total HT :</span><span id="dv_tot_ht">${f(ht)}</span></div>
-<div class="devis-v2-recap-row"><span>TVA (${tv}%) :</span><span id="dv_tot_tva">${f(tva)}</span></div>
-<div class="devis-v2-recap-total"><span>Total TTC :</span><span id="dv_tot_ttc">${f(ttc)}</span></div>
+  // -- Récapitulatif visuel --
+  html += `<div class="devis-v2-recap">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-calculator"></i> Récapitulatif</div>
+    <div class="devis-v2-recap-row"><span>Total Pièces :</span><span id="dv_tot_pieces">${f(htPieces)}</span></div>
+    <div class="devis-v2-recap-row"><span>Main d'œuvre :</span><span id="dv_tot_mo">${f(valMO)}</span></div>
+    <div class="devis-v2-recap-row" style="border-top:1px solid #333;padding-top:8px;margin-top:4px;"><span>Total HT :</span><span id="dv_tot_ht">${f(ht)}</span></div>
+    <div class="devis-v2-recap-row"><span>TVA (${tv}%) :</span><span id="dv_tot_tva">${f(tva)}</span></div>
+    <div class="devis-v2-recap-total"><span>Total TTC :</span><span id="dv_tot_ttc">${f(ttc)}</span></div>
 
-<!-- Barre de progression acompte -->
-<div style="margin-top:10px; padding:10px; background:rgba(0,0,0,.3); border-radius:8px;">
-<div style="font-size:11px; color:#a1a1aa; margin-bottom:5px;">Progression paiement</div>
-<div style="background:#222; height:8px; border-radius:4px; overflow:hidden;">
-<div style="background:linear-gradient(90deg,#10b981,#059669); height:100%; width:${ttc>0?(acompte/ttc)*100:0}%; border-radius:4px; transition:width 0.3s;"></div>
-</div>
-<div style="display:flex; justify-content:space-between; font-size:10px; color:#a1a1aa; margin-top:3px;">
-<span>${ttc>0?((acompte/ttc)*100).toFixed(0):0}% payé</span>
-<span>${f(acompte)} / ${f(ttc)}</span>
-</div>
-</div>
+    <!-- Barre de progression acompte -->
+    <div style="margin-top:10px; padding:10px; background:rgba(0,0,0,.3); border-radius:8px;">
+      <div style="font-size:11px; color:#a1a1aa; margin-bottom:5px;">Progression paiement</div>
+      <div style="background:#222; height:8px; border-radius:4px; overflow:hidden;">
+        <div class="dv-progress-bar" style="background:linear-gradient(90deg,#10b981,#059669); height:100%; width:${ttc>0?(acompte/ttc)*100:0}%; border-radius:4px; transition:width 0.3s;"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:#a1a1aa; margin-top:3px;">
+        <span class="dv-progress-pct">${ttc>0?((acompte/ttc)*100).toFixed(0):0}% payé</span>
+        <span>${f(acompte)} / ${f(ttc)}</span>
+      </div>
+    </div>
 
-<div class="devis-v2-recap-acompte"><span><i class="fa-solid fa-hand-holding-dollar"></i> Acompte :</span>
-<input id="dv_acompte" type="text" value="${dMemo.acompte?(+dMemo.acompte).toLocaleString('fr-FR'):""}" oninput="dMemo.acompte=+(this.value.replace(/\s/g,''));updateDevisTotals();" style="background:rgba(255,255,255,.2);border:none;color:white;font-weight:900;text-align:right;width:80px;border-radius:4px;padding:4px 8px;">
-</div>
-<div class="devis-v2-recap-reste"><span><i class="fa-solid fa-wallet"></i> Reste à payer :</span><span id="dv_reste">${f(reste>0?reste:0)}</span></div>
+    <div class="devis-v2-recap-acompte">
+      <span><i class="fa-solid fa-hand-holding-dollar"></i> Acompte :</span>
+      <input id="dv_acompte" type="text"
+        value="${dMemo.acompte?(+dMemo.acompte).toLocaleString('fr-FR'):""}"
+        oninput="dMemo.acompte=+(this.value.replace(/\s/g,''));updateDevisTotals();"
+        style="background:rgba(255,255,255,.2);border:none;color:white;font-weight:900;text-align:right;width:80px;border-radius:4px;padding:4px 8px;">
+    </div>
+    <div class="devis-v2-recap-reste">
+      <span><i class="fa-solid fa-wallet"></i> Reste à payer :</span>
+      <span id="dv_reste">${f(reste>0?reste:0)}</span>
+    </div>
 
-${reste > 1000000 ? `<div style="margin-top:10px; padding:8px; background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3); border-radius:6px; font-size:11px; color:#f59e0b; display:flex; align-items:center; gap:6px;">
-<i class="fa-solid fa-triangle-exclamation"></i>
-<span>Reste élevé : ${f(reste)} à encaisser</span>
-</div>` : ''}
-</div>`;
+    ${reste > 1000000 ? `<div style="margin-top:10px; padding:8px; background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3); border-radius:6px; font-size:11px; color:#f59e0b; display:flex; align-items:center; gap:6px;">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span>Reste élevé : ${f(reste)} à encaisser</span>
+    </div>` : ''}
+  </div>`;
 
-html += `</div>`; // Fin Ligne 3
+  html += `</div>`; // Fin Ligne 3
 
-// ================= LIGNE 4 : NOTES & TECHNICIENS =================
-html += `<div class="devis-v2-row-2">`;
+  // ================= LIGNE 4 : NOTES & TECHNICIENS =================
+  html += `<div class="devis-v2-row-2">`;
 
-// -- Notes --
-html += `<div class="devis-v2-section">
-<div class="devis-v2-section-title"><i class="fa-solid fa-comment-dots"></i> Notes / Observations</div>
-<textarea id="dv_notes" class="devis-v2-input" rows="3" placeholder="Observations, recommandations..." style="resize:none; font-style:normal;" oninput="dMemo.notes=this.value">${e(dMemo.notes||'')}</textarea>
-</div>`;
+  // -- Notes --
+  html += `<div class="devis-v2-section">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-comment-dots"></i> Notes / Observations</div>
+    <textarea id="dv_notes" class="devis-v2-input" rows="3" placeholder="Observations, recommandations..."
+      style="resize:none; font-style:normal;" oninput="dMemo.notes=this.value">${e(dMemo.notes||'')}</textarea>
+  </div>`;
 
-// -- Techniciens avec badges --
-html += `<div class="devis-v2-section">
-<div class="devis-v2-section-title"><i class="fa-solid fa-users-gear"></i> Technicien(s) assigné(s)</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;">
-${data.techs.map(t=>{
-const isChecked=dMemo.technicien_id&&String(dMemo.technicien_id).split(',').includes(t.id)?'checked':'';
-const specIcon = t.specialite==='Électricien'?'fa-bolt':t.specialite==='Carrossier'?'fa-car':'fa-wrench';
-return `<label style="display:flex;align-items:center;gap:6px;background:#111;padding:8px 12px;border-radius:6px;cursor:pointer;border:1px solid ${isChecked?'#ff1a1a':'#333'};flex:1 1 45%; transition:0.2s;">
-<input type="checkbox" class="dv-tech-cb" value="${t.id}" data-nom="${e(t.prenom)} ${e(t.nom)}" ${isChecked} onchange="majTechniciensDevis()" style="width:14px;height:14px;accent-color:#ff1a1a;">
-<i class="fa-solid ${specIcon}" style="color:#ff1a1a; font-size:12px;"></i>
-<span style="font-size:12px;color:${isChecked?'#fff':'#a1a1aa'};font-weight:600;">${e(t.prenom)} ${e(t.nom)}</span>
-</label>`;
-}).join("")||'<span style="color:#a1a1aa;font-size:11px;">Aucun technicien.</span>'}
-</div>
-</div>`;
+  // -- Techniciens avec badges --
+  html += `<div class="devis-v2-section">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-users-gear"></i> Technicien(s) assigné(s)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${data.techs.map(t=>{
+        const isChecked=dMemo.technicien_id&&String(dMemo.technicien_id).split(',').includes(t.id)?'checked':'';
+        const specIcon = t.specialite==='Électricien'?'fa-bolt':t.specialite==='Carrossier'?'fa-car':'fa-wrench';
+        return `<label style="display:flex;align-items:center;gap:6px;background:#111;padding:8px 12px;border-radius:6px;cursor:pointer;border:1px solid ${isChecked?'#ff1a1a':'#333'};flex:1 1 45%; transition:0.2s;">
+          <input type="checkbox" class="dv-tech-cb" value="${t.id}" data-nom="${e(t.prenom)} ${e(t.nom)}" ${isChecked} onchange="majTechniciensDevis()" style="width:14px;height:14px;accent-color:#ff1a1a;">
+          <i class="fa-solid ${specIcon}" style="color:#ff1a1a; font-size:12px;"></i>
+          <span style="font-size:12px;color:${isChecked?'#fff':'#a1a1aa'};font-weight:600;">${e(t.prenom)} ${e(t.nom)}</span>
+        </label>`;
+      }).join("")||'<span style="color:#a1a1aa;font-size:11px;">Aucun technicien.</span>'}
+    </div>
+  </div>`;
 
-html += `</div>`; // Fin Ligne 4
-html += `</div>`; // Fin Body
+  html += `</div>`; // Fin Ligne 4
+  html += `</div>`; // Fin Body
 
-// FOOTER avec validation
-html += `<div class="devis-v2-footer">
-<button class="devis-v2-btn-annuler" onclick="document.getElementById('modal-devis').remove()"><i class="fa-solid fa-circle-xmark"></i> Annuler</button>
-<button class="devis-v2-btn-draft" onclick="sauvegarderDevisDepuisModal(true)"><i class="fa-solid fa-floppy-disk"></i> Brouillon</button>
-<button class="devis-v2-btn-save" onclick="validerEtSauvegarderDevis()"><i class="fa-solid fa-file-lines"></i> Enregistrer le devis</button>
-</div>`;
+  // FOOTER avec validation
+  html += `<div class="devis-v2-footer">
+    <button class="devis-v2-btn-annuler" onclick="document.getElementById('modal-devis').remove()"><i class="fa-solid fa-circle-xmark"></i> Annuler</button>
+    <button class="devis-v2-btn-draft" onclick="sauvegarderDevisDepuisModal(true)"><i class="fa-solid fa-floppy-disk"></i> Brouillon</button>
+    <button class="devis-v2-btn-save" onclick="validerEtSauvegarderDevis()"><i class="fa-solid fa-file-lines"></i> Enregistrer le devis</button>
+  </div>`;
 
-container.innerHTML = html;
-switchTabDevis('pieces');
+  container.innerHTML = html;
+  switchTabDevis('pieces');
 
-// ✅ Initialisation : si une catégorie est déjà sélectionnée (après re-render), on l'affiche
-setTimeout(() => {
-const catSelect = document.getElementById('dv_cat_motif');
-if (catSelect && catSelect.value) {
-changerCategorieMotif();
-}
-}, 50);
+  // Initialisation : si une catégorie est déjà sélectionnée
+  setTimeout(() => {
+    const catSelect = document.getElementById('dv_cat_motif');
+    if (catSelect && catSelect.value) {
+      changerCategorieMotif();
+    }
+  }, 50);
 }
 // ========================================
 // GESTION DES MOTIFS DYNAMIQUES (NOUVEAU SYSTÈME)
@@ -12431,116 +12900,232 @@ async function deleteFacture(id){
         toast("Erreur : " + err.message, "error");
     }
 }
+// =========================================================
+// PRÉPARER UNE FACTURE DEPUIS UN DEVIS
+// =========================================================
 function preparerFactureDepuisDevis(idDevis){
-const d=data.devis.find(x=>x.id===idDevis);
-if(!d){toast("Devis introuvable.","error");return;}
-editFactureId=null;
-fMemo={client:d.client_id,veh:d.vehicule,immat:d.immat,acompte:d.acompte||"",paiement:d.paiement||"",technicien:"",technicien_id:"",motifs:d.motifs||(d.motif?d.motif.split(',').map(m=>m.trim()).filter(m=>m):[]),notes:d.notes||""};
-fLignes=[];fLignesMO=[];
-if(d.lignes&&d.lignes.length){d.lignes.forEach(l=>{
-if(l.t==="Main d'œuvre") fLignesMO.push({d:l.d||"",q:1,p:l.p||0});
-else fLignes.push({d:l.d||"",q:l.q||1,p:l.p||0,stock_id:l.stock_id||null});
-});}
-if(fLignes.length===0) fLignes=[{d:"",q:1,p:0}];
-if(fLignesMO.length===0) fLignesMO=[{d:"",q:1,p:0}];
-tab="Factures"; render();
-setTimeout(()=>{ouvrirModalFacture(null,true);},500);
-}
-function factTotHT(){
-const htPieces = fLignes.reduce((a,x)=>a+(+x.q||0)*(+x.p||0), 0);
-const htMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
-return htPieces + htMO;
-}
-function updateFactTotals(){
-const tv = +(data.params.tva_taux || 18);
-const htPieces = fLignes.reduce((a,x)=>a+(+x.q||0)*(+x.p||0), 0);
-const valMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
-const ht = htPieces + valMO;
-const tva = ht * tv / 100;
-const ttc = ht + tva;
-const acompte = +fMemo.acompte || 0;
-const reste = ttc - acompte;
-const elPieces = document.getElementById('fc_tot_pieces');
-const elMO     = document.getElementById('fc_tot_mo');
-const elHT     = document.getElementById('fc_tot_ht');
-const elTVA    = document.getElementById('fc_tot_tva');
-const elTTC    = document.getElementById('fc_tot_ttc');
-const elReste  = document.getElementById('fc_reste');
-if(elPieces) elPieces.textContent = f(htPieces);
-if(elMO)     elMO.textContent     = f(valMO);
-if(elHT)     elHT.textContent     = f(ht);
-if(elTVA)    elTVA.textContent    = f(tva);
-if(elTTC)    elTTC.textContent    = f(ttc);
-if(elReste)  elReste.textContent  = f(reste > 0 ? reste : 0);
-}
-function remplirVehiculeFacture(clientId){
-fMemo.client=clientId;
-const mes=data.vehicules.filter(x=>x.client_id===clientId);
-if(mes.length>0){
-fMemo.veh=mes[0].marque+" "+mes[0].modele;
-fMemo.immat=mes[0].immat;
-}else{fMemo.veh="";fMemo.immat="";}
-renderFormulaireFacture(document.getElementById('contenu-facture'));
-}
-function changerVehiculeFacture(vehiculeId){
-    const v = data.vehicules.find(x => x.id === vehiculeId);
-    if(v){
-        fMemo.veh = v.marque + " " + v.modele;
-        fMemo.immat = v.immat;
-        fMemo.km = v.kilometrage || 0;        // ✅ NOUVEAU : sauvegarde du kilométrage
-        fMemo.vehicule_id = v.id;             // ✅ NOUVEAU : ID du véhicule (pour cohérence)
-    } else {
-        fMemo.veh = "";
-        fMemo.immat = "";
-        fMemo.km = 0;
-        fMemo.vehicule_id = "";
-    }
-    renderFormulaireFacture(document.getElementById('contenu-facture'));
-}
-function rechercherPieceFacture(index,valeur){
-fLignes[index].d=valeur;
-const art=data.stock.find(s=>s.nom.toLowerCase()===valeur.toLowerCase());
-if(art){fLignes[index].p=art.prix;fLignes[index].stock_id=art.id;
-const pi=document.getElementById(`fc_p_${index}`);if(pi) pi.value=art.prix;
-}
-updateFactTotals();
-}
-function ouvrirModalFacture(idFacture=null,keepState=false){
-if(!idFacture&&!keepState){
-editFactureId=null;fLignes=[{d:"",q:1,p:0}];fLignesMO=[{d:"",q:1,p:0}];
-fMemo={client:"",veh:"",immat:"",acompte:"",paiement:"",technicien:"",technicien_id:"",motifs:[],notes:""};
-}
-const modal = document.createElement('div');
-    modal.className = 'modal-overlay';
-    modal.id = 'modal-facture-create'; // <--- L'ID EST BIEN CELUI-CI
-    modal.innerHTML = `<div id="contenu-facture" class="modal-facture-v2"></div>`;
-    document.body.appendChild(modal);
-    renderFormulaireFacture(document.getElementById('contenu-facture'));
-}
-function switchTabFacture(t){
-document.getElementById('tab-fc-pieces').style.display=t==='pieces'?'block':'none';
-document.getElementById('tab-fc-mo').style.display=t==='mo'?'block':'none';
-document.getElementById('btn-tab-fc-pieces').classList.toggle('active',t==='pieces');
-document.getElementById('btn-tab-fc-mo').classList.toggle('active',t==='mo');
-}
-function changerCategorieMotifFacture(){
-  const cat = document.getElementById("fc_cat_motif").value;
-  const container = document.getElementById("fc_motifs_checkboxes");
-  if(!cat){
-    container.innerHTML='<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
-    const si = document.getElementById('fc_motif_search');
-    if (si) si.value = '';
-    const c = document.getElementById('fc_motif_search_count');
-    if (c) { c.textContent = '0'; c.classList.remove('no-result'); }
-    const b = document.getElementById('fc_motif_search_clear');
-    if (b) b.classList.remove('visible');
-    return;
+  const d = data.devis.find(x => x.id === idDevis);
+  if(!d){ toast("Devis introuvable.", "error"); return; }
+
+  editFactureId = null;
+
+  // ✅ On récupère aussi vehicule_id et vehicule pour que le <select> soit présélectionné
+  fMemo = {
+    client: d.client_id || "",
+    veh: d.vehicule || "",
+    immat: d.immat || "",
+    vehicule_id: d.vehicule_id || (data.vehicules.find(v => v.immat === d.immat)?.id || ""),
+    km: d.kilometrage || 0,
+    acompte: d.acompte || "",
+    paiement: d.paiement || "",
+    technicien: d.technicien || "",
+    technicien_id: d.technicien_id || "",
+    motifs: d.motifs || (d.motif ? d.motif.split(',').map(m => m.trim()).filter(Boolean) : []),
+    motifs_obj: d.motifs_obj || {},          // ✅ NOUVEAU : motifs dynamiques
+    notes: d.notes || "",
+    date_emission: new Date().toISOString().slice(0, 10)
+  };
+
+  fLignes = [];
+  fLignesMO = [];
+
+  if(d.lignes && d.lignes.length){
+    d.lignes.forEach(l => {
+      if(l.t === "Main d'œuvre"){
+        fLignesMO.push({ d: l.d || "Main d'œuvre", q: 1, p: l.p || 0 });
+      } else {
+        fLignes.push({
+          d: l.d || "",
+          q: l.q || 1,
+          p: l.p || 0,
+          stock_id: l.stock_id || null
+        });
+      }
+    });
   }
-/* =========================================================
-   FILTRE GLOBAL DES MOTIFS — MODALE DEVIS (Version B)
-   Recherche dans TOUTES les catégories de MOTIFS_VEHICULE
-   ========================================================= */
-const MOTIF_ICON_MAP_DEVIS = {
+
+  if(fLignes.length === 0)   fLignes   = [{ d: "", q: 1, p: 0 }];
+  if(fLignesMO.length === 0) fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
+
+  tab = "Factures";
+  render();
+
+  setTimeout(() => { ouvrirModalFacture(null, true); }, 500);
+}
+
+// =========================================================
+// TOTAL HT (utilitaire)
+// =========================================================
+function factTotHT(){
+  const htPieces = fLignes.reduce((a, x) => a + (+x.q || 0) * (+x.p || 0), 0);
+  const htMO     = (fLignesMO[0] && +fLignesMO[0].p) || 0;
+  return htPieces + htMO;
+}
+
+// =========================================================
+// MISE À JOUR INSTANTANÉE DES TOTAUX FACTURE
+// =========================================================
+function updateFactTotals(){
+  if(typeof fLignes === 'undefined' || typeof fLignesMO === 'undefined' || typeof fMemo === 'undefined') return;
+
+  const tv = +(data?.params?.tva_taux || 18);
+
+  // 1) Total pièces
+  const htPieces = fLignes.reduce(
+    (a, x) => a + (parseFloat(x.q) || 0) * (parseFloat(x.p) || 0),
+    0
+  );
+
+  // 2) Main d'œuvre
+  const valMO = (fLignesMO[0] && parseFloat(fLignesMO[0].p)) || 0;
+
+  // 3) Calculs
+  const ht  = htPieces + valMO;
+  const tva = ht * tv / 100;
+  const ttc = ht + tva;
+
+  // ✅ Nettoyage acompte (peut contenir espaces / GNF)
+  const acompteRaw = fMemo.acompte != null ? String(fMemo.acompte) : '0';
+  const acompte = parseFloat(acompteRaw.replace(/\s/g, '').replace(',', '.')) || 0;
+
+  const reste = Math.max(ttc - acompte, 0);
+
+  // 4) Récapitulatif global
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = f(val);
+  };
+  set('fc_tot_pieces', htPieces);
+  set('fc_tot_mo',     valMO);
+  set('fc_tot_ht',     ht);
+  set('fc_tot_tva',    tva);
+  set('fc_tot_ttc',    ttc);
+  set('fc_reste',      reste);
+
+  // ✅ Libellé TVA
+  const tvaLabel = document.getElementById('fc_tva_label');
+  if (tvaLabel) tvaLabel.textContent = `TVA (${tv}%) :`;
+
+  // 5) ✅ Total de CHAQUE ligne pièce (cible la classe .fc-ligne-total)
+  const rows = document.querySelectorAll('#tab-fc-pieces tbody tr');
+  rows.forEach((tr, i) => {
+    const l = fLignes[i];
+    if (!l) return;
+
+    const totalLigne = (parseFloat(l.q) || 0) * (parseFloat(l.p) || 0);
+    const formatted  = totalLigne.toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+
+    let inputT = tr.querySelector('.fc-ligne-total');
+    if (!inputT) inputT = document.getElementById('fc_t_' + i);
+    if (inputT) inputT.value = formatted;
+  });
+
+  // 6) ✅ Barre de progression acompte
+  const bar = document.querySelector('.fc-progress-bar');
+  if (bar) bar.style.width = (ttc > 0 ? Math.min((acompte / ttc) * 100, 100) : 0) + '%';
+
+  // 7) ✅ % payé
+  const pctLabel = document.querySelector('.fc-progress-pct');
+  if (pctLabel) pctLabel.textContent = (ttc > 0 ? ((acompte / ttc) * 100).toFixed(0) : 0) + '% payé';
+
+  // 8) ✅ Texte "X GNF / Y GNF"
+  const progBlock = bar?.closest('div')?.parentElement;
+  if (progBlock) {
+    const spans = progBlock.querySelectorAll('span');
+    if (spans.length >= 2) spans[spans.length - 1].textContent = `${f(acompte)} / ${f(ttc)}`;
+  }
+}
+
+// =========================================================
+// SÉLECTION CLIENT / VÉHICULE
+// =========================================================
+function remplirVehiculeFacture(clientId){
+  fMemo.client = clientId;
+  const mes = data.vehicules.filter(x => x.client_id === clientId);
+  if(mes.length > 0){
+    fMemo.veh = mes[0].marque + " " + mes[0].modele;
+    fMemo.immat = mes[0].immat;
+    fMemo.vehicule_id = mes[0].id;   // ✅ NOUVEAU
+    fMemo.km = mes[0].kilometrage || 0;
+  } else {
+    fMemo.veh = ""; fMemo.immat = ""; fMemo.vehicule_id = ""; fMemo.km = 0;
+  }
+  renderFormulaireFacture(document.getElementById('contenu-facture'));
+}
+
+function changerVehiculeFacture(vehiculeId){
+  const v = data.vehicules.find(x => x.id === vehiculeId);
+  if(v){
+    fMemo.veh = v.marque + " " + v.modele;
+    fMemo.immat = v.immat;
+    fMemo.km = v.kilometrage || 0;
+    fMemo.vehicule_id = v.id;
+  } else {
+    fMemo.veh = ""; fMemo.immat = ""; fMemo.km = 0; fMemo.vehicule_id = "";
+  }
+  renderFormulaireFacture(document.getElementById('contenu-facture'));
+}
+
+// =========================================================
+// RECHERCHE PIÈCE (autocomplétion stock)
+// =========================================================
+function rechercherPieceFacture(index, valeur){
+  fLignes[index].d = valeur;
+  const art = data.stock.find(s => s.nom.toLowerCase() === valeur.toLowerCase());
+  if(art){
+    fLignes[index].p = art.prix;
+    fLignes[index].stock_id = art.id;
+    const pi = document.getElementById(`fc_p_${index}`);
+    if(pi) pi.value = (+art.prix).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+  }
+  updateFactTotals();
+}
+
+// =========================================================
+// OUVERTURE DU MODAL FACTURE
+// =========================================================
+function ouvrirModalFacture(idFacture = null, keepState = false){
+  if(!idFacture && !keepState){
+    editFactureId = null;
+    fLignes   = [{ d: "", q: 1, p: 0 }];
+    fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
+    fMemo = {
+      client: "", veh: "", immat: "", vehicule_id: "", km: 0,
+      acompte: "", paiement: "", technicien: "", technicien_id: "",
+      motifs: [], motifs_obj: {}, notes: "", date_emission: ""
+    };
+  }
+
+  // ✅ Empêcher l'ouverture en double
+  const existant = document.getElementById('modal-facture-create');
+  if(existant) existant.remove();
+
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.id = 'modal-facture-create';
+  modal.innerHTML = `<div id="contenu-facture" class="modal-facture-v2"></div>`;
+  document.body.appendChild(modal);
+  renderFormulaireFacture(document.getElementById('contenu-facture'));
+}
+
+// =========================================================
+// ONGLETS PIÈCES / MAIN D'ŒUVRE
+// =========================================================
+function switchTabFacture(t){
+  const tabP = document.getElementById('tab-fc-pieces');
+  const tabM = document.getElementById('tab-fc-mo');
+  const btnP = document.getElementById('btn-tab-fc-pieces');
+  const btnM = document.getElementById('btn-tab-fc-mo');
+  if(tabP) tabP.style.display = t === 'pieces' ? 'block' : 'none';
+  if(tabM) tabM.style.display = t === 'mo'     ? 'block' : 'none';
+  if(btnP) btnP.classList.toggle('active', t === 'pieces');
+  if(btnM) btnM.classList.toggle('active', t === 'mo');
+}
+
+// =========================================================
+// CATÉGORIE DE MOTIFS — FACTURE
+// =========================================================
+const MOTIF_ICON_MAP_FACTURE = {
   "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
   "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
   "Injection et alimentation carburant": "fa-gas-pump",
@@ -12564,52 +13149,49 @@ const MOTIF_ICON_MAP_DEVIS = {
   "Autres motifs": "fa-wrench"
 };
 
-function _rechercherMotifsGlobauxDevis(terme) {
+function _rechercherMotifsGlobauxFacture(terme){
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const t = norm((terme || '').trim());
-  if (!t) return [];
+  if(!t) return [];
   const resultats = [];
   Object.keys(MOTIFS_VEHICULE).forEach(cat => {
     (MOTIFS_VEHICULE[cat] || []).forEach(m => {
-      if (norm(m).includes(t)) {
-        resultats.push({ cat, motif: m, icon: MOTIF_ICON_MAP_DEVIS[cat] || 'fa-wrench' });
+      if(norm(m).includes(t)){
+        resultats.push({ cat, motif: m, icon: MOTIF_ICON_MAP_FACTURE[cat] || 'fa-wrench' });
       }
     });
   });
   return resultats;
 }
 
-function filtrerMotifsDevis(terme) {
-  const container = document.getElementById('dv_motifs_checkboxes');
-  const countEl   = document.getElementById('dv_motif_search_count');
-  const clearBtn  = document.getElementById('dv_motif_search_clear');
-  if (!container) return;
+function filtrerMotifsFacture(terme){
+  const container = document.getElementById('fc_motifs_checkboxes');
+  const countEl   = document.getElementById('fc_motif_search_count');
+  const clearBtn  = document.getElementById('fc_motif_search_clear');
+  if(!container) return;
 
   const t = (terme || '').trim();
 
-  // Champ vide → on revient à l'affichage de la catégorie en cours
-  if (!t) {
-    const cat = document.getElementById('dv_cat_motif');
-    if (cat && cat.value) {
-      changerCategorieMotif();
-    } else {
-      container.innerHTML = '<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;"><i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>Sélectionnez une catégorie pour voir les motifs disponibles.</div>';
+  if(!t){
+    const cat = document.getElementById('fc_cat_motif');
+    if(cat && cat.value){ changerCategorieMotifFacture(); }
+    else {
+      container.innerHTML = `<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+        <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
+        Sélectionnez une catégorie pour voir les motifs disponibles.</div>`;
     }
-    if (clearBtn) clearBtn.classList.remove('visible');
+    if(clearBtn) clearBtn.classList.remove('visible');
     return;
   }
 
-  // Recherche globale
-  const resultats = _rechercherMotifsGlobauxDevis(t);
+  const resultats = _rechercherMotifsGlobauxFacture(t);
 
-  if (resultats.length === 0) {
+  if(resultats.length === 0){
     container.innerHTML = `<div class="dv-motif-empty" style="display:block;">
       <i class="fa-solid fa-circle-exclamation"></i>
       Aucun motif ne correspond à « ${terme.replace(/</g,'&lt;')} »<br>
-      <span style="font-size:11px;opacity:.7;">Essayez un autre mot-clé.</span>
-    </div>`;
+      <span style="font-size:11px;opacity:.7;">Essayez un autre mot-clé.</span></div>`;
   } else {
-    // Regroupement par catégorie
     const parCat = {};
     resultats.forEach(r => { (parCat[r.cat] = parCat[r.cat] || []).push(r); });
 
@@ -12622,9 +13204,9 @@ function filtrerMotifsDevis(terme) {
           <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${items.length} résultat(s)</span>
         </div>
         ${items.map(r => {
-          const sel = dMemo.motifs && dMemo.motifs.includes(r.motif);
+          const sel = fMemo.motifs && fMemo.motifs.includes(r.motif);  // ✅ fMemo, pas dMemo
           return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${sel?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${sel?'#ff1a1a':'#333'};">
-            <input type="checkbox" class="dv-motif-cb" value="${e(r.motif)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${sel?'checked':''}>
+            <input type="checkbox" class="fc-temp-cb" value="${e(r.motif)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${sel?'checked':''}>
             <span style="${sel?'color:#ff1a1a;font-weight:700;':''}">${e(r.motif)}</span>
           </label>`;
         }).join("")}
@@ -12632,754 +13214,973 @@ function filtrerMotifsDevis(terme) {
     }).join("");
   }
 
-  // Compteur + bouton effacer
-  if (countEl) {
+  if(countEl){
     countEl.textContent = resultats.length;
     countEl.classList.toggle('no-result', resultats.length === 0);
   }
-  if (clearBtn) clearBtn.classList.add('visible');
+  if(clearBtn) clearBtn.classList.add('visible');
 }
+
+function changerCategorieMotifFacture(){
+  const cat = document.getElementById("fc_cat_motif")?.value;
+  const container = document.getElementById("fc_motifs_checkboxes");
+  if(!container) return;
+
+  if(!cat){
+    container.innerHTML = `<div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+      <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
+      Sélectionnez une catégorie pour voir les motifs disponibles.</div>`;
+    const si = document.getElementById('fc_motif_search');
+    if(si) si.value = '';
+    const c = document.getElementById('fc_motif_search_count');
+    if(c){ c.textContent = '0'; c.classList.remove('no-result'); }
+    const b = document.getElementById('fc_motif_search_clear');
+    if(b) b.classList.remove('visible');
+    return;
+  }
+
   const motifs = MOTIFS_VEHICULE[cat] || [];
-  const iconMap = {
-    "Entretien périodique": "fa-oil-can", "Moteur": "fa-engine",
-    "Distribution et accessoires": "fa-gears", "Turbo et admission d'air": "fa-fan",
-    "Injection et alimentation carburant": "fa-gas-pump",
-    "Embrayage et boîte de vitesses": "fa-gears",
-    "Transmission et 4 roues motrices": "fa-link",
-    "Freinage": "fa-circle-stop", "Suspension et direction": "fa-arrows-up-down",
-    "Pneumatiques et roues": "fa-circle", "Électricité et électronique": "fa-bolt",
-    "Diagnostic électronique": "fa-laptop-code", "Programmation et codage": "fa-code",
-    "Clés et antidémarrage": "fa-key", "Climatisation et chauffage": "fa-snowflake",
-    "Refroidissement moteur": "fa-temperature-low",
-    "Échappement et antipollution": "fa-smog",
-    "Sécurité et aides à la conduite": "fa-shield-halved",
-    "Carrosserie et vitrage": "fa-car-side",
-    "Véhicules hybrides et électriques": "fa-charging-station",
-    "Nettoyage et esthétique automobile": "fa-spray-can-sparkles",
-    "Contrôles et inspections": "fa-clipboard-check",
-    "Accessoires et équipements": "fa-plug",
-    "Maintenance de flotte automobile": "fa-truck",
-    "Dépannage et assistance": "fa-truck-pickup",
-    "Suivi et service après-vente": "fa-headset",
-    "Autres motifs": "fa-wrench"
-  };
-  const icon = iconMap[cat] || "fa-wrench";
+  const icon = MOTIF_ICON_MAP_FACTURE[cat] || "fa-wrench";
 
   container.innerHTML = `
-  <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin-bottom:5px;">
-    <i class="fa-solid ${icon}" style="color:#ff1a1a;"></i>
-    <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
-    <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${motifs.length} motifs disponibles</span>
-  </div>
-  ${motifs.map(m=>{
-    const dejaSelectionne = fMemo.motifs && fMemo.motifs.includes(m);
-    return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${dejaSelectionne?'#ff1a1a':'#333'};" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'}'">
-      <input type="checkbox" class="fc-temp-cb" value="${e(m)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${dejaSelectionne?'checked':''}>
-      <span style="${dejaSelectionne?'color:#ff1a1a;font-weight:700;':''}">${e(m)}</span>
-    </label>`;
-  }).join("")}
+    <div style="grid-column:span 2; display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(255,26,26,0.1); border-radius:6px; margin-bottom:5px;">
+      <i class="fa-solid ${icon}" style="color:#ff1a1a;"></i>
+      <span style="color:#fff; font-size:12px; font-weight:700;">${e(cat)}</span>
+      <span style="color:#a1a1aa; font-size:10px; margin-left:auto;">${motifs.length} motifs disponibles</span>
+    </div>
+    ${motifs.map(m => {
+      const dejaSelectionne = fMemo.motifs && fMemo.motifs.includes(m);
+      return `<label style="display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;padding:6px 8px;border-radius:4px;color:#e2e8f0;background:${dejaSelectionne?'rgba(255,26,26,0.15)':'transparent'};border:1px solid ${dejaSelectionne?'#ff1a1a':'#333'};">
+        <input type="checkbox" class="fc-temp-cb" value="${e(m)}" style="width:14px;height:14px;accent-color:#ff1a1a;" ${dejaSelectionne?'checked':''}>
+        <span style="${dejaSelectionne?'color:#ff1a1a;font-weight:700;':''}">${e(m)}</span>
+      </label>`;
+    }).join("")}
   `;
 
-  // Reset recherche
   const si = document.getElementById('fc_motif_search');
-  if (si) si.value = '';
+  if(si) si.value = '';
   const c = document.getElementById('fc_motif_search_count');
-  if (c) { c.textContent = motifs.length; c.classList.remove('no-result'); }
+  if(c){ c.textContent = motifs.length; c.classList.remove('no-result'); }
   const b = document.getElementById('fc_motif_search_clear');
-  if (b) b.classList.remove('visible');
+  if(b) b.classList.remove('visible');
 }
+
+// =========================================================
+// AJOUT / SUPPRESSION DE MOTIFS FACTURE
+// =========================================================
 function ajouterMotifFacture(){
-    const checkboxes = document.querySelectorAll('.fc-temp-cb:checked');
-    if(checkboxes.length === 0){ toast("Veuillez cocher au moins un motif.", "error"); return; }
-    if(!fMemo.motifs) fMemo.motifs = [];
-    let ajout = false;
-    checkboxes.forEach(cb => {
-        if(!fMemo.motifs.includes(cb.value)){ fMemo.motifs.push(cb.value); ajout = true; }
-        cb.checked = false;
-    });
-    if(ajout){
-        renderFormulaireFacture(document.getElementById('contenu-facture'));
-        toast(`${checkboxes.length} motif(s) ajouté(s) !`, "success");
-    } else {
-        toast("Ces motifs sont déjà dans la liste.", "info");
-    }
+  const checkboxes = document.querySelectorAll('.fc-temp-cb:checked');
+  if(checkboxes.length === 0){ toast("Veuillez cocher au moins un motif.", "error"); return; }
+  if(!fMemo.motifs) fMemo.motifs = [];
+  let ajout = false;
+  checkboxes.forEach(cb => {
+    if(!fMemo.motifs.includes(cb.value)){ fMemo.motifs.push(cb.value); ajout = true; }
+    cb.checked = false;
+  });
+  if(ajout){
+    renderFormulaireFacture(document.getElementById('contenu-facture'));
+    toast(`${checkboxes.length} motif(s) ajouté(s) !`, "success");
+  } else {
+    toast("Ces motifs sont déjà dans la liste.", "info");
+  }
 }
+
 function supprimerMotifFacture(motif){
-if(!fMemo.motifs) return;
-fMemo.motifs=fMemo.motifs.filter(m=>m!==motif);
-renderFormulaireFacture(document.getElementById('contenu-facture'));
+  if(!fMemo.motifs) return;
+  fMemo.motifs = fMemo.motifs.filter(m => m !== motif);
+  renderFormulaireFacture(document.getElementById('contenu-facture'));
 }
+
+// =========================================================
+// TECHNICIENS FACTURE
+// =========================================================
 function majTechniciensFacture(){
-const checked=document.querySelectorAll('.fc-tech-cb:checked');
-fMemo.technicien_id=Array.from(checked).map(cb=>cb.value).join(',');
-fMemo.technicien=Array.from(checked).map(cb=>cb.getAttribute('data-nom')).join(', ');
-document.querySelectorAll('.fc-tech-cb').forEach(cb=>{
-const label=cb.parentElement,span=label.querySelector('span');
-if(cb.checked){label.style.borderColor='#e50914';span.style.color='#fff';}
-else{label.style.borderColor='transparent';span.style.color='#a1a1aa';}
-});
+  const checked = document.querySelectorAll('.fc-tech-cb:checked');
+  fMemo.technicien_id = Array.from(checked).map(cb => cb.value).join(',');
+  fMemo.technicien    = Array.from(checked).map(cb => cb.getAttribute('data-nom')).join(', ');
+  document.querySelectorAll('.fc-tech-cb').forEach(cb => {
+    const label = cb.parentElement, span = label.querySelector('span');
+    if(cb.checked){ label.style.borderColor = '#e50914'; span.style.color = '#fff'; }
+    else          { label.style.borderColor = 'transparent'; span.style.color = '#a1a1aa'; }
+  });
 }
+// ========================================
+// AJOUT / SUPPRESSION DE LIGNES PIÈCES FACTURE SANS RE-RENDER
+// ========================================
+
+function ajouterLignePieceFacture() {
+  if (typeof sauverMainOeuvreAvantRenderFacture === 'function') {
+    sauverMainOeuvreAvantRenderFacture();
+  }
+
+  fLignes.push({ d: '', q: 1, p: 0 });
+  const i = fLignes.length - 1;
+
+  const tbody = document.querySelector('#tab-fc-pieces tbody');
+  if (!tbody) return;
+
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="text-align:center;color:#a1a1aa;font-weight:bold;">${i + 1}</td>
+    <td class="col-desig">
+      <div style="display:flex;gap:6px; width:100%;">
+        <input list="stock_list_fc_${i}" id="fc_d_${i}" value=""
+          oninput="rechercherPieceFacture(${i},this.value)"
+          placeholder="Désignation..." class="devis-v2-input" style="padding:8px;width:100%;">
+        <button type="button" onclick="showStockPicker(${i},'facture')"
+          class="btn btn-secondary"
+          style="padding:0 10px;background:#333;border:none;border-radius:6px;color:#fff;cursor:pointer;">
+          <i class="fa-solid fa-box-open"></i>
+        </button>
+      </div>
+      <datalist id="stock_list_fc_${i}">
+        ${data.stock.map(s => `<option value="${e(s.nom)}">${f(s.prix)}</option>`).join("")}
+      </datalist>
+    </td>
+    <td class="col-qte">
+      <input type="number" value="1" min="1"
+        oninput="fLignes[${i}].q=+this.value;updateFactTotals();"
+        class="devis-v2-input" style="text-align:center; padding:8px;">
+    </td>
+    <td class="col-pu">
+      <input id="fc_p_${i}" type="text" value=""
+        oninput="fLignes[${i}].p=+(this.value.replace(/\\s/g,''));updateFactTotals();"
+        class="devis-v2-input" style="text-align:right;padding:8px;">
+    </td>
+    <td class="col-total">
+      <input type="text" value="0"
+        class="devis-v2-input fc-ligne-total"
+        style="text-align:right;padding:8px;background:#fff !important;color:#000 !important;font-weight:900;" readonly>
+    </td>
+    <td class="col-action">
+      <button class="btn btn-icon btn-danger"
+        onclick="supprimerLignePieceFacture(${i})"
+        style="padding:8px;width:100%;background:#ff1a1a;border:none;border-radius:6px;color:#fff;cursor:pointer;">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+
+  tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const newInput = tr.querySelector(`#fc_d_${i}`);
+  if (newInput) {
+    setTimeout(() => newInput.focus(), 100);
+  }
+
+  updateFactTotals();
+}
+
+function supprimerLignePieceFacture(i) {
+  fLignes.splice(i, 1);
+
+  if (fLignes.length === 0) {
+    fLignes.push({ d: '', q: 1, p: 0 });
+    renderFormulaireFacture(document.getElementById('contenu-facture'));
+    return;
+  }
+
+  const tbody = document.querySelector('#tab-fc-pieces tbody');
+  if (tbody && tbody.children[i]) {
+    tbody.children[i].remove();
+  }
+
+  Array.from(tbody.children).forEach((tr, idx) => {
+    const numCell = tr.children[0];
+    if (numCell) numCell.textContent = idx + 1;
+
+    tr.querySelectorAll('input, button, datalist').forEach(el => {
+      if (el.id) el.id = el.id.replace(/\d+$/, idx);
+      if (el.getAttribute('list')) el.setAttribute('list', `stock_list_fc_${idx}`);
+      if (el.getAttribute('oninput')) {
+        el.setAttribute('oninput',
+          el.getAttribute('oninput')
+            .replace(/\[\d+\]/g, `[${idx}]`)
+            .replace(/\(\d+,/g, `(${idx},`)
+        );
+      }
+      if (el.getAttribute('onclick')) {
+        el.setAttribute('onclick',
+          el.getAttribute('onclick').replace(/\(\d+,/g, `(${idx},`)
+        );
+      }
+    });
+  });
+
+  updateFactTotals();
+}
+
+function viderPiecesFacture() {
+  if (typeof sauverMainOeuvreAvantRenderFacture === 'function') {
+    sauverMainOeuvreAvantRenderFacture();
+  }
+
+  fLignes = [{ d: '', q: 1, p: 0 }];
+  renderFormulaireFacture(document.getElementById('contenu-facture'));
+}
+
+// ========================================
+// RENDU DU FORMULAIRE FACTURE
+// ========================================
+
 function renderFormulaireFacture(container){
-const tv = +(data.params.tva_taux || 18);
-const htPieces = fLignes.reduce((a, x) => a + (parseFloat(x.q) || 0) * (parseFloat(x.p) || 0), 0);
-const valMO    = parseFloat(fLignesMO[0]?.p) || 0;
-const ht       = htPieces + valMO;
-const tva      = ht * tv / 100;
-const ttc      = ht + tva;
-const acompte  = parseFloat(fMemo.acompte) || 0;
-const reste    = ttc - acompte;
-const cl = data.clients.find(c => c.id === fMemo.client) || {};
-const v  = data.vehicules.find(x => x.immat === fMemo.immat) || {};
+  const tv = +(data.params.tva_taux || 18);
+  const htPieces = fLignes.reduce((a, x) => a + (parseFloat(x.q) || 0) * (parseFloat(x.p) || 0), 0);
+  const valMO    = parseFloat(fLignesMO[0]?.p) || 0;
+  const ht       = htPieces + valMO;
+  const tva      = ht * tv / 100;
+  const ttc      = ht + tva;
+  const acompte  = parseFloat(fMemo.acompte) || 0;
+  const reste    = Math.max(ttc - acompte, 0);
+  const cl = data.clients.find(c => c.id === fMemo.client) || {};
+  const v  = data.vehicules.find(x => x.immat === fMemo.immat) || {};
 
-// KPI en temps réel
-const facturesAujourdhui = data.factures.filter(f => f.date_emission === new Date().toISOString().slice(0,10)).length;
-const caAujourdhui = data.factures.filter(f => f.date_emission === new Date().toISOString().slice(0,10)).reduce((a,f) => a + (+f.total_ttc||0), 0);
-const moyenneFacture = data.factures.length > 0 ? data.factures.reduce((a,f) => a + (+f.total_ttc||0), 0) / data.factures.length : 0;
+  // KPI en temps réel
+  const facturesAujourdhui = data.factures.filter(f => f.date_emission === new Date().toISOString().slice(0,10)).length;
+  const caAujourdhui = data.factures.filter(f => f.date_emission === new Date().toISOString().slice(0,10)).reduce((a,f) => a + (+f.total_ttc||0), 0);
+  const moyenneFacture = data.factures.length > 0 ? data.factures.reduce((a,f) => a + (+f.total_ttc||0), 0) / data.factures.length : 0;
 
-// Icônes par catégorie de motifs
-const motifIcons = {
-"Entretien périodique": "fa-oil-can",
-"Moteur": "fa-engine",
-"Embrayage et boîte de vitesses": "fa-gears",
-"Freinage": "fa-circle-stop",
-"Suspension et direction": "fa-arrows-up-down",
-"Pneumatiques et roues": "fa-circle",
-"Électricité et électronique": "fa-bolt",
-"Diagnostic électronique": "fa-laptop-code",
-"Climatisation et refroidissement": "fa-snowflake",
-"Injection et alimentation carburant": "fa-gas-pump",
-"Échappement et antipollution": "fa-smog",
-"Carrosserie et vitrage": "fa-car-side",
-"Transmission et 4 roues motrices": "fa-link",
-"Services complémentaires": "fa-star"
-};
+  // Icônes par catégorie de motifs
+  const motifIcons = {
+    "Entretien périodique": "fa-oil-can",
+    "Moteur": "fa-engine",
+    "Embrayage et boîte de vitesses": "fa-gears",
+    "Freinage": "fa-circle-stop",
+    "Suspension et direction": "fa-arrows-up-down",
+    "Pneumatiques et roues": "fa-circle",
+    "Électricité et électronique": "fa-bolt",
+    "Diagnostic électronique": "fa-laptop-code",
+    "Climatisation et refroidissement": "fa-snowflake",
+    "Injection et alimentation carburant": "fa-gas-pump",
+    "Échappement et antipollution": "fa-smog",
+    "Carrosserie et vitrage": "fa-car-side",
+    "Transmission et 4 roues motrices": "fa-link",
+    "Services complémentaires": "fa-star"
+  };
 
-// Icônes modes de paiement
-const modeIcons = {
-'Espèces': {icon:'fa-money-bill-wave', color:'#10b981', bg:'rgba(16,185,129,.15)'},
-'Orange Money': {icon:'fa-mobile-screen', color:'#f59e0b', bg:'rgba(245,158,11,.15)'},
-'Virement Bancaire': {icon:'fa-building-columns', color:'#3b82f6', bg:'rgba(59,130,246,.15)'},
-'Chèque': {icon:'fa-money-check', color:'#7c3aed', bg:'rgba(124,58,247,.15)'}
-};
+  // Icônes modes de paiement
+  const modeIcons = {
+    'Espèces': {icon:'fa-money-bill-wave', color:'#10b981', bg:'rgba(16,185,129,.15)'},
+    'Orange Money': {icon:'fa-mobile-screen', color:'#f59e0b', bg:'rgba(245,158,11,.15)'},
+    'Virement Bancaire': {icon:'fa-building-columns', color:'#3b82f6', bg:'rgba(59,130,246,.15)'},
+    'Chèque': {icon:'fa-money-check', color:'#7c3aed', bg:'rgba(124,58,247,.15)'}
+  };
 
-const dateEmission = fMemo.date_emission || new Date().toISOString().slice(0, 10);
-const fmtDate = (d) => d ? d.split('-').reverse().join('/') : '';
+  const dateEmission = fMemo.date_emission || new Date().toISOString().slice(0, 10);
+  const fmtDate = (d) => d ? d.split('-').reverse().join('/') : '';
 
-let html = '';
+  let html = '';
 
-// HEADER avec KPI
-html += `<div class="facture-v2-header">
-<div style="display:flex; align-items:center; gap:15px;">
-<img src="${LOGO_URL}" alt="Logo" style="height:45px;" onerror="this.style.display='none'">
-<div>
-<h2 style="margin:0; color:#fff; font-size:24px; font-weight:900; text-transform:uppercase;"><i class="fa-solid fa-file-invoice" style="color:#ff1a1a; margin-right:8px;"></i> ${editFactureId ? 'Modifier la facture' : 'Nouvelle facture'}</h2>
-<p style="margin:2px 0 0 0; color:#a1a1aa; font-size:12px;">Établir une facture de réparation / entretien</p>
-</div>
-</div>
-<button class="facture-v2-close" onclick="document.getElementById('modal-facture-create').remove()">
-<i class="fa-solid fa-xmark"></i>
-</button>
-</div>`;
+  // HEADER avec KPI
+  html += `<div class="facture-v2-header">
+    <div style="display:flex; align-items:center; gap:15px;">
+      <img src="${LOGO_URL}" alt="Logo" style="height:45px;" onerror="this.style.display='none'">
+      <div>
+        <h2 style="margin:0; color:#fff; font-size:24px; font-weight:900; text-transform:uppercase;"><i class="fa-solid fa-file-invoice" style="color:#ff1a1a; margin-right:8px;"></i> ${editFactureId ? 'Modifier la facture' : 'Nouvelle facture'}</h2>
+        <p style="margin:2px 0 0 0; color:#a1a1aa; font-size:12px;">Établir une facture de réparation / entretien</p>
+      </div>
+    </div>
+    <button class="facture-v2-close" onclick="document.getElementById('modal-facture-create').remove()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>`;
 
-// KPI BAR
-html += `<div style="background:#0a0a0a; padding:10px 25px; display:flex; gap:15px; border-bottom:1px solid #222;">
-<div style="flex:1; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Factures aujourd'hui</div>
-<div style="font-size:18px; font-weight:900; color:#10b981;">${facturesAujourdhui}</div>
-</div>
-<div style="flex:1; background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">CA du jour</div>
-<div style="font-size:18px; font-weight:900; color:#3b82f6;">${f(caAujourdhui)}</div>
-</div>
-<div style="flex:1; background:rgba(168,85,247,.1); border:1px solid rgba(168,85,247,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Moyenne</div>
-<div style="font-size:18px; font-weight:900; color:#a855f7;">${f(moyenneFacture)}</div>
-</div>
-<div style="flex:1; background:rgba(255,26,26,.1); border:1px solid rgba(255,26,26,.3); border-radius:8px; padding:8px 12px; text-align:center;">
-<div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Total factures</div>
-<div style="font-size:18px; font-weight:900; color:#ff1a1a;">${data.factures.length}</div>
-</div>
-</div>`;
+  // KPI BAR
+  html += `<div style="background:#0a0a0a; padding:10px 25px; display:flex; gap:15px; border-bottom:1px solid #222;">
+    <div style="flex:1; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Factures aujourd'hui</div>
+      <div style="font-size:18px; font-weight:900; color:#10b981;">${facturesAujourdhui}</div>
+    </div>
+    <div style="flex:1; background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">CA du jour</div>
+      <div style="font-size:18px; font-weight:900; color:#3b82f6;">${f(caAujourdhui)}</div>
+    </div>
+    <div style="flex:1; background:rgba(168,85,247,.1); border:1px solid rgba(168,85,247,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Moyenne</div>
+      <div style="font-size:18px; font-weight:900; color:#a855f7;">${f(moyenneFacture)}</div>
+    </div>
+    <div style="flex:1; background:rgba(255,26,26,.1); border:1px solid rgba(255,26,26,.3); border-radius:8px; padding:8px 12px; text-align:center;">
+      <div style="font-size:10px; color:#a1a1aa; text-transform:uppercase;">Total factures</div>
+      <div style="font-size:18px; font-weight:900; color:#ff1a1a;">${data.factures.length}</div>
+    </div>
+  </div>`;
 
-// CORPS DE LA MODALE
-html += `<div class="facture-v2-body">`;
+  // CORPS DE LA MODALE
+  html += `<div class="facture-v2-body">`;
 
-// ================= LIGNE 1 : CLIENT & VÉHICULE =================
-html += `<div class="facture-v2-row-client">`;
+  // ================= LIGNE 1 : CLIENT & VÉHICULE =================
+  html += `<div class="facture-v2-row-client">`;
 
-// -- Client avec recherche --
-html += `<div class="devis-v2-section" style="height:100%;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-user"></i> Client</div>
-<div style="position:relative;">
-<input type="text" id="fc_client_search" class="devis-v2-input" placeholder="🔍 Rechercher un client..." 
-value="${cl.nom || ''}" oninput="rechercherClientFacture(this.value)" autocomplete="off">
-<div id="fc_client_results" style="position:absolute; top:100%; left:0; right:0; background:#111; border:1px solid #333; border-radius:8px; max-height:200px; overflow-y:auto; z-index:100; display:none;"></div>
-</div>
-<select id="fc_client" onchange="remplirVehiculeFacture(this.value)" class="devis-v2-input" style="margin-top:8px; display:none;">
-<option value="">Choisir un client…</option>
-${data.clients.map(c=>`<option value="${c.id}" ${c.id===fMemo.client?'selected':''}>${e(c.nom)}</option>`).join("")}
-</select>
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-<div class="devis-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span style="color:#fff;">${e(cl.tel||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span style="color:#fff;">${e(cl.adr||'—')}</span></div>
-</div>
-</div>`;
+  // -- Client avec recherche --
+  html += `<div class="devis-v2-section" style="height:100%;">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-user"></i> Client</div>
+    <div style="position:relative;">
+      <input type="text" id="fc_client_search" class="devis-v2-input" placeholder="🔍 Rechercher un client..."
+        value="${cl.nom || ''}" oninput="rechercherClientFacture(this.value)" autocomplete="off">
+      <div id="fc_client_results" style="position:absolute; top:100%; left:0; right:0; background:#111; border:1px solid #333; border-radius:8px; max-height:200px; overflow-y:auto; z-index:100; display:none;"></div>
+    </div>
+    <select id="fc_client" onchange="remplirVehiculeFacture(this.value)" class="devis-v2-input" style="margin-top:8px; display:none;">
+      <option value="">Choisir un client…</option>
+      ${data.clients.map(c=>`<option value="${c.id}" ${c.id===fMemo.client?'selected':''}>${e(c.nom)}</option>`).join("")}
+    </select>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-phone"></i> Tél : <span style="color:#fff;">${e(cl.tel||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-location-dot"></i> Adr : <span style="color:#fff;">${e(cl.adr||'—')}</span></div>
+    </div>
+  </div>`;
 
-// -- Véhicule amélioré --
-html += `<div class="devis-v2-section" style="height:100%;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-car"></i> Véhicule</div>
-<select id="fc_select_vehicule" onchange="changerVehiculeFacture(this.value)" class="devis-v2-input">
-<option value="">Choisir un véhicule...</option>
-${data.vehicules.filter(vv=>vv.client_id===fMemo.client).map(vv=>`<option value="${vv.id}" ${vv.id===fMemo.vehicule_id?'selected':''}>${e(vv.marque)} ${e(vv.modele)} (${e(vv.immat)}) - ${vv.kilometrage?vv.kilometrage.toLocaleString('fr-FR')+' km':'—'}</option>`).join("")}
-</select>
-<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
-<div class="devis-v2-badge-info"><i class="fa-solid fa-id-card"></i> Immat : <span style="color:#fff;">${e(fMemo.immat||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-barcode"></i> VIN : <span style="color:#fff;">${e(v.vin||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-car"></i> Marque : <span style="color:#fff;">${e(v.marque||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-layer-group"></i> Mod : <span style="color:#fff;">${e(v.modele||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-gas-pump"></i> Carb : <span style="color:#fff;">${e(v.carburant||'—')}</span></div>
-<div class="devis-v2-badge-info"><i class="fa-solid fa-gauge-high"></i> Km : <span style="color:#fff;">${v.kilometrage?v.kilometrage.toLocaleString('fr-FR'):'—'}</span></div>
-</div>
-</div>`;
+  // -- Véhicule amélioré --
+  html += `<div class="devis-v2-section" style="height:100%;">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-car"></i> Véhicule</div>
+    <select id="fc_select_vehicule" onchange="changerVehiculeFacture(this.value)" class="devis-v2-input">
+      <option value="">Choisir un véhicule...</option>
+      ${data.vehicules.filter(vv=>vv.client_id===fMemo.client).map(vv=>`<option value="${vv.id}" ${vv.id===fMemo.vehicule_id?'selected':''}>${e(vv.marque)} ${e(vv.modele)} (${e(vv.immat)}) - ${vv.kilometrage?vv.kilometrage.toLocaleString('fr-FR')+' km':'—'}</option>`).join("")}
+    </select>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-id-card"></i> Immat : <span style="color:#fff;">${e(fMemo.immat||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-barcode"></i> VIN : <span style="color:#fff;">${e(v.vin||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-car"></i> Marque : <span style="color:#fff;">${e(v.marque||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-layer-group"></i> Mod : <span style="color:#fff;">${e(v.modele||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-gas-pump"></i> Carb : <span style="color:#fff;">${e(v.carburant||'—')}</span></div>
+      <div class="devis-v2-badge-info"><i class="fa-solid fa-gauge-high"></i> Km : <span style="color:#fff;">${v.kilometrage?v.kilometrage.toLocaleString('fr-FR'):'—'}</span></div>
+    </div>
+  </div>`;
 
-html += `</div>`; // Fin Ligne 1
+  html += `</div>`; // Fin Ligne 1
 
-// ================= LIGNE 2 : INFORMATIONS FACTURE =================
-html += `<div class="devis-v2-section" style="margin-top:5px;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-file-invoice"></i> Informations facture</div>
-<div class="facture-v2-row-info">
-<div>
-<label class="devis-v2-label"><i class="fa-solid fa-hashtag"></i> N° de facture <span class="req">*</span></label>
-<input id="fc_numero" type="text" class="devis-v2-input" value="${editFactureId ? fMemo.numero : 'FT-'+new Date().getFullYear()+'-'+String(data.factures.length+1).padStart(4,'0')}" readonly style="background:#1a1a1a !important; color:#ff1a1a !important; font-weight:900 !important;">
-</div>
-<div>
-<label class="devis-v2-label"><i class="fa-solid fa-calendar-days"></i> Date <span class="req">*</span></label>
-<input id="fc_date_emission" type="text" class="devis-v2-input" value="${fmtDate(dateEmission)}" onchange="fMemo.date_emission=this.value.split('/').reverse().join('-')">
-</div>
-<div>
-<label class="devis-v2-label"><i class="fa-solid fa-credit-card"></i> Mode de paiement <span class="req">*</span></label>
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:5px;">
-${['Espèces','Orange Money','Virement Bancaire','Chèque'].map(mode => {
-const m = modeIcons[mode] || {icon:'fa-credit-card', color:'#a1a1aa', bg:'rgba(161,161,170,.15)'};
-const isSelected = fMemo.paiement === mode;
-return `<div onclick="fMemo.paiement='${mode}';renderFormulaireFacture(document.getElementById('contenu-facture'))" 
-style="background:${isSelected?m.bg:'rgba(0,0,0,.3)'}; border:1px solid ${isSelected?m.color:'#333'}; border-radius:6px; padding:8px; cursor:pointer; display:flex; align-items:center; gap:6px; transition:0.2s;">
-<i class="fa-solid ${m.icon}" style="color:${m.color};"></i>
-<span style="font-size:11px; color:${isSelected?'#fff':'#a1a1aa'}; font-weight:600;">${mode}</span>
-</div>`;
-}).join("")}
-</div>
-</div>
-</div>
-</div>`;
+  // ================= LIGNE 2 : INFORMATIONS FACTURE =================
+  html += `<div class="devis-v2-section" style="margin-top:5px;">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-file-invoice"></i> Informations facture</div>
+    <div class="facture-v2-row-info">
+      <div>
+        <label class="devis-v2-label"><i class="fa-solid fa-hashtag"></i> N° de facture <span class="req">*</span></label>
+        <input id="fc_numero" type="text" class="devis-v2-input" value="${editFactureId ? fMemo.numero : 'FT-'+new Date().getFullYear()+'-'+String(data.factures.length+1).padStart(4,'0')}" readonly style="background:#1a1a1a !important; color:#ff1a1a !important; font-weight:900 !important;">
+      </div>
+      <div>
+        <label class="devis-v2-label"><i class="fa-solid fa-calendar-days"></i> Date <span class="req">*</span></label>
+        <input id="fc_date_emission" type="text" class="devis-v2-input" value="${fmtDate(dateEmission)}" onchange="fMemo.date_emission=this.value.split('/').reverse().join('-')">
+      </div>
+      <div>
+        <label class="devis-v2-label"><i class="fa-solid fa-credit-card"></i> Mode de paiement <span class="req">*</span></label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:5px;">
+          ${['Espèces','Orange Money','Virement Bancaire','Chèque'].map(mode => {
+            const m = modeIcons[mode] || {icon:'fa-credit-card', color:'#a1a1aa', bg:'rgba(161,161,170,.15)'};
+            const isSelected = fMemo.paiement === mode;
+            return `<div onclick="fMemo.paiement='${mode}';renderFormulaireFacture(document.getElementById('contenu-facture'))"
+              style="background:${isSelected?m.bg:'rgba(0,0,0,.3)'}; border:1px solid ${isSelected?m.color:'#333'}; border-radius:6px; padding:8px; cursor:pointer; display:flex; align-items:center; gap:6px; transition:0.2s;">
+              <i class="fa-solid ${m.icon}" style="color:${m.color};"></i>
+              <span style="font-size:11px; color:${isSelected?'#fff':'#a1a1aa'}; font-weight:600;">${mode}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+  </div>`;
 
-// ================= LIGNE 3 : MOTIFS DYNAMIQUES (NOUVEAU SYSTÈME) =================
-html += `<div class="devis-v2-section" style="margin-top:5px;">
-<div class="devis-v2-section-title"><i class="fa-solid fa-clipboard-list"></i> Détails de l'intervention</div>
+  // ================= LIGNE 3 : MOTIFS DYNAMIQUES =================
+  html += `<div class="devis-v2-section" style="margin-top:5px;">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-clipboard-list"></i> Détails de l'intervention</div>
 
-<!-- Conteneur des motifs déjà ajoutés -->
-<div id="fc_motifs_dynamiques_container" style="margin-top:10px;">
-${renderMotifsDynamiques(fMemo.motifs_obj || {}, 'facture')}
-</div>
+    <div id="fc_motifs_dynamiques_container" style="margin-top:10px;">
+      ${renderMotifsDynamiques(fMemo.motifs_obj || {}, 'facture')}
+    </div>
 
-<!-- Formulaire d'ajout -->
-<div style="display:flex; gap:10px; margin-top:15px; align-items:flex-end; flex-wrap:wrap;">
-    <div style="flex:1; min-width:200px;">
+    <div style="display:flex; gap:10px; margin-top:15px; align-items:flex-end; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
         <label class="devis-v2-label" style="margin-bottom:6px;">
-            <i class="fa-solid fa-plus-circle"></i> Type de motif <span class="req">*</span>
+          <i class="fa-solid fa-plus-circle"></i> Type de motif <span class="req">*</span>
         </label>
         <select id="fc_motif_type_select" class="devis-v2-input" style="margin-bottom:8px;">
-            <option value="">-- Choisir un type --</option>
-            ${Object.keys(TYPES_MOTIFS).map(type => `
-                <option value="${type}">
-                    ${TYPES_MOTIFS[type].label}
-                </option>
-            `).join('')}
+          <option value="">-- Choisir un type --</option>
+          ${Object.keys(TYPES_MOTIFS).map(type => `
+            <option value="${type}">
+              ${TYPES_MOTIFS[type].label}
+            </option>
+          `).join('')}
         </select>
-        <textarea id="fc_motif_valeur_input" class="devis-v2-input" rows="2" 
-            placeholder="Saisissez le détail..." style="resize:none; font-style:normal; min-height:60px;"></textarea>
-    </div>
-    <button type="button" onclick="ajouterMotifDynamique('facture')" 
-        style="background:#ff1a1a; color:#fff; border:none; border-radius:8px; padding:10px 20px; 
+        <textarea id="fc_motif_valeur_input" class="devis-v2-input" rows="2"
+          placeholder="Saisissez le détail..." style="resize:none; font-style:normal; min-height:60px;"></textarea>
+      </div>
+      <button type="button" onclick="ajouterMotifDynamique('facture')"
+        style="background:#ff1a1a; color:#fff; border:none; border-radius:8px; padding:10px 20px;
                font-weight:700; cursor:pointer; height:46px; display:flex; align-items:center; gap:8px; white-space:nowrap;">
         <i class="fa-solid fa-plus"></i> Ajouter
-    </button>
-</div>
-
-<!-- Info : ancien système toujours disponible -->
-<div style="margin-top:15px; padding:10px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:8px;">
-    <div style="font-size:11px; color:#3b82f6; font-weight:700; margin-bottom:8px;">
-        <i class="fa-solid fa-info-circle"></i> Système classique (motifs prédéfinis)
+      </button>
     </div>
-    <div style="display:flex; gap:10px; margin-bottom:10px;">
+
+    <!-- Système classique -->
+    <div style="margin-top:15px; padding:10px; background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); border-radius:8px;">
+      <div style="font-size:11px; color:#3b82f6; font-weight:700; margin-bottom:8px;">
+        <i class="fa-solid fa-info-circle"></i> Système classique (motifs prédéfinis)
+      </div>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
         <select id="fc_cat_motif" onchange="changerCategorieMotifFacture()" class="devis-v2-input" style="flex:1;">
-            <option value="">-- Choisir une catégorie de motif --</option>
-            ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}">${e(c)}</option>`).join("")}
+          <option value="">-- Choisir une catégorie de motif --</option>
+          ${Object.keys(MOTIFS_VEHICULE).map(c=>`<option value="${e(c)}">${e(c)}</option>`).join("")}
         </select>
         <button type="button" class="btn btn-primary" style="background:#ff1a1a;padding:0 20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer;" onclick="ajouterMotifFacture()">
-            <i class="fa-solid fa-plus"></i> Ajouter
+          <i class="fa-solid fa-plus"></i> Ajouter
         </button>
-    </div>
-    <div class="dv-motif-search-bar">
+      </div>
+      <div class="dv-motif-search-bar">
         <i class="fa-solid fa-magnifying-glass"></i>
         <input type="text" id="fc_motif_search" class="dv-motif-search-input"
-            placeholder="Rechercher dans TOUS les motifs..." oninput="filtrerMotifsFacture(this.value)" autocomplete="off">
+          placeholder="Rechercher dans TOUS les motifs..." oninput="filtrerMotifsFacture(this.value)" autocomplete="off">
         <span class="dv-motif-search-count" id="fc_motif_search_count">0</span>
         <button type="button" class="dv-motif-search-clear" id="fc_motif_search_clear"
-            onclick="document.getElementById('fc_motif_search').value='';changerCategorieMotifFacture()" title="Effacer">
-            <i class="fa-solid fa-xmark"></i>
+          onclick="document.getElementById('fc_motif_search').value='';changerCategorieMotifFacture()" title="Effacer">
+          <i class="fa-solid fa-xmark"></i>
         </button>
-    </div>
-    <div id="fc_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;">
+      </div>
+      <div id="fc_motifs_checkboxes" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,.3); padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;">
         <div style="grid-column:span 2;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-            <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
-            Sélectionnez une catégorie pour voir les motifs disponibles.
+          <i class="fa-solid fa-hand-pointer" style="font-size:16px;opacity:0.5;display:block;margin-bottom:5px;"></i>
+          Sélectionnez une catégorie pour voir les motifs disponibles.
         </div>
-    </div>
-    <div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
+      </div>
+      <div style="background:rgba(255,26,26,0.05); border:1px solid #ff1a1a; border-radius:8px; padding:12px;">
         <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
-            Motifs sélectionnés (${fMemo.motifs?.length || 0})
+          <i class="fa-solid fa-check-circle" style="color:#ff1a1a;"></i>
+          Motifs sélectionnés (${fMemo.motifs?.length || 0})
         </div>
         <div id="fc_motifs_selectionnes" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px;">
-            ${fMemo.motifs && fMemo.motifs.length > 0
-                ? fMemo.motifs.map(m=>{
-                    let catMotif = "";
-                    for(let cat in MOTIFS_VEHICULE){
-                        if(MOTIFS_VEHICULE[cat].includes(m)){ catMotif = cat; break; }
-                    }
-                    const icon = MOTIF_ICON_MAP[catMotif] || "fa-wrench";
-                    return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
-                        <i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
-                        <span style="color:#fff; font-weight:600;">${e(m)}</span>
-                        <i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifFacture('${e(m).replace(/'/g,"\\'")}')"></i>
-                    </div>`;
-                }).join("")
-                : `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
-                    <i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
-                    Aucun motif sélectionné.
-                </div>`}
+          ${fMemo.motifs && fMemo.motifs.length > 0
+            ? fMemo.motifs.map(m=>{
+                let catMotif = "";
+                for(let cat in MOTIFS_VEHICULE){
+                  if(MOTIFS_VEHICULE[cat].includes(m)){ catMotif = cat; break; }
+                }
+                const icon = MOTIF_ICON_MAP[catMotif] || "fa-wrench";
+                return `<div style="display:flex; align-items:center; gap:6px; background:#111; padding:6px 10px; border-radius:6px; border:1px solid #333; font-size:11px;">
+                  <i class="fa-solid ${icon}" style="color:#ff1a1a; font-size:10px;"></i>
+                  <span style="color:#fff; font-weight:600;">${e(m)}</span>
+                  <i class="fa-solid fa-xmark" style="color:#ff1a1a; cursor:pointer; margin-left:4px;" onclick="supprimerMotifFacture('${e(m).replace(/'/g,"\\'")}')"></i>
+                </div>`;
+              }).join("")
+            : `<div style="width:100%;text-align:center;color:#a1a1aa;font-size:11px;font-style:italic;padding:10px;">
+                <i class="fa-solid fa-clipboard-list" style="font-size:16px;opacity:0.3;display:block;margin-bottom:5px;"></i>
+                Aucun motif sélectionné.
+              </div>`}
         </div>
+      </div>
     </div>
-</div>
-</div>`;
+  </div>`;
 
-// ================= LIGNE 4 : TABLEAU + RÉCAP =================
-html += `<div class="facture-v2-row-table">`;
+  // ================= LIGNE 4 : TABLEAU + RÉCAP =================
+  html += `<div class="facture-v2-row-table">`;
 
-// -- Tableau Pièces / Main d'œuvre --
-html += `<div>
-<div class="devis-v2-tabs">
-<div id="btn-tab-fc-pieces" class="devis-v2-tab active" onclick="switchTabFacture('pieces')"><i class="fa-solid fa-boxes-stacked"></i> Pièces</div>
-<div id="btn-tab-fc-mo" class="devis-v2-tab" onclick="switchTabFacture('mo')"><i class="fa-solid fa-screwdriver-wrench"></i> Main d'œuvre</div>
-</div>
-<div class="devis-v2-section" style="margin:0; border-radius:0 12px 12px 12px;">
-<div id="tab-fc-pieces">
-<table class="facture-v2-table">
-<thead><tr>
-<th style="width:30px;text-align:center;">N°</th>
-<th class="col-desig">Désignation</th>
-<th class="col-qte">Qté</th>
-<th class="col-pu">P.U (GNF)</th>
-<th class="col-total">Total (GNF)</th>
-<th class="col-action"></th>
-</tr></thead>
-<tbody>
-${fLignes.map((l,i)=>`<tr>
-<td style="text-align:center;color:#a1a1aa;font-weight:bold;">${i+1}</td>
-<td class="col-desig">
-<div style="display:flex;gap:6px; width:100%;">
-<input list="stock_list_fc_${i}" id="fc_d_${i}" value="${e(l.d)}" oninput="rechercherPieceFacture(${i},this.value)" placeholder="Désignation..." class="devis-v2-input" style="padding:8px;width:100%;">
-<button type="button" onclick="showStockPicker(${i},'facture')" class="btn btn-secondary" style="padding:0 10px;background:#333;border:none;border-radius:6px;color:#fff;cursor:pointer;"><i class="fa-solid fa-box-open"></i></button>
-</div>
-<datalist id="stock_list_fc_${i}">${data.stock.map(s=>`<option value="${e(s.nom)}">${f(s.prix)}</option>`).join("")}</datalist>
-</td>
-<td class="col-qte">
-<input type="number" value="${l.q}" min="1"
-oninput="fLignes[${i}].q=+this.value;updateFactTotals();"
-class="devis-v2-input"
-style="text-align:center; padding:8px;">
-</td>
-<td class="col-pu"><input id="fc_p_${i}" type="text" value="${l.p?(+l.p).toLocaleString('fr-FR'):""}" oninput="fLignes[${i}].p=+(this.value.replace(/\s/g,''));updateFactTotals();" class="devis-v2-input" style="text-align:right;padding:8px;"></td>
-<td class="col-total"><input type="text" value="${(l.q*l.p).toLocaleString('fr-FR')}" class="devis-v2-input" style="text-align:right;padding:8px;background:#fff !important;color:#000 !important;font-weight:900;" readonly></td>
-<td class="col-action"><button class="btn btn-icon btn-danger" onclick="sauverMainOeuvreAvantRenderFacture();fLignes.splice(${i},1);if(fLignes.length===0)fLignes=[{d:'',q:1,p:0}];renderFormulaireFacture(document.getElementById('contenu-facture'))" style="padding:8px;width:100%;background:#ff1a1a;border:none;border-radius:6px;color:#fff;cursor:pointer;"><i class="fa-solid fa-trash"></i></button></td>
-</tr>`).join("")}
-</tbody>
-</table>
-<div style="display:flex;gap:8px;margin-top:15px;">
-<button class="btn btn-primary" style="background:#ff1a1a;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;" onclick="sauverMainOeuvreAvantRenderFacture();fLignes.push({d:'',q:1,p:0});renderFormulaireFacture(document.getElementById('contenu-facture'))"><i class="fa-solid fa-plus"></i> Ajouter une ligne</button>
-<button class="btn btn-secondary" style="background:#333;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;" onclick="sauverMainOeuvreAvantRenderFacture();fLignes=[{d:'',q:1,p:0}];renderFormulaireFacture(document.getElementById('contenu-facture'))"><i class="fa-solid fa-trash"></i> Vider</button>
-</div>
-</div>
-<div id="tab-fc-mo" style="display:none;text-align:center;padding:30px 10px;">
-<i class="fa-solid fa-screwdriver-wrench" style="font-size:30px;color:#a1a1aa;margin-bottom:10px;"></i>
-<h3 style="color:white;margin-bottom:15px;font-size:16px;">Frais de Main d'œuvre</h3>
-<div style="max-width:250px;margin:0 auto;"><input type="text" id="fc_mo_unique" value="${fLignesMO[0]&&fLignesMO[0].p?(+fLignesMO[0].p).toLocaleString('fr-FR'):''}" oninput="majMainOeuvreFacture(this.value)" class="devis-v2-input" style="font-size:18px;text-align:center;padding:12px;" placeholder="0"></div>
-</div>
-</div>
-</div>`;
+  // -- Tableau Pièces / Main d'œuvre --
+  html += `<div>
+    <div class="devis-v2-tabs">
+      <div id="btn-tab-fc-pieces" class="devis-v2-tab active" onclick="switchTabFacture('pieces')"><i class="fa-solid fa-boxes-stacked"></i> Pièces</div>
+      <div id="btn-tab-fc-mo" class="devis-v2-tab" onclick="switchTabFacture('mo')"><i class="fa-solid fa-screwdriver-wrench"></i> Main d'œuvre</div>
+    </div>
+    <div class="devis-v2-section" style="margin:0; border-radius:0 12px 12px 12px;">
+      <div id="tab-fc-pieces">
+        <table class="facture-v2-table">
+          <thead><tr>
+            <th style="width:30px;text-align:center;">N°</th>
+            <th class="col-desig">Désignation</th>
+            <th class="col-qte">Qté</th>
+            <th class="col-pu">P.U (GNF)</th>
+            <th class="col-total">Total (GNF)</th>
+            <th class="col-action"></th>
+          </tr></thead>
+          <tbody>
+            ${fLignes.map((l,i)=>`<tr>
+              <td style="text-align:center;color:#a1a1aa;font-weight:bold;">${i+1}</td>
+              <td class="col-desig">
+                <div style="display:flex;gap:6px; width:100%;">
+                  <input list="stock_list_fc_${i}" id="fc_d_${i}" value="${e(l.d)}" oninput="rechercherPieceFacture(${i},this.value)" placeholder="Désignation..." class="devis-v2-input" style="padding:8px;width:100%;">
+                  <button type="button" onclick="showStockPicker(${i},'facture')" class="btn btn-secondary" style="padding:0 10px;background:#333;border:none;border-radius:6px;color:#fff;cursor:pointer;"><i class="fa-solid fa-box-open"></i></button>
+                </div>
+                <datalist id="stock_list_fc_${i}">${data.stock.map(s=>`<option value="${e(s.nom)}">${f(s.prix)}</option>`).join("")}</datalist>
+              </td>
+              <td class="col-qte">
+                <input type="number" value="${l.q}" min="1"
+                  oninput="fLignes[${i}].q=+this.value;updateFactTotals();"
+                  class="devis-v2-input"
+                  style="text-align:center; padding:8px;">
+              </td>
+              <td class="col-pu">
+                <input id="fc_p_${i}" type="text" value="${l.p?(+l.p).toLocaleString('fr-FR'):""}"
+                  oninput="fLignes[${i}].p=+(this.value.replace(/\s/g,''));updateFactTotals();"
+                  class="devis-v2-input" style="text-align:right;padding:8px;">
+              </td>
+              <td class="col-total">
+                <input type="text" value="${(l.q*l.p).toLocaleString('fr-FR')}"
+                  class="devis-v2-input fc-ligne-total"
+                  style="text-align:right;padding:8px;background:#fff !important;color:#000 !important;font-weight:900;" readonly>
+              </td>
+              <td class="col-action">
+                <button class="btn btn-icon btn-danger"
+                  onclick="supprimerLignePieceFacture(${i})"
+                  style="padding:8px;width:100%;background:#ff1a1a;border:none;border-radius:6px;color:#fff;cursor:pointer;">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+        <div style="display:flex;gap:8px;margin-top:15px;">
+          <button class="btn btn-primary" style="background:#ff1a1a;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;"
+            onclick="ajouterLignePieceFacture()">
+            <i class="fa-solid fa-plus"></i> Ajouter une ligne
+          </button>
+          <button class="btn btn-secondary" style="background:#333;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer;"
+            onclick="viderPiecesFacture()">
+            <i class="fa-solid fa-trash"></i> Vider
+          </button>
+        </div>
+      </div>
+      <div id="tab-fc-mo" style="display:none;text-align:center;padding:30px 10px;">
+        <i class="fa-solid fa-screwdriver-wrench" style="font-size:30px;color:#a1a1aa;margin-bottom:10px;"></i>
+        <h3 style="color:white;margin-bottom:15px;font-size:16px;">Frais de Main d'œuvre</h3>
+        <div style="max-width:250px;margin:0 auto;">
+          <input type="text" id="fc_mo_unique"
+            value="${fLignesMO[0]&&fLignesMO[0].p?(+fLignesMO[0].p).toLocaleString('fr-FR'):''}"
+            oninput="majMainOeuvreFacture(this.value)"
+            class="devis-v2-input" style="font-size:18px;text-align:center;padding:12px;" placeholder="0">
+        </div>
+      </div>
+    </div>
+  </div>`;
 
-// -- Récapitulatif visuel --
-html += `<div class="devis-v2-recap">
-<div class="devis-v2-section-title"><i class="fa-solid fa-calculator"></i> Récapitulatif</div>
-<div class="devis-v2-recap-row"><span>Total Pièces :</span><span id="fc_tot_pieces">${f(htPieces)}</span></div>
-<div class="devis-v2-recap-row"><span>Main d'œuvre :</span><span id="fc_tot_mo">${f(valMO)}</span></div>
-<div class="devis-v2-recap-row" style="border-top:1px solid #333;padding-top:8px;margin-top:4px;"><span>Total HT :</span><span id="fc_tot_ht">${f(ht)}</span></div>
-<div class="devis-v2-recap-row"><span>TVA (${tv}%) :</span><span id="fc_tot_tva">${f(tva)}</span></div>
-<div class="devis-v2-recap-total"><span>Total TTC :</span><span id="fc_tot_ttc">${f(ttc)}</span></div>
+  // -- Récapitulatif visuel --
+  html += `<div class="devis-v2-recap">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-calculator"></i> Récapitulatif</div>
+    <div class="devis-v2-recap-row"><span>Total Pièces :</span><span id="fc_tot_pieces">${f(htPieces)}</span></div>
+    <div class="devis-v2-recap-row"><span>Main d'œuvre :</span><span id="fc_tot_mo">${f(valMO)}</span></div>
+    <div class="devis-v2-recap-row" style="border-top:1px solid #333;padding-top:8px;margin-top:4px;"><span>Total HT :</span><span id="fc_tot_ht">${f(ht)}</span></div>
+    <div class="devis-v2-recap-row"><span>TVA (${tv}%) :</span><span id="fc_tot_tva">${f(tva)}</span></div>
+    <div class="devis-v2-recap-total"><span>Total TTC :</span><span id="fc_tot_ttc">${f(ttc)}</span></div>
 
-<!-- Barre de progression acompte -->
-<div style="margin-top:10px; padding:10px; background:rgba(0,0,0,.3); border-radius:8px;">
-<div style="font-size:11px; color:#a1a1aa; margin-bottom:5px;">Progression paiement</div>
-<div style="background:#222; height:8px; border-radius:4px; overflow:hidden;">
-<div style="background:linear-gradient(90deg,#10b981,#059669); height:100%; width:${ttc>0?(acompte/ttc)*100:0}%; border-radius:4px; transition:width 0.3s;"></div>
-</div>
-<div style="display:flex; justify-content:space-between; font-size:10px; color:#a1a1aa; margin-top:3px;">
-<span>${ttc>0?((acompte/ttc)*100).toFixed(0):0}% payé</span>
-<span>${f(acompte)} / ${f(ttc)}</span>
-</div>
-</div>
+    <!-- Barre de progression acompte -->
+    <div style="margin-top:10px; padding:10px; background:rgba(0,0,0,.3); border-radius:8px;">
+      <div style="font-size:11px; color:#a1a1aa; margin-bottom:5px;">Progression paiement</div>
+      <div style="background:#222; height:8px; border-radius:4px; overflow:hidden;">
+        <div class="fc-progress-bar" style="background:linear-gradient(90deg,#10b981,#059669); height:100%; width:${ttc>0?(acompte/ttc)*100:0}%; border-radius:4px; transition:width 0.3s;"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:#a1a1aa; margin-top:3px;">
+        <span class="fc-progress-pct">${ttc>0?((acompte/ttc)*100).toFixed(0):0}% payé</span>
+        <span>${f(acompte)} / ${f(ttc)}</span>
+      </div>
+    </div>
 
-<div class="devis-v2-recap-acompte"><span><i class="fa-solid fa-hand-holding-dollar"></i> Acompte :</span>
-<input id="fc_acompte" type="text" value="${fMemo.acompte?(+fMemo.acompte).toLocaleString('fr-FR'):""}" oninput="fMemo.acompte=+(this.value.replace(/\s/g,''));updateFactTotals();" style="background:rgba(255,255,255,.2);border:none;color:white;font-weight:900;text-align:right;width:80px;border-radius:4px;padding:4px 8px;">
-</div>
-<div class="devis-v2-recap-reste"><span><i class="fa-solid fa-wallet"></i> Reste à payer :</span><span id="fc_reste">${f(reste>0?reste:0)}</span></div>
+    <div class="devis-v2-recap-acompte">
+      <span><i class="fa-solid fa-hand-holding-dollar"></i> Acompte :</span>
+      <input id="fc_acompte" type="text"
+        value="${fMemo.acompte?(+fMemo.acompte).toLocaleString('fr-FR'):""}"
+        oninput="fMemo.acompte=+(this.value.replace(/\s/g,''));updateFactTotals();"
+        style="background:rgba(255,255,255,.2);border:none;color:white;font-weight:900;text-align:right;width:80px;border-radius:4px;padding:4px 8px;">
+    </div>
+    <div class="devis-v2-recap-reste">
+      <span><i class="fa-solid fa-wallet"></i> Reste à payer :</span>
+      <span id="fc_reste">${f(reste>0?reste:0)}</span>
+    </div>
 
-<!-- Alerte si reste élevé -->
-${reste > 1000000 ? `<div style="margin-top:10px; padding:8px; background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3); border-radius:6px; font-size:11px; color:#f59e0b; display:flex; align-items:center; gap:6px;">
-<i class="fa-solid fa-triangle-exclamation"></i>
-<span>Reste élevé : ${f(reste)} à encaisser</span>
-</div>` : ''}
-</div>`;
+    ${reste > 1000000 ? `<div style="margin-top:10px; padding:8px; background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3); border-radius:6px; font-size:11px; color:#f59e0b; display:flex; align-items:center; gap:6px;">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span>Reste élevé : ${f(reste)} à encaisser</span>
+    </div>` : ''}
+  </div>`;
 
-html += `</div>`; // Fin Ligne 4
+  html += `</div>`; // Fin Ligne 4
 
-// ================= LIGNE 5 : NOTES & TECHNICIENS =================
-html += `<div class="facture-v2-row-bottom">`;
+  // ================= LIGNE 5 : NOTES & TECHNICIENS =================
+  html += `<div class="facture-v2-row-bottom">`;
 
-// -- Notes --
-html += `<div class="devis-v2-section">
-<div class="devis-v2-section-title"><i class="fa-solid fa-comment-dots"></i> Notes / Observations</div>
-<textarea id="fc_notes" class="devis-v2-input" rows="3" placeholder="Observations, recommandations..." style="resize:none; font-style:normal;" oninput="fMemo.notes=this.value">${e(fMemo.notes||'')}</textarea>
-</div>`;
+  // -- Notes --
+  html += `<div class="devis-v2-section">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-comment-dots"></i> Notes / Observations</div>
+    <textarea id="fc_notes" class="devis-v2-input" rows="3" placeholder="Observations, recommandations..."
+      style="resize:none; font-style:normal;" oninput="fMemo.notes=this.value">${e(fMemo.notes||'')}</textarea>
+  </div>`;
 
-// -- Techniciens avec badges --
-html += `<div class="devis-v2-section">
-<div class="devis-v2-section-title"><i class="fa-solid fa-users-gear"></i> Technicien(s) assigné(s)</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;">
-${data.techs.map(t=>{
-const isChecked=fMemo.technicien_id&&String(fMemo.technicien_id).split(',').includes(t.id)?'checked':'';
-const specIcon = t.specialite==='Électricien'?'fa-bolt':t.specialite==='Carrossier'?'fa-car':'fa-wrench';
-return `<label style="display:flex;align-items:center;gap:6px;background:#111;padding:8px 12px;border-radius:6px;cursor:pointer;border:1px solid ${isChecked?'#ff1a1a':'#333'};flex:1 1 45%; transition:0.2s;">
-<input type="checkbox" class="fc-tech-cb" value="${t.id}" data-nom="${e(t.prenom)} ${e(t.nom)}" ${isChecked} onchange="majTechniciensFacture()" style="width:14px;height:14px;accent-color:#ff1a1a;">
-<i class="fa-solid ${specIcon}" style="color:#ff1a1a; font-size:12px;"></i>
-<span style="font-size:12px;color:${isChecked?'#fff':'#a1a1aa'};font-weight:600;">${e(t.prenom)} ${e(t.nom)}</span>
-</label>`;
-}).join("")||'<span style="color:#a1a1aa;font-size:11px;">Aucun technicien.</span>'}
-</div>
-</div>`;
+  // -- Techniciens avec badges --
+  html += `<div class="devis-v2-section">
+    <div class="devis-v2-section-title"><i class="fa-solid fa-users-gear"></i> Technicien(s) assigné(s)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${data.techs.map(t=>{
+        const isChecked=fMemo.technicien_id&&String(fMemo.technicien_id).split(',').includes(t.id)?'checked':'';
+        const specIcon = t.specialite==='Électricien'?'fa-bolt':t.specialite==='Carrossier'?'fa-car':'fa-wrench';
+        return `<label style="display:flex;align-items:center;gap:6px;background:#111;padding:8px 12px;border-radius:6px;cursor:pointer;border:1px solid ${isChecked?'#ff1a1a':'#333'};flex:1 1 45%; transition:0.2s;">
+          <input type="checkbox" class="fc-tech-cb" value="${t.id}" data-nom="${e(t.prenom)} ${e(t.nom)}" ${isChecked} onchange="majTechniciensFacture()" style="width:14px;height:14px;accent-color:#ff1a1a;">
+          <i class="fa-solid ${specIcon}" style="color:#ff1a1a; font-size:12px;"></i>
+          <span style="font-size:12px;color:${isChecked?'#fff':'#a1a1aa'};font-weight:600;">${e(t.prenom)} ${e(t.nom)}</span>
+        </label>`;
+      }).join("")||'<span style="color:#a1a1aa;font-size:11px;">Aucun technicien.</span>'}
+    </div>
+  </div>`;
 
-html += `</div>`; // Fin Ligne 5
+  html += `</div>`; // Fin Ligne 5
 
-html += `</div>`; // Fin Body
+  html += `</div>`; // Fin Body
 
-// FOOTER avec validation
-html += `<div class="devis-v2-footer">
-<button class="devis-v2-btn-annuler" onclick="document.getElementById('modal-facture-create').remove()"><i class="fa-solid fa-circle-xmark"></i> Annuler</button>
-<button class="devis-v2-btn-draft" onclick="sauvegarderFactureDepuisModal(true)"><i class="fa-solid fa-floppy-disk"></i> Brouillon</button>
-<button class="devis-v2-btn-save" onclick="validerEtSauvegarderFacture()"><i class="fa-solid fa-file-invoice"></i> Enregistrer la facture</button>
-</div>`;
+  // FOOTER avec validation
+  html += `<div class="devis-v2-footer">
+    <button class="devis-v2-btn-annuler" onclick="document.getElementById('modal-facture-create').remove()"><i class="fa-solid fa-circle-xmark"></i> Annuler</button>
+    <button class="devis-v2-btn-draft" onclick="sauvegarderFactureDepuisModal(true)"><i class="fa-solid fa-floppy-disk"></i> Brouillon</button>
+    <button class="devis-v2-btn-save" onclick="validerEtSauvegarderFacture()"><i class="fa-solid fa-file-invoice"></i> Enregistrer la facture</button>
+  </div>`;
 
-container.innerHTML = html;
-switchTabFacture('pieces');
+  container.innerHTML = html;
+  switchTabFacture('pieces');
 
-// Initialisation de Flatpickr pour les dates de la facture
-flatpickr("#fc_date_emission", { locale: "fr", dateFormat: "d/m/Y", defaultDate: fmtDate(dateEmission), disableMobile: true });
+  // Initialisation de Flatpickr pour les dates de la facture
+  flatpickr("#fc_date_emission", { locale: "fr", dateFormat: "d/m/Y", defaultDate: fmtDate(dateEmission), disableMobile: true });
 }
+
 // Fonction de recherche client en temps réel
 function rechercherClientFacture(valeur){
-const results = document.getElementById('fc_client_results');
-if(!results) return;
-if(valeur.length < 2){
-results.style.display = 'none';
-return;
-}
-const matches = data.clients.filter(c => 
-(c.nom + ' ' + (c.prenom||'') + ' ' + (c.tel||'') + ' ' + (c.ref||'')).toLowerCase().includes(valeur.toLowerCase())
-).slice(0, 5);
+  const results = document.getElementById('fc_client_results');
+  if(!results) return;
+  if(valeur.length < 2){
+    results.style.display = 'none';
+    return;
+  }
+  const matches = data.clients.filter(c =>
+    (c.nom + ' ' + (c.prenom||'') + ' ' + (c.tel||'') + ' ' + (c.ref||'')).toLowerCase().includes(valeur.toLowerCase())
+  ).slice(0, 5);
 
-if(matches.length === 0){
-results.innerHTML = '<div style="padding:10px; color:#a1a1aa; font-size:12px; text-align:center;">Aucun client trouvé</div>';
-} else {
-results.innerHTML = matches.map(c => `
-<div onclick="selectionnerClientFacture('${c.id}')" style="padding:10px; border-bottom:1px solid #222; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:0.2s;" onmouseover="this.style.background='rgba(255,26,26,.1)'" onmouseout="this.style.background='transparent'">
-<div>
-<div style="font-weight:700; color:#fff; font-size:13px;">${e(c.nom)} ${e(c.prenom||'')}</div>
-<div style="font-size:11px; color:#a1a1aa;">📞 ${e(c.tel||'—')} · ${e(c.ref||'—')}</div>
-</div>
-<i class="fa-solid fa-chevron-right" style="color:#ff1a1a;"></i>
-</div>
-`).join("");
-}
-results.style.display = 'block';
+  if(matches.length === 0){
+    results.innerHTML = '<div style="padding:10px; color:#a1a1aa; font-size:12px; text-align:center;">Aucun client trouvé</div>';
+  } else {
+    results.innerHTML = matches.map(c => `
+      <div onclick="selectionnerClientFacture('${c.id}')" style="padding:10px; border-bottom:1px solid #222; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:0.2s;" onmouseover="this.style.background='rgba(255,26,26,.1)'" onmouseout="this.style.background='transparent'">
+        <div>
+          <div style="font-weight:700; color:#fff; font-size:13px;">${e(c.nom)} ${e(c.prenom||'')}</div>
+          <div style="font-size:11px; color:#a1a1aa;">📞 ${e(c.tel||'—')} · ${e(c.ref||'—')}</div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:#ff1a1a;"></i>
+      </div>
+    `).join("");
+  }
+  results.style.display = 'block';
 }
 
 function selectionnerClientFacture(clientId){
-fMemo.client = clientId;
-const cl = data.clients.find(c => c.id === clientId);
-if(cl){
-document.getElementById('fc_client_search').value = cl.nom;
-document.getElementById('fc_client_results').style.display = 'none';
-remplirVehiculeFacture(clientId);
-}
+  fMemo.client = clientId;
+  const cl = data.clients.find(c => c.id === clientId);
+  if(cl){
+    document.getElementById('fc_client_search').value = cl.nom;
+    document.getElementById('fc_client_results').style.display = 'none';
+    remplirVehiculeFacture(clientId);
+  }
 }
 
-// Validation avant sauvegarde
+// ========================================
+// VALIDATION AVANT SAUVEGARDE FACTURE
+// ========================================
 function validerEtSauvegarderFacture(){
-const cid = document.getElementById("fc_client")?.value;
-if(!cid){ toast("❌ Veuillez choisir un client.", "error"); return; }
-if(!fMemo.immat){ toast("❌ Veuillez choisir un véhicule.", "error"); return; }
-if(!fMemo.paiement){ toast("❌ Veuillez choisir un mode de paiement.", "error"); return; }
-if(fLignes.filter(l => l.d && l.d.trim()).length === 0 && (!fLignesMO[0] || !fLignesMO[0].p)){
-toast("❌ Ajoutez au moins une pièce ou main d'œuvre.", "error"); return;
+  // 1) Client : chercher dans fMemo d'abord, puis le select
+  const cid = fMemo.client || document.getElementById("fc_client")?.value;
+  if (!cid) {
+    toast("❌ Veuillez choisir un client.", "error");
+    return;
+  }
+
+  // 2) Véhicule : fMemo.immat ou vehicule_id
+  const vehiculeId = fMemo.vehicule_id || document.getElementById("fc_select_vehicule")?.value;
+  const vehicule = vehiculeId ? data.vehicules.find(v => v.id === vehiculeId) : null;
+  const immat = fMemo.immat || vehicule?.immat || "";
+  if (!immat) {
+    toast("❌ Veuillez choisir un véhicule.", "error");
+    return;
+  }
+
+  // 3) Mode de paiement : fMemo uniquement (pas de #fc_paiement dans le DOM)
+  if (!fMemo.paiement) {
+    toast("❌ Veuillez choisir un mode de paiement.", "error");
+    return;
+  }
+
+  // 4) Au moins une pièce ou main d'œuvre
+  const aDesPieces = fLignes.some(l => l.d && String(l.d).trim() !== "");
+  const aDeLaMO    = fLignesMO[0] && (+fLignesMO[0].p || 0) > 0;
+  if (!aDesPieces && !aDeLaMO) {
+    toast("❌ Ajoutez au moins une pièce ou main d'œuvre.", "error");
+    return;
+  }
+
+  // 5) Avertissement motifs : vérifier ancien (motifs[]) ET nouveau (motifs_obj)
+  const aDesMotifsClassiques = Array.isArray(fMemo.motifs) && fMemo.motifs.length > 0;
+  const aDesMotifsDynamiques =
+    fMemo.motifs_obj &&
+    Object.values(fMemo.motifs_obj).some(v => v && String(v).trim() !== "");
+
+  if (!aDesMotifsClassiques && !aDesMotifsDynamiques) {
+    if (!confirm("⚠️ Aucun motif sélectionné. Continuer quand même ?")) return;
+  }
+
+  // 6) Sauvegarde
+  sauvegarderFactureDepuisModal(false);
 }
-if(fMemo.motifs && fMemo.motifs.length === 0){
-if(!confirm("⚠️ Aucun motif sélectionné. Continuer quand même ?")) return;
-}
-sauvegarderFactureDepuisModal(false);
-}
+
+// ========================================
+// MAIN D'ŒUVRE FACTURE
+// ========================================
 function majMainOeuvreFacture(val){
-if(!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
-fLignesMO[0].d = "Main d'œuvre";
-const clean = String(val).replace(/\s/g, '').replace(/[^0-9]/g, '');
-fLignesMO[0].p = +clean || 0;
-updateFactTotals();
+  if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
+  fLignesMO[0].d = "Main d'œuvre";
+  const clean = String(val).replace(/\s/g, '').replace(/[^0-9]/g, '');
+  fLignesMO[0].p = +clean || 0;
+  updateFactTotals();
 }
+
 function sauverMainOeuvreAvantRenderFacture() {
+  const inputMO = document.getElementById('fc_mo_unique');
+  if (inputMO) {
+    const clean = String(inputMO.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
+    if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
+    fLignesMO[0].p = +clean || 0;
+  }
+
+  // ✅ NOUVEAU : sauvegarder aussi acompte et notes avant un éventuel re-render
+  const inputAcompte = document.getElementById('fc_acompte');
+  if (inputAcompte) {
+    const clean = String(inputAcompte.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
+    fMemo.acompte = +clean || 0;
+  }
+  const inputNotes = document.getElementById('fc_notes');
+  if (inputNotes) {
+    fMemo.notes = inputNotes.value || "";
+  }
+}
+
+// ========================================
+// SAUVEGARDE FACTURE DEPUIS LE MODAL
+// ========================================
+async function sauvegarderFactureDepuisModal(isBrouillon = false) {
+  try {
+    // ==========================================
+    // 1. RÉCUPÉRATION ET VALIDATION DES DONNÉES
+    // ==========================================
+    const cid = fMemo.client || document.getElementById("fc_client")?.value;
+    if (!cid) {
+      toast("❌ Veuillez choisir un client.", "error");
+      return;
+    }
+
+    const vehiculeId = fMemo.vehicule_id || document.getElementById("fc_select_vehicule")?.value;
+    const vehicule = vehiculeId ? data.vehicules.find(v => v.id === vehiculeId) : null;
+
+    const immat = fMemo.immat || vehicule?.immat || "";
+    if (!immat && !isBrouillon) {
+      toast("❌ Veuillez choisir un véhicule.", "error");
+      return;
+    }
+
+    // ⚠️ Pas de #fc_paiement dans le DOM, le paiement est dans fMemo.paiement
+    const paiement = fMemo.paiement || "";
+    if (!paiement && !isBrouillon) {
+      toast("❌ Veuillez choisir un mode de paiement.", "error");
+      return;
+    }
+
+    const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
+
+    const acompteVal = document.getElementById("fc_acompte")?.value;
+    const acompte = +(acompteVal ? String(acompteVal).replace(/\s/g, '') : 0) || 0;
+    const notes = document.getElementById("fc_notes")?.value || fMemo.notes || "";
+
+    const dateEmissionInput = document.getElementById("fc_date_emission")?.value;
+    const date_emission = dateEmissionInput
+      ? dateEmissionInput.split('/').reverse().join('-')
+      : new Date().toISOString().slice(0, 10);
+
+    const kilometrage = vehicule?.kilometrage || 0;
+
+    // ==========================================
+    // 2. TRAITEMENT DES LIGNES (PIÈCES & MO)
+    // ==========================================
+    const lignes = fLignes.filter(l => l.d && String(l.d).trim() !== "");
+
     const inputMO = document.getElementById('fc_mo_unique');
     if (inputMO) {
-        const clean = String(inputMO.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
-        if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
-        fLignesMO[0].p = +clean || 0;
+      const cleanMO = String(inputMO.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
+      if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
+      fLignesMO[0].p = +cleanMO || 0;
     }
-}
-async function sauvegarderFactureDepuisModal(isBrouillon = false) {
-    try {
-        // ==========================================
-        // 1. RÉCUPÉRATION ET VALIDATION DES DONNÉES
-        // ==========================================
-        const cid = fMemo.client || document.getElementById("fc_client")?.value;
-        if (!cid) {
-            toast("❌ Veuillez choisir un client.", "error");
-            return;
-        }
 
-        // Récupérer le véhicule sélectionné
-        const vehiculeId = fMemo.vehicule_id || document.getElementById("fc_select_vehicule")?.value;
-        const vehicule = vehiculeId ? data.vehicules.find(v => v.id === vehiculeId) : null;
-        
-        const immat = fMemo.immat || vehicule?.immat || "";
-        if (!immat && !isBrouillon) {
-            toast("❌ Veuillez choisir un véhicule.", "error");
-            return;
-        }
+    const valMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
+    const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO, t: "Main d'œuvre" }] : [];
 
-        const paiement = fMemo.paiement || document.getElementById("fc_paiement")?.value || "";
-        if (!paiement && !isBrouillon) {
-            toast("❌ Veuillez choisir un mode de paiement.", "error");
-            return;
-        }
+    const toutesLesLignes = [
+      ...lignes.map(l => ({
+        d: l.d,
+        q: +l.q || 1,
+        p: +l.p || 0,
+        t: "Pièce",
+        stock_id: l.stock_id || null
+      })),
+      ...lignesMO
+    ];
 
-        const clientNom = data.clients.find(c => c.id === cid)?.nom || "Inconnu";
-        const acompteVal = document.getElementById("fc_acompte")?.value;
-        const acompte = +(acompteVal ? acompteVal.replace(/\s/g, '') : 0) || 0;
-        const notes = document.getElementById("fc_notes")?.value || "";
-
-        const dateEmissionInput = document.getElementById("fc_date_emission")?.value;
-        const date_emission = dateEmissionInput ? dateEmissionInput.split('/').reverse().join('-') : new Date().toISOString().slice(0, 10);
-
-        // Récupérer le kilométrage du véhicule
-        const kilometrage = vehicule?.kilometrage || 0;
-
-        // ==========================================
-        // 2. TRAITEMENT DES LIGNES (PIÈCES & MO)
-        // ==========================================
-        const lignes = fLignes.filter(l => l.d && l.d.trim() !== "");
-
-        const inputMO = document.getElementById('fc_mo_unique');
-        if (inputMO) {
-            const cleanMO = String(inputMO.value).replace(/\s/g, '').replace(/[^0-9]/g, '');
-            if (!fLignesMO[0]) fLignesMO[0] = { d: "Main d'œuvre", q: 1, p: 0 };
-            fLignesMO[0].p = +cleanMO || 0;
-        }
-
-        const valMO = (fLignesMO[0] && +fLignesMO[0].p) || 0;
-        const lignesMO = valMO > 0 ? [{ d: "Main d'œuvre", q: 1, p: valMO, t: "Main d'œuvre" }] : [];
-
-        const toutesLesLignes = [
-            ...lignes.map(l => ({ 
-                d: l.d, 
-                q: +l.q || 1, 
-                p: +l.p || 0, 
-                t: "Pièce",
-                stock_id: l.stock_id || null
-            })),
-            ...lignesMO
-        ];
-
-        // Validation : au moins une ligne ou MO
-        if (toutesLesLignes.length === 0 && !isBrouillon) {
-            toast("❌ Ajoutez au moins une pièce ou main d'œuvre.", "error");
-            return;
-        }
-
-        // ==========================================
-        // 3. CALCULS DES TOTAUX
-        // ==========================================
-        const htPieces = lignes.reduce((a, x) => a + (+x.q || 0) * (+x.p || 0), 0);
-        const ht = htPieces + valMO;
-        const tv = +(data.params.tva_taux || 18);
-        const tva = ht * tv / 100;
-        const ttc = ht + tva;
-
-        let techIdToSave = null;
-        if (fMemo.technicien_id && typeof fMemo.technicien_id === 'string') {
-            const ids = fMemo.technicien_id.split(',').filter(id => id.trim() !== '');
-            if (ids.length > 0) techIdToSave = ids[0].trim();
-        } else {
-            techIdToSave = fMemo.technicien_id || null;
-        }
-
-        // ==========================================
-        // 4. PRÉPARATION DU PAYLOAD SUPABASE
-        // ==========================================
-        const dataToSave = {
-            client_id: cid,
-            client_nom: clientNom,
-            vehicule: fMemo.veh || vehicule?.marque + " " + vehicule?.modele || "",
-            immat: immat,
-            kilometrage: kilometrage, // ✅ NOUVEAU : sauvegarde du kilométrage
-            lignes: toutesLesLignes,
-            total_ht: ht,
-            tva: tva,
-            total_ttc: ttc,
-            acompte: acompte,
-            paiement: paiement,
-            technicien: fMemo.technicien || "",
-            technicien_id: techIdToSave,
-            motif: fMemo.motifs && fMemo.motifs.length > 0 ? fMemo.motifs.join(", ") : "",
-            motifs: fMemo.motifs || [],
-            motifs_obj: fMemo.motifs_obj || {},
-            notes: notes,
-            date_emission: date_emission
-        };
-
-        // ==========================================
-        // 5. EXÉCUTION DE LA REQUÊTE
-        // ==========================================
-        if (editFactureId) {
-            // Modification d'une facture existante
-            const { error } = await supa.from("factures").update(dataToSave).eq("id", editFactureId);
-            if (error) throw error;
-            await jlog("Modification facture", "ID: " + editFactureId, "Montant: " + f(ttc));
-            toast("✅ Facture modifiée avec succès !");
-        } else {
-            // Création d'une nouvelle facture
-            const { data: toutes } = await supa.from("factures").select("numero").order("numero", { ascending: false }).limit(1);
-            let num = 1;
-            if (toutes && toutes.length > 0) {
-                const p = toutes[0].numero.split("-");
-                if (p.length === 3) num = parseInt(p[2]) + 1;
-            }
-            const numero = "FAC-" + new Date().getFullYear() + "-" + String(num).padStart(4, "0");
-
-            dataToSave.numero = numero;
-            dataToSave.statut = isBrouillon ? "Brouillon" : "En attente";
-            dataToSave.created_by = session.user.id;
-
-            const { data: newFact, error } = await supa.from("factures").insert(dataToSave).select().single();
-            if (error) throw error;
-
-            // Gestion des paiements et stock (uniquement si pas brouillon)
-            if (!isBrouillon) {
-                // Enregistrement de l'acompte comme paiement
-                if (acompte > 0) {
-                    const { error: errPaiement } = await supa.from("paiements").insert({
-                        facture_id: newFact.id,
-                        montant: acompte,
-                        date_paiement: new Date().toISOString().slice(0, 10),
-                        mode: paiement,
-                        created_by: session.user.id
-                    });
-                    
-                    if (errPaiement) {
-                        console.warn("Erreur enregistrement paiement:", errPaiement);
-                    }
-
-                    // Mise à jour du statut selon l'acompte
-                    if (acompte >= ttc) {
-                        await supa.from("factures").update({ statut: "Payé" }).eq("id", newFact.id);
-                    } else {
-                        await supa.from("factures").update({ statut: "En cours" }).eq("id", newFact.id);
-                    }
-                }
-
-                // Décrémenter le stock pour les pièces liées
-                for (const ligne of lignes) {
-                    if (ligne.stock_id) {
-                        const art = data.stock.find(s => s.id === ligne.stock_id);
-                        if (art) {
-                            const nouvelleQte = (+art.qte || 0) - (+ligne.q || 0);
-                            const { error: errStock } = await supa.from("stock").update({ qte: nouvelleQte }).eq("id", art.id);
-                            if (errStock) {
-                                console.warn("Erreur mise à jour stock:", errStock);
-                            }
-                        }
-                    }
-                }
-            }
-
-            await jlog("Création facture", numero, "Montant: " + f(ttc));
-            toast(isBrouillon ? "✅ Brouillon enregistré !" : "✅ Facture créée avec succès !");
-        }
-
-        // ==========================================
-        // 6. NETTOYAGE ET RAFRAÎCHISSEMENT
-        // ==========================================
-        const modal = document.getElementById('modal-facture-create');
-        if (modal) modal.remove();
-        
-        editFactureId = null;
-        fLignes = [{ d: "", q: 1, p: 0 }];
-        fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
-        fMemo = {
-            client: "", 
-            veh: "", 
-            immat: "", 
-            acompte: "", 
-            paiement: "",
-            technicien: "", 
-            technicien_id: "", 
-            motifs: [], 
-            motifs_obj: {}, 
-            notes: "", 
-            date_emission: "",
-            vehicule_id: ""
-        };
-
-        await loadAllData();
-
-    } catch (err) {
-        console.error("Erreur sauvegarde facture:", err);
-        toast("❌ Erreur : " + err.message, "error");
-        
-        // Réactiver le bouton si nécessaire
-        const btn = document.querySelector('.devis-v2-btn-save');
-        if (btn) {
-            btn.innerHTML = '<i class="fa-solid fa-file-invoice"></i> Enregistrer la facture';
-            btn.disabled = false;
-        }
+    if (toutesLesLignes.length === 0 && !isBrouillon) {
+      toast("❌ Ajoutez au moins une pièce ou main d'œuvre.", "error");
+      return;
     }
+
+    // ==========================================
+    // 3. CALCULS DES TOTAUX
+    // ==========================================
+    const htPieces = lignes.reduce((a, x) => a + (+x.q || 0) * (+x.p || 0), 0);
+    const ht  = htPieces + valMO;
+    const tv  = +(data.params.tva_taux || 18);
+    const tva = ht * tv / 100;
+    const ttc = ht + tva;
+
+    let techIdToSave = null;
+    if (fMemo.technicien_id && typeof fMemo.technicien_id === 'string') {
+      const ids = fMemo.technicien_id.split(',').filter(id => id.trim() !== '');
+      if (ids.length > 0) techIdToSave = ids[0].trim();
+    } else {
+      techIdToSave = fMemo.technicien_id || null;
+    }
+
+    // ==========================================
+    // 4. PRÉPARATION DU PAYLOAD SUPABASE
+    // ==========================================
+    // ✅ Correction : parenthèses pour éviter "undefined MonModel"
+    const vehiculeStr = fMemo.veh ||
+      ((vehicule?.marque || "") + " " + (vehicule?.modele || "")).trim();
+
+    const dataToSave = {
+      client_id: cid,
+      client_nom: clientNom,
+      vehicule: vehiculeStr,
+      immat: immat,
+      kilometrage: kilometrage,
+      lignes: toutesLesLignes,
+      total_ht: ht,
+      tva: tva,
+      total_ttc: ttc,
+      acompte: acompte,
+      paiement: paiement,
+      technicien: fMemo.technicien || "",
+      technicien_id: techIdToSave,
+      motif: fMemo.motifs && fMemo.motifs.length > 0 ? fMemo.motifs.join(", ") : "",
+      motifs: fMemo.motifs || [],
+      motifs_obj: fMemo.motifs_obj || {},
+      notes: notes,
+      date_emission: date_emission
+    };
+
+    // ==========================================
+    // 5. EXÉCUTION DE LA REQUÊTE
+    // ==========================================
+    if (editFactureId) {
+      // Modification
+      const { error } = await supa.from("factures").update(dataToSave).eq("id", editFactureId);
+      if (error) throw error;
+      await jlog("Modification facture", "ID: " + editFactureId, "Montant: " + f(ttc));
+      toast("✅ Facture modifiée avec succès !");
+    } else {
+      // Création
+      const { data: toutes } = await supa.from("factures")
+        .select("numero")
+        .order("numero", { ascending: false })
+        .limit(1);
+
+      let num = 1;
+      if (toutes && toutes.length > 0) {
+        const p = String(toutes[0].numero || "").split("-");
+        if (p.length === 3) num = parseInt(p[2]) + 1;
+      }
+      const numero = "FAC-" + new Date().getFullYear() + "-" + String(num).padStart(4, "0");
+
+      dataToSave.numero = numero;
+      dataToSave.statut = isBrouillon ? "Brouillon" : "En attente";
+      dataToSave.created_by = session.user.id;
+
+      const { data: newFact, error } = await supa.from("factures")
+        .insert(dataToSave)
+        .select()
+        .single();
+      if (error) throw error;
+
+      if (!isBrouillon) {
+        // Acompte → paiement
+        if (acompte > 0) {
+          const { error: errPaiement } = await supa.from("paiements").insert({
+            facture_id: newFact.id,
+            montant: acompte,
+            date_paiement: new Date().toISOString().slice(0, 10),
+            mode: paiement,
+            created_by: session.user.id
+          });
+          if (errPaiement) console.warn("Erreur enregistrement paiement:", errPaiement);
+
+          await supa.from("factures")
+            .update({ statut: acompte >= ttc ? "Payé" : "En cours" })
+            .eq("id", newFact.id);
+        }
+
+        // Décrément stock
+        for (const ligne of lignes) {
+          if (ligne.stock_id) {
+            const art = data.stock.find(s => s.id === ligne.stock_id);
+            if (art) {
+              const nouvelleQte = (+art.qte || 0) - (+ligne.q || 0);
+              const { error: errStock } = await supa.from("stock")
+                .update({ qte: nouvelleQte })
+                .eq("id", art.id);
+              if (errStock) console.warn("Erreur mise à jour stock:", errStock);
+            }
+          }
+        }
+      }
+
+      await jlog("Création facture", numero, "Montant: " + f(ttc));
+      toast(isBrouillon ? "✅ Brouillon enregistré !" : "✅ Facture créée avec succès !");
+    }
+
+    // ==========================================
+    // 6. NETTOYAGE ET RAFRAÎCHISSEMENT
+    // ==========================================
+    const modal = document.getElementById('modal-facture-create');
+    if (modal) modal.remove();
+
+    editFactureId = null;
+    fLignes   = [{ d: "", q: 1, p: 0 }];
+    fLignesMO = [{ d: "Main d'œuvre", q: 1, p: 0 }];
+    fMemo = {
+      client: "",
+      veh: "",
+      immat: "",
+      acompte: "",
+      paiement: "",
+      technicien: "",
+      technicien_id: "",
+      motifs: [],
+      motifs_obj: {},
+      notes: "",
+      date_emission: "",
+      vehicule_id: ""
+    };
+
+    if (typeof loadAllData === 'function') {
+      await loadAllData();
+    }
+
+  } catch (err) {
+    console.error("Erreur sauvegarde facture:", err);
+    toast("❌ Erreur : " + err.message, "error");
+
+    // ✅ Restaurer les DEUX boutons en cas d'erreur
+    const btnSave = document.querySelector('.devis-v2-btn-save');
+    if (btnSave) {
+      btnSave.innerHTML = '<i class="fa-solid fa-file-invoice"></i> Enregistrer la facture';
+      btnSave.disabled = false;
+    }
+    const btnDraft = document.querySelector('.devis-v2-btn-draft');
+    if (btnDraft) {
+      btnDraft.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Brouillon';
+      btnDraft.disabled = false;
+    }
+  }
 }
 function editFacture(id){
     const fa = data.factures.find(x => x.id === id);
